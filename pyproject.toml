@@ -1,0 +1,35 @@
+[project]
+name = "kaytree"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "flask>=3.1.2",
+    "python-gedcom>=1.0.0",
+    "requests>=2.32.5",
+    "typer>=0.20.1",
+]
+
+[project.scripts]
+cli = "kaytree.cli:main"
+
+[dependency-groups]
+dev = ["ruff", "pytest", "pytest-watch"]
+
+[tool.ruff]
+line-length = 120
+indent-width = 2
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["src"]
+python_files = ["*_test.py"]
