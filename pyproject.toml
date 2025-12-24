@@ -13,7 +13,7 @@ dependencies = [
 cli = "kaytree.cli:main"
 
 [dependency-groups]
-dev = ["ruff", "pytest", "pytest-watch"]
+dev = ["ruff", "pytest", "pytest-watcher"]
 
 [tool.ruff]
 line-length = 120

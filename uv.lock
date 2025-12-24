@@ -115,12 +115,6 @@ wheels = [
 ]
 
 [[package]]
-name = "docopt"
-version = "0.6.2"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/a2/55/8f8cab2afd404cf578136ef2cc5dfb50baa1761b68c9da1fb1e4eed343c9/docopt-0.6.2.tar.gz", hash = "sha256:49b3a825280bd66b3aa83585ef59c4a8c82f2c8a522dbe754a8bc8d08c85c491", size = 25901, upload-time = "2014-06-16T11:18:57.406Z" }
-
-[[package]]
 name = "flask"
 version = "3.1.2"
 source = { registry = "https://pypi.org/simple" }
@@ -190,7 +184,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
-    { name = "pytest-watch" },
+    { name = "pytest-watcher" },
     { name = "ruff" },
 ]
 
@@ -205,7 +199,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "pytest" },
-    { name = "pytest-watch" },
+    { name = "pytest-watcher" },
     { name = "ruff" },
 ]
 
@@ -348,16 +342,16 @@ wheels = [
 ]
 
 [[package]]
-name = "pytest-watch"
-version = "4.2.0"
+name = "pytest-watcher"
+version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama" },
-    { name = "docopt" },
-    { name = "pytest" },
     { name = "watchdog" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/36/47/ab65fc1d682befc318c439940f81a0de1026048479f732e84fe714cd69c0/pytest-watch-4.2.0.tar.gz", hash = "sha256:06136f03d5b361718b8d0d234042f7b2f203910d8568f63df2f866b547b3d4b9", size = 16340, upload-time = "2018-05-20T19:52:16.194Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/71/83/9d6ffd35243b678d50de01ec38392d098d7c7f849890b9d18cd9c577a90d/pytest_watcher-0.6.0.tar.gz", hash = "sha256:d06c6633cc92ba177a7257a54a2ec9705e3116ef5ae7a2cba0eed708fa768c58", size = 598249, upload-time = "2025-12-21T19:20:09.453Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1e/c0/d242b8b5d8c32b001006a4d85088cb20ece494c61e56558d1fdc87429d5e/pytest_watcher-0.6.0-py3-none-any.whl", hash = "sha256:8da8ad71b72a2f333590012461d277d33e25ca8f1e33f509a345db410110d576", size = 11407, upload-time = "2025-12-21T19:20:10.754Z" },
+]
 
 [[package]]
 name = "python-gedcom"
