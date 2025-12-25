@@ -1,0 +1,90 @@
+{
+  "Person": [
+    {
+      "@pid": "Person1",
+      "PersonName": {
+        "PersonNameFirstName": "Adolf Hubert",
+        "PersonNameLastName": "Lamerigts"
+      },
+      "Gender": "Man",
+      "BirthDate": {
+        "Year": "1879",
+        "Month": "1",
+        "Day": "11"
+      }
+    },
+    {
+      "@pid": "Person2",
+      "PersonName": {
+        "PersonNameFirstName": "Antoon Hubert",
+        "PersonNameLastName": "Lamerigts"
+      },
+      "Gender": "Man"
+    },
+    {
+      "@pid": "Person3",
+      "PersonName": {
+        "PersonNameFirstName": "Gertrudis Hubertina",
+        "PersonNameLastName": "Sentjens"
+      },
+      "Gender": "Vrouw"
+    }
+  ],
+  "Event": {
+    "@eid": "Event1",
+    "EventType": "Geboorte",
+    "EventDate": {
+      "Year": "1879",
+      "Month": "1",
+      "Day": "11"
+    },
+    "EventPlace": {
+      "Place": "Thorn"
+    }
+  },
+  "RelationEP": [
+    {
+      "PersonKeyRef": "Person1",
+      "EventKeyRef": "Event1",
+      "RelationType": "Kind"
+    },
+    {
+      "PersonKeyRef": "Person2",
+      "EventKeyRef": "Event1",
+      "RelationType": "Vader"
+    },
+    {
+      "PersonKeyRef": "Person3",
+      "EventKeyRef": "Event1",
+      "RelationType": "Moeder"
+    }
+  ],
+  "Source": {
+    "SourcePlace": {
+      "Place": "Thorn"
+    },
+    "SourceIndexDate": {
+      "From": "1796-01-01",
+      "To": "1910-12-31"
+    },
+    "SourceDate": {
+      "Year": "1879",
+      "Month": "1",
+      "Day": "12"
+    },
+    "SourceType": "BS Geboorte",
+    "SourceReference": {
+      "InstitutionName": "Regionaal Historisch Centrum Limburg",
+      "Archive": "12.113",
+      "Collection": "Burgerlijke Stand in Limburg",
+      "RegistryNumber": "7",
+      "DocumentNumber": "2"
+    },
+    "SourceLastChangeDate": "2017-07-06",
+    "RecordGUID": "{6551ff53-2d47-13ba-4f09-41fe920dbac2}",
+    "SourceRemark": {
+      "@Key": "link_EAD",
+      "Value": "http://www.archieven.nl/mi/1540/?mivast=1540&amp;mizig=210&amp;miadt=38&amp;miaet=1&amp;micode=12.113&amp;miview=inv2"
+    }
+  }
+}

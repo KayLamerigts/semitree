@@ -1,0 +1,112 @@
+{
+  "Person": [
+    {
+      "@pid": "Person:049d01af-65e1-32cb-47e8-4f8382fb8d27",
+      "PersonName": {
+        "PersonNameFirstName": "Antonia",
+        "PersonNameLastName": "Vorstenbosch"
+      },
+      "Gender": "Onbekend"
+    },
+    {
+      "@pid": "Person:f3a0cdef-f65b-69c4-fead-3c510495ac7d",
+      "PersonName": {
+        "PersonNameFirstName": "Petronella",
+        "PersonNamePrefixLastName": "van",
+        "PersonNameLastName": "Son"
+      },
+      "Gender": "Onbekend"
+    },
+    {
+      "@pid": "Person:233d9f99-9d4d-888e-6781-a86e9874cbc6",
+      "PersonName": {
+        "PersonNameFirstName": "Cornelis",
+        "PersonNamePrefixLastName": "van",
+        "PersonNameLastName": "Son"
+      },
+      "Gender": "Onbekend"
+    },
+    {
+      "@pid": "Person:b2cde00e-4b4b-6c5e-4be7-0c7dfc5c8448",
+      "PersonName": {
+        "PersonNameFirstName": "Johannes",
+        "PersonNameLastName": "Smulders"
+      },
+      "Gender": "Onbekend"
+    }
+  ],
+  "Event": {
+    "@eid": "Event1",
+    "EventType": "Overlijden",
+    "EventDate": {
+      "Year": "1971",
+      "Month": "1",
+      "Day": "3"
+    },
+    "EventPlace": {
+      "Place": "Vught"
+    }
+  },
+  "RelationEP": [
+    {
+      "PersonKeyRef": "Person:049d01af-65e1-32cb-47e8-4f8382fb8d27",
+      "EventKeyRef": "Event1",
+      "RelationType": "Moeder"
+    },
+    {
+      "PersonKeyRef": "Person:f3a0cdef-f65b-69c4-fead-3c510495ac7d",
+      "EventKeyRef": "Event1",
+      "RelationType": "Overledene"
+    },
+    {
+      "PersonKeyRef": "Person:233d9f99-9d4d-888e-6781-a86e9874cbc6",
+      "EventKeyRef": "Event1",
+      "RelationType": "Vader"
+    }
+  ],
+  "RelationPP": {
+    "PersonKeyRef": [
+      "Person:f3a0cdef-f65b-69c4-fead-3c510495ac7d",
+      "Person:b2cde00e-4b4b-6c5e-4be7-0c7dfc5c8448"
+    ],
+    "RelationType": "Relatie"
+  },
+  "Source": {
+    "SourcePlace": {
+      "Place": "Vught"
+    },
+    "SourceIndexDate": {
+      "From": "1971-01-05",
+      "To": "1971-01-05"
+    },
+    "SourceDate": {
+      "Year": "1971",
+      "Month": "1",
+      "Day": "5"
+    },
+    "SourceType": "BS Overlijden",
+    "SourceReference": {
+      "Place": "Brabant",
+      "InstitutionName": "Brabants Historisch Informatie Centrum",
+      "Archive": "1369",
+      "Collection": "Deel: 4106, Periode: 1971",
+      "Book": "Overlijdensregister Vught 1971",
+      "RegistryNumber": "4106",
+      "DocumentNumber": "4"
+    },
+    "SourceAvailableScans": {
+      "Scan": {
+        "OrderSequenceNumber": "1",
+        "Uri": "https://images.memorix.nl/bhic/thumb/640x480/6e2f8729-ad86-b22c-25fc-dc2059339a8e.jpg",
+        "UriPreview": "https://images.memorix.nl/bhic/thumb/250x250/6e2f8729-ad86-b22c-25fc-dc2059339a8e.jpg"
+      }
+    },
+    "SourceLastChangeDate": "2022-01-03",
+    "SourceDigitalOriginal": "https://www.bhic.nl/memorix/genealogy/search/deeds/3de35cee-a189-9ac5-7946-fe572dfec5e4",
+    "RecordGUID": "{3de35cee-a189-9ac5-7946-fe572dfec5e4}",
+    "SourceRemark": {
+      "@Key": "Provenance",
+      "Value": "A2Acollection oai-pmh_20231205_27829_00027829.xml van BHI"
+    }
+  }
+}

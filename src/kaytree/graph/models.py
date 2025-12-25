@@ -2,12 +2,19 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Literal
 
+from frozendict import frozendict
+
 
 class EventType(Enum):
   BIRTH = "birth"
   DEATH = "death"
   MARRIAGE = "marriage"
   PERSONAL = "personal"
+
+
+class SourceSource(Enum):
+  API = "api"
+  MANUAL = "manual"
 
 
 class Role(Enum):
@@ -20,13 +27,10 @@ class Role(Enum):
   HUSBAND = "husband"
   WIFE = "wife"
 
-  GROOM = "groom"
-  BRIDE = "bride"
-
-  GROOM_FATHER = "groom_father"
-  GROOM_MOTHER = "groom_mother"
-  BRIDE_FATHER = "bride_father"
-  BRIDE_MOTHER = "bride_mother"
+  HUSBAND_FATHER = "husband_father"
+  HUSBAND_MOTHER = "husband_mother"
+  WIFE_FATHER = "wife_father"
+  WIFE_MOTHER = "wife_mother"
 
 
 class Sex(Enum):
@@ -41,20 +45,38 @@ class Date:
   day: int | None = None
 
 
+@dataclass(frozen=True)
+class Name:
+  first: str
+  last: str
+  second: str | None = None
+  prefix: str | None = None
+
+  def __str__(self) -> str:
+    parts = [self.first]
+    if self.second:
+      parts.append(self.second)
+    if self.prefix:
+      parts.append(self.prefix)
+    parts.append(self.last)
+    return " ".join(parts)
+
+
+@dataclass(frozen=True)
+class DatePlace:
+  date: Date | None = None
+  place: str | None = None
+
+
 class RoleFactType(Enum):
   NAME = "name"
   SEX = "sex"
   AGE_YEARS = "age_years"
-  OCCUPATION = "occupation"
-
-  BIRTH_DATE = "birth_date"
-  BIRTH_PLACE = "birth_place"
-
-  DEATH_DATE = "death_date"
-  DEATH_PLACE = "death_place"
-
-  MARRIAGE_DATE = "marriage_date"
-  MARRIAGE_PLACE = "marriage_place"
+  PROFESSION = "profession"
+  RESIDENCE = "residence"
+  BIRTH = "birth"
+  DEATH = "death"
+  MARRIAGE = "marriage"
 
 
 @dataclass(frozen=True)
@@ -65,7 +87,7 @@ class RoleFactBase:
 
 @dataclass(frozen=True)
 class NameFact(RoleFactBase):
-  value: str
+  value: Name
   fact_type: Literal[RoleFactType.NAME] = field(init=False, default=RoleFactType.NAME)
 
 
@@ -82,59 +104,44 @@ class AgeYearsFact(RoleFactBase):
 
 
 @dataclass(frozen=True)
-class OccupationFact(RoleFactBase):
+class ProfessionFact(RoleFactBase):
   value: str
-  fact_type: Literal[RoleFactType.OCCUPATION] = field(init=False, default=RoleFactType.OCCUPATION)
+  fact_type: Literal[RoleFactType.PROFESSION] = field(init=False, default=RoleFactType.PROFESSION)
 
 
 @dataclass(frozen=True)
-class BirthDateFact(RoleFactBase):
-  value: Date
-  fact_type: Literal[RoleFactType.BIRTH_DATE] = field(init=False, default=RoleFactType.BIRTH_DATE)
-
-
-@dataclass(frozen=True)
-class BirthPlaceFact(RoleFactBase):
+class ResidenceFact(RoleFactBase):
   value: str
-  fact_type: Literal[RoleFactType.BIRTH_PLACE] = field(init=False, default=RoleFactType.BIRTH_PLACE)
+  fact_type: Literal[RoleFactType.RESIDENCE] = field(init=False, default=RoleFactType.RESIDENCE)
 
 
 @dataclass(frozen=True)
-class DeathDateFact(RoleFactBase):
-  value: Date
-  fact_type: Literal[RoleFactType.DEATH_DATE] = field(init=False, default=RoleFactType.DEATH_DATE)
+class BirthFact(RoleFactBase):
+  value: DatePlace
+  fact_type: Literal[RoleFactType.BIRTH] = field(init=False, default=RoleFactType.BIRTH)
 
 
 @dataclass(frozen=True)
-class DeathPlaceFact(RoleFactBase):
-  value: str
-  fact_type: Literal[RoleFactType.DEATH_PLACE] = field(init=False, default=RoleFactType.DEATH_PLACE)
+class DeathFact(RoleFactBase):
+  value: DatePlace
+  fact_type: Literal[RoleFactType.DEATH] = field(init=False, default=RoleFactType.DEATH)
 
 
 @dataclass(frozen=True)
-class MarriageDateFact(RoleFactBase):
-  value: Date
-  fact_type: Literal[RoleFactType.MARRIAGE_DATE] = field(init=False, default=RoleFactType.MARRIAGE_DATE)
+class MarriageFact(RoleFactBase):
+  value: DatePlace
+  fact_type: Literal[RoleFactType.MARRIAGE] = field(init=False, default=RoleFactType.MARRIAGE)
+
+
+RoleFact = NameFact | SexFact | AgeYearsFact | ProfessionFact | ResidenceFact | BirthFact | DeathFact | MarriageFact
 
 
 @dataclass(frozen=True)
-class MarriagePlaceFact(RoleFactBase):
-  value: str
-  fact_type: Literal[RoleFactType.MARRIAGE_PLACE] = field(init=False, default=RoleFactType.MARRIAGE_PLACE)
-
-
-RoleFact = (
-  NameFact
-  | SexFact
-  | AgeYearsFact
-  | OccupationFact
-  | BirthDateFact
-  | BirthPlaceFact
-  | DeathDateFact
-  | DeathPlaceFact
-  | MarriageDateFact
-  | MarriagePlaceFact
-)
+class Witness:
+  name: Name | None = None
+  age_years: int | None = None
+  profession: str | None = None
+  residence: str | None = None
 
 
 @dataclass(frozen=True)
@@ -145,15 +152,19 @@ class SourceRecord:
   metadata: dict[str, Any]
   role_map: dict[Role, str]
   role_facts: list[RoleFact]
-  event_date: Date | None = None
-  event_place: str | None = None
+  witnesses: list[Witness] = field(default_factory=list)
+  event: DatePlace | None = None
+  source_source: SourceSource = SourceSource.API
 
 
-@dataclass
+@dataclass(frozen=True)
 class Graph:
-  sources: list[SourceRecord]
+  sources: tuple[SourceRecord, ...]
 
-  # Mappings for fast lookup
-  _person_sources: dict[str, list[SourceRecord]]
-  _person_parents: dict[str, tuple[str | None, str | None]]
-  _person_children: dict[str, list[str]]
+  source_map: frozendict[str, tuple[SourceRecord, ...]]
+
+  # Relationship maps
+  father_map: frozendict[str, str]
+  mother_map: frozendict[str, str]
+  child_map: frozendict[str, str]
+  spouse_map: frozendict[str, str]

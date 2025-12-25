@@ -3,7 +3,9 @@ name = "kaytree"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
+    "cattrs>=25.3.0",
     "flask>=3.1.2",
+    "frozendict>=2.4.7",
     "python-gedcom>=1.0.0",
     "requests>=2.32.5",
     "typer>=0.20.1",
@@ -14,7 +16,11 @@ cli = "kaytree.cli:cli"
 porting = "porting.cli:cli"
 
 [dependency-groups]
-dev = ["ruff", "pytest", "pytest-watcher"]
+dev = [
+    "ruff",
+    "pytest",
+    "pytest-watcher",
+]
 
 [tool.ruff]
 line-length = 120

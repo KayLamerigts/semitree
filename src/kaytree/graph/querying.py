@@ -1,80 +1,105 @@
-from collections import defaultdict
+from frozendict import frozendict
 
 from kaytree.graph import models as graph_models
 
 PARENT_ROLES: dict[graph_models.Role, tuple[graph_models.Role, graph_models.Role]] = {
   graph_models.Role.CHILD: (graph_models.Role.FATHER, graph_models.Role.MOTHER),
-  graph_models.Role.GROOM: (graph_models.Role.GROOM_FATHER, graph_models.Role.GROOM_MOTHER),
-  graph_models.Role.BRIDE: (graph_models.Role.BRIDE_FATHER, graph_models.Role.BRIDE_MOTHER),
+  graph_models.Role.HUSBAND: (graph_models.Role.HUSBAND_FATHER, graph_models.Role.HUSBAND_MOTHER),
+  graph_models.Role.WIFE: (graph_models.Role.WIFE_FATHER, graph_models.Role.WIFE_MOTHER),
+}
+
+EVENT_FACT_ROLES: dict[
+  tuple[graph_models.EventType, graph_models.Role],
+  type[graph_models.RoleFact],
+] = {
+  (graph_models.EventType.BIRTH, graph_models.Role.CHILD): graph_models.BirthFact,
+  (graph_models.EventType.DEATH, graph_models.Role.DECEASED): graph_models.DeathFact,
+  (graph_models.EventType.MARRIAGE, graph_models.Role.HUSBAND): graph_models.MarriageFact,
+  (graph_models.EventType.MARRIAGE, graph_models.Role.WIFE): graph_models.MarriageFact,
 }
 
 
 def create_graph(sources: list[graph_models.SourceRecord]) -> graph_models.Graph:
-  person_sources: dict[str, list[graph_models.SourceRecord]] = defaultdict(list)
-  person_parents: dict[str, tuple[str | None, str | None]] = {}
-  person_children: dict[str, list[str]] = defaultdict(list)
-
-  for source in sources:
-    role_map = source.role_map
-
-    for _, person_id in role_map.items():
-      person_sources[person_id].append(source)
-
-    for child_role, (father_role, mother_role) in PARENT_ROLES.items():
-      child_id = role_map.get(child_role)
-      if child_id is None:
-        continue
-
-      father_id = role_map.get(father_role)
-      mother_id = role_map.get(mother_role)
-
-      if father_id is None and mother_id is None:
-        continue
-
-      # Update person_parents (merge with existing)
-      existing = person_parents.get(child_id, (None, None))
-      person_parents[child_id] = (father_id or existing[0], mother_id or existing[1])
-
-      # Update person_children
-      if father_id and child_id not in person_children[father_id]:
-        person_children[father_id].append(child_id)
-      if mother_id and child_id not in person_children[mother_id]:
-        person_children[mother_id].append(child_id)
-
-  return graph_models.Graph(
-    sources=sources,
-    _person_sources=dict(person_sources),
-    _person_parents=person_parents,
-    _person_children=dict(person_children),
+  graph = graph_models.Graph(
+    sources=(),
+    source_map=frozendict(),
+    father_map=frozendict(),
+    mother_map=frozendict(),
+    child_map=frozendict(),
+    spouse_map=frozendict(),
   )
+  for source in sources:
+    add_source(graph, source)
+  return graph
+
+
+def add_source(graph: graph_models.Graph, source: graph_models.SourceRecord) -> None:
+  """Add a source to the graph, creating new frozen structures."""
+  role_map = source.role_map
+
+  # Build new source_map
+  new_source_map = dict(graph.source_map)
+  for _, person_id in role_map.items():
+    existing = new_source_map.get(person_id, ())
+    new_source_map[person_id] = (*existing, source)
+
+  # Build new relationship maps
+  new_father_map = dict(graph.father_map)
+  new_mother_map = dict(graph.mother_map)
+  new_child_map = dict(graph.child_map)
+
+  for child_role, (father_role, mother_role) in PARENT_ROLES.items():
+    child_id = role_map.get(child_role)
+    if child_id is None:
+      continue
+
+    father_id = role_map.get(father_role)
+    mother_id = role_map.get(mother_role)
+
+    if father_id:
+      new_father_map[child_id] = father_id
+      new_child_map[father_id] = child_id
+
+    if mother_id:
+      new_mother_map[child_id] = mother_id
+      new_child_map[mother_id] = child_id
+
+  new_spouse_map = dict(graph.spouse_map)
+  groom_id = role_map.get(graph_models.Role.HUSBAND)
+  bride_id = role_map.get(graph_models.Role.WIFE)
+  if groom_id and bride_id:
+    new_spouse_map[groom_id] = bride_id
+    new_spouse_map[bride_id] = groom_id
+
+  # Replace frozen structures using object.__setattr__
+  object.__setattr__(graph, "sources", (*graph.sources, source))
+  object.__setattr__(graph, "source_map", frozendict(new_source_map))
+  object.__setattr__(graph, "father_map", frozendict(new_father_map))
+  object.__setattr__(graph, "mother_map", frozendict(new_mother_map))
+  object.__setattr__(graph, "child_map", frozendict(new_child_map))
+  object.__setattr__(graph, "spouse_map", frozendict(new_spouse_map))
 
 
 def person_facts(graph: graph_models.Graph, person_id: str) -> list[graph_models.RoleFact]:
   facts = []
-  for source in graph._person_sources.get(person_id, []):
+  for source in graph.source_map.get(person_id, []):
     person_roles = {role for role, pid in source.role_map.items() if pid == person_id}
+
     for fact in source.role_facts:
       if fact.role in person_roles:
         facts.append(fact)
+
+    for role in person_roles:
+      fact_class = EVENT_FACT_ROLES.get((source.event_type, role))
+      if fact_class and source.event:
+        facts.append(fact_class(role=role, value=source.event))
+
   return facts
 
 
-def person_names(graph: graph_models.Graph, person_id: str) -> list[str]:
-  names: set[str] = set()
+def person_names(graph: graph_models.Graph, person_id: str) -> list[graph_models.Name]:
+  names: set[graph_models.Name] = set()
   for fact in person_facts(graph, person_id):
     if isinstance(fact, graph_models.NameFact):
       names.add(fact.value)
-  return sorted(list(names))
-
-
-def person_parents(graph: graph_models.Graph, person_id: str) -> tuple[str | None, str | None]:
-  return graph._person_parents.get(person_id, (None, None))
-
-
-def person_children(graph: graph_models.Graph, person_id: str) -> list[str]:
-  return graph._person_children.get(person_id, [])
-
-
-def person_child(graph: graph_models.Graph, person_id: str) -> str | None:
-  children = graph._person_children.get(person_id, [])
-  return children[0] if children else None
+  return sorted(list(names), key=str)

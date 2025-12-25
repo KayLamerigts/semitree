@@ -1,0 +1,266 @@
+{
+  "Person": [
+    {
+      "@pid": "Person99845",
+      "PersonName": {
+        "PersonNameFirstName": "Joannes Franciscus",
+        "PersonNameLastName": "Deneyer"
+      },
+      "Gender": "Man",
+      "Residence": {
+        "Place": "Halle"
+      },
+      "Age": {
+        "PersonAgeYears": "29"
+      },
+      "BirthDate": {
+        "Year": "1891",
+        "Month": "1",
+        "Day": "31"
+      },
+      "BirthPlace": {
+        "Country": "Belgi\u00eb",
+        "Place": "Beersel"
+      },
+      "Profession": "veehandelaar",
+      "MaritalStatus": "other:weduwnaar",
+      "PersonRemark": {
+        "@Key": "Opmerking",
+        "Value": "Voldaan aan de militie dienstplicht."
+      }
+    },
+    {
+      "@pid": "Person756725",
+      "PersonName": {
+        "PersonNameFirstName": "Cecile Marguerite Jacqueline Romaine",
+        "PersonNameLastName": "Smulders"
+      },
+      "Gender": "Vrouw",
+      "Residence": {
+        "Place": "Dworp"
+      },
+      "Age": {
+        "PersonAgeYears": "24"
+      },
+      "BirthDate": {
+        "Year": "1896",
+        "Month": "7",
+        "Day": "20"
+      },
+      "BirthPlace": {
+        "Country": "Belgi\u00eb",
+        "Place": "Dworp"
+      },
+      "Profession": "zonder beroep"
+    },
+    {
+      "@pid": "Person1413605",
+      "PersonName": {
+        "PersonNameFirstName": "Jan Frans",
+        "PersonNameLastName": "Deneyer"
+      },
+      "Gender": "Man",
+      "Residence": {
+        "Place": "Halle"
+      },
+      "PersonRemark": {
+        "@Key": "deat_plac",
+        "Value": "Halle"
+      }
+    },
+    {
+      "@pid": "Person2466935",
+      "PersonName": {
+        "PersonNameFirstName": "Joanna Adela",
+        "PersonNameLastName": "Simeons"
+      },
+      "Gender": "Vrouw",
+      "Residence": {
+        "Place": "Halle"
+      },
+      "Profession": "zonder beroep"
+    },
+    {
+      "@pid": "Person3123815",
+      "PersonName": {
+        "PersonNameFirstName": "Jaak",
+        "PersonNameLastName": "Smulders"
+      },
+      "Gender": "Man",
+      "Residence": {
+        "Place": "Dworp"
+      },
+      "Age": {
+        "PersonAgeYears": "61"
+      },
+      "Profession": "smid"
+    },
+    {
+      "@pid": "Person3780695",
+      "PersonName": {
+        "PersonNameFirstName": "Maria",
+        "PersonNameLastName": "Algoet"
+      },
+      "Gender": "Vrouw",
+      "Residence": {
+        "Place": "Dworp"
+      },
+      "Age": {
+        "PersonAgeYears": "51"
+      },
+      "Profession": "huishoudster"
+    },
+    {
+      "@pid": "Person3997785",
+      "PersonName": {
+        "PersonNameFirstName": "Petronilla",
+        "PersonNameLastName": "Mommaert"
+      },
+      "Gender": "Vrouw",
+      "PersonRemark": [
+        {
+          "@Key": "Opmerking",
+          "Value": []
+        },
+        {
+          "@Key": "deat_date",
+          "Value": "1919-08-20"
+        },
+        {
+          "@Key": "deat_plac",
+          "Value": "Halle"
+        }
+      ]
+    },
+    {
+      "@pid": "Person5649465",
+      "PersonName": {
+        "PersonNameFirstName": "Jan Baptist",
+        "PersonNameLastName": "Deneyer"
+      },
+      "Gender": "Man",
+      "Residence": {
+        "Place": "Beersel"
+      },
+      "Age": {
+        "PersonAgeYears": "48"
+      },
+      "Profession": "bierhandelaar"
+    },
+    {
+      "@pid": "Person5649475",
+      "PersonName": {
+        "PersonNameFirstName": "Karel",
+        "PersonNameLastName": "Smulders"
+      },
+      "Gender": "Man",
+      "Residence": {
+        "Place": "Etterbeek"
+      },
+      "Age": {
+        "PersonAgeYears": "27"
+      },
+      "Profession": "smid"
+    }
+  ],
+  "Event": {
+    "@eid": "Event1",
+    "EventType": "Huwelijk",
+    "EventDate": {
+      "Year": "1920",
+      "Month": "10",
+      "Day": "26"
+    },
+    "EventPlace": {
+      "Country": "Belgi\u00eb",
+      "Place": "Dworp"
+    }
+  },
+  "RelationEP": [
+    {
+      "PersonKeyRef": "Person99845",
+      "EventKeyRef": "Event1",
+      "RelationType": "Bruidegom"
+    },
+    {
+      "PersonKeyRef": "Person756725",
+      "EventKeyRef": "Event1",
+      "RelationType": "Bruid"
+    },
+    {
+      "PersonKeyRef": "Person1413605",
+      "EventKeyRef": "Event1",
+      "RelationType": "Vader van de bruidegom"
+    },
+    {
+      "PersonKeyRef": "Person2466935",
+      "EventKeyRef": "Event1",
+      "RelationType": "Moeder van de bruidegom"
+    },
+    {
+      "PersonKeyRef": "Person3123815",
+      "EventKeyRef": "Event1",
+      "RelationType": "Vader van de bruid"
+    },
+    {
+      "PersonKeyRef": "Person3780695",
+      "EventKeyRef": "Event1",
+      "RelationType": "Moeder van de bruid"
+    },
+    {
+      "PersonKeyRef": "Person3997785",
+      "EventKeyRef": "Event1",
+      "RelationType": "other:Vorige partner bruidegom"
+    },
+    {
+      "PersonKeyRef": "Person5649465",
+      "EventKeyRef": "Event1",
+      "RelationType": "Getuige"
+    },
+    {
+      "PersonKeyRef": "Person5649475",
+      "EventKeyRef": "Event1",
+      "RelationType": "Getuige"
+    }
+  ],
+  "Source": {
+    "SourcePlace": {
+      "Country": "Belgi\u00eb",
+      "Place": "Leuven"
+    },
+    "SourceIndexDate": {
+      "From": "1792-01-01",
+      "To": "1919-12-31"
+    },
+    "SourceDate": {
+      "Year": "1920",
+      "Month": "10",
+      "Day": "26"
+    },
+    "SourceType": "BS Huwelijk",
+    "SourceReference": {
+      "Place": "Leuven",
+      "InstitutionName": "Rijksarchief Belgi\u00eb (Leuven)",
+      "Collection": "Burgerlijke stand Provincie Vlaams Brabant",
+      "DocumentNumber": "84"
+    },
+    "SourceLastChangeDate": "2023-06-23",
+    "SourceDigitalOriginal": "https://search.arch.be/nl/zoeken-naar-personen/zoekresultaat/weergave/akte/id/HUBRA_00372529_0",
+    "RecordIdentifier": "HUBRA_00372529_0",
+    "RecordGUID": "{709fbcad-2d48-5bc5-184c-95b6ad7447e0}",
+    "SourceRemark": [
+      {
+        "@Key": "Opmerking",
+        "Value": "Huwelijkscontract bij notaris Possoz Joseph te Halle op 22/10/1920"
+      },
+      {
+        "@Key": "Vrijwilliger",
+        "Value": "Demogen Vlaams-Brabant en Brussel (project huvlb20)"
+      },
+      {
+        "@Key": "Provenance",
+        "Value": "DemogenVlaamsBrabant20.mdb > mdb-export > abl/demogen/csv2a2a.pl"
+      }
+    ]
+  }
+}

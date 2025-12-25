@@ -49,7 +49,7 @@ test:
 	uv run pytest
 
 test-watch:
-	uv run ptw . --now
+	uv run pytest-watcher . --now
 
 format:
 	uv run ruff format .

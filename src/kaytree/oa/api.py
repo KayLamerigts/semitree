@@ -1,5 +1,4 @@
 import time
-from dataclasses import dataclass
 from urllib.parse import urlencode
 
 import requests
@@ -19,20 +18,6 @@ def _wait_for_rate_limit() -> None:
   _last_request_time = time.time()
 
 
-@dataclass
-class SearchResult:
-  docs: list[dict]
-  url: str
-  params: dict
-
-
-@dataclass
-class ShowResult:
-  record: dict
-  url: str
-  params: dict
-
-
 def search(
   name: str,
   source_type: str | None = None,
@@ -40,7 +25,8 @@ def search(
   year_end: int | None = None,
   number_show: int = 50,
   timeout: int = 30,
-) -> SearchResult:
+) -> tuple[str, str]:
+  """Search for records. Returns (url, response_body)."""
   _wait_for_rate_limit()
 
   # Build name query with year range if provided
@@ -65,13 +51,12 @@ def search(
 
   response = requests.get(url, timeout=timeout)
   response.raise_for_status()
-  data = response.json()
 
-  docs = data.get("response", {}).get("docs", [])
-  return SearchResult(docs=docs, url=url, params=params)
+  return url, response.text
 
 
-def show(archive: str, identifier: str, timeout: int = 30) -> ShowResult:
+def show(archive: str, identifier: str, timeout: int = 30) -> tuple[str, str]:
+  """Get a single record. Returns (url, response_body)."""
   _wait_for_rate_limit()
 
   params = {
@@ -83,23 +68,18 @@ def show(archive: str, identifier: str, timeout: int = 30) -> ShowResult:
 
   response = requests.get(url, timeout=timeout)
   response.raise_for_status()
-  data = response.json()
 
-  return ShowResult(record=data, url=url, params=params)
-
-
-def get_record_from_url(oa_url: str, timeout: int = 30) -> ShowResult:
-  archive, identifier = parse_oa_url(oa_url)
-  return show(archive, identifier, timeout=timeout)
+  return url, response.text
 
 
-def parse_oa_url(url: str) -> tuple[str, str]:
-  """Extract archive and identifier from an OpenArchieven URL."""
+def parse_record_url(url: str) -> tuple[str, str]:
+  """Extract (archive, identifier) from a URL like https://www.openarchieven.nl/rhl:abc123."""
   parts = url.rstrip("/").split("/")[-1]
   if ":" in parts:
     return tuple(parts.split(":", 1))
   raise ValueError(f"Invalid OpenArchieven URL: {url}")
 
 
-def build_oa_url(archive: str, identifier: str) -> str:
+def build_record_url(archive: str, identifier: str) -> str:
+  """Build an OpenArchieven URL from archive and identifier."""
   return f"https://www.openarchieven.nl/{archive}:{identifier}"

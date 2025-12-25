@@ -1,0 +1,157 @@
+{
+  "Person": [
+    {
+      "@pid": "Person:b8cdab9a-cc1b-337e-3f4d-b3e178b920c4",
+      "PersonName": {
+        "PersonNameFirstName": "Adriana Anna Maria",
+        "PersonNamePrefixLastName": "van",
+        "PersonNameLastName": "Herpt"
+      },
+      "Gender": "Onbekend",
+      "Residence": {
+        "Place": "Drunen"
+      },
+      "Profession": "zonder beroep"
+    },
+    {
+      "@pid": "Person:5d768c0a-f8b8-a088-c745-0e8731be55d8",
+      "PersonName": {
+        "PersonNameFirstName": "Jan Johannesze",
+        "PersonNamePrefixLastName": "van",
+        "PersonNameLastName": "Loon"
+      },
+      "Gender": "Onbekend",
+      "Residence": {
+        "Place": "Drunen"
+      },
+      "Age": {
+        "PersonAgeLiteral": "56"
+      },
+      "Profession": "landbouwer"
+    },
+    {
+      "@pid": "Person:b1cdf35b-0542-46c4-eb76-6ca86584474b",
+      "PersonName": {
+        "PersonNameFirstName": "Johannes",
+        "PersonNameLastName": "Veltman"
+      },
+      "Gender": "Onbekend",
+      "Residence": {
+        "Place": "Drunen"
+      },
+      "Age": {
+        "PersonAgeLiteral": "59"
+      },
+      "Profession": "secretaris"
+    },
+    {
+      "@pid": "Person:fb5f2eaf-76e2-9d2c-53b9-ad38da6960cd",
+      "PersonName": {
+        "PersonNameFirstName": "Cornelis Leonardus Josephus",
+        "PersonNameLastName": "Pijnenborg"
+      },
+      "Gender": "Man",
+      "BirthDate": {
+        "Year": "1898",
+        "Month": "3",
+        "Day": "27"
+      },
+      "BirthPlace": {
+        "Place": "Drunen"
+      }
+    },
+    {
+      "@pid": "Person:46d757f9-ae7b-edfb-4ecd-9feb585c0f81",
+      "PersonName": {
+        "PersonNameFirstName": "Godefridus",
+        "PersonNameLastName": "Pijnenborg"
+      },
+      "Gender": "Onbekend",
+      "Residence": {
+        "Place": "Drunen"
+      },
+      "Age": {
+        "PersonAgeLiteral": "35"
+      },
+      "Profession": "landbouwer"
+    }
+  ],
+  "Event": {
+    "@eid": "Event1",
+    "EventType": "Geboorte",
+    "EventDate": {
+      "Year": "1898",
+      "Month": "3",
+      "Day": "27"
+    },
+    "EventPlace": {
+      "Place": "Drunen"
+    }
+  },
+  "RelationEP": [
+    {
+      "PersonKeyRef": "Person:b8cdab9a-cc1b-337e-3f4d-b3e178b920c4",
+      "EventKeyRef": "Event1",
+      "RelationType": "Moeder"
+    },
+    {
+      "PersonKeyRef": "Person:5d768c0a-f8b8-a088-c745-0e8731be55d8",
+      "EventKeyRef": "Event1",
+      "RelationType": "Getuige"
+    },
+    {
+      "PersonKeyRef": "Person:b1cdf35b-0542-46c4-eb76-6ca86584474b",
+      "EventKeyRef": "Event1",
+      "RelationType": "Getuige"
+    },
+    {
+      "PersonKeyRef": "Person:fb5f2eaf-76e2-9d2c-53b9-ad38da6960cd",
+      "EventKeyRef": "Event1",
+      "RelationType": "Kind"
+    },
+    {
+      "PersonKeyRef": "Person:46d757f9-ae7b-edfb-4ecd-9feb585c0f81",
+      "EventKeyRef": "Event1",
+      "RelationType": "Vader"
+    }
+  ],
+  "Source": {
+    "SourcePlace": {
+      "Place": "Drunen"
+    },
+    "SourceIndexDate": {
+      "From": "1898-03-27",
+      "To": "1898-03-27"
+    },
+    "SourceDate": {
+      "Year": "1898",
+      "Month": "3",
+      "Day": "27"
+    },
+    "SourceType": "BS Geboorte",
+    "SourceReference": {
+      "Place": "Heusden en Altena",
+      "InstitutionName": "Streekarchief Langstraat Heusden Altena",
+      "Archive": "1025",
+      "Collection": "Bron: Burgerlijke standregister, Deel: 3116, Periode: 1891-1900",
+      "Book": "Geboorteregister",
+      "RegistryNumber": "3116",
+      "DocumentNumber": "24"
+    },
+    "SourceAvailableScans": {
+      "Scan": {
+        "OrderSequenceNumber": "1",
+        "Uri": "https://images.memorix.nl/sha/thumb/640x480/e714ac91-d39e-e864-dd20-59066294dbf6.jpg",
+        "UriViewer": "https://salha.nl/bronnen/genealogy/personen/deeds/e412b62b-a251-02f3-4a43-d1e92dc02d67",
+        "UriPreview": "https://images.memorix.nl/sha/thumb/250x250/e714ac91-d39e-e864-dd20-59066294dbf6.jpg"
+      }
+    },
+    "SourceLastChangeDate": "2021-10-15",
+    "SourceDigitalOriginal": "https://salha.nl/bronnen/genealogy/personen/deeds/e412b62b-a251-02f3-4a43-d1e92dc02d67",
+    "RecordGUID": "{e412b62b-a251-02f3-4a43-d1e92dc02d67}",
+    "SourceRemark": {
+      "@Key": "Provenance",
+      "Value": "A2Acollection oai-pmh_20231214_5971_00005971.xml van SHA"
+    }
+  }
+}
