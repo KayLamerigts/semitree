@@ -9,9 +9,9 @@ def hello(name: str = "world"):
   print(f"Hello, {name}!")
 
 
-def main():
+def cli() -> None:
   app()
 
 
 if __name__ == "__main__":
-  main()
+  cli()

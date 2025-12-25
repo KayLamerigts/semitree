@@ -10,7 +10,8 @@ dependencies = [
 ]
 
 [project.scripts]
-cli = "kaytree.cli:main"
+cli = "kaytree.cli:cli"
+porting = "porting.cli:cli"
 
 [dependency-groups]
 dev = ["ruff", "pytest", "pytest-watcher"]
