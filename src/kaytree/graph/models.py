@@ -12,7 +12,7 @@ class EventType(Enum):
   PERSONAL = "personal"
 
 
-class SourceSource(Enum):
+class SourceOrigin(Enum):
   API = "api"
   MANUAL = "manual"
 
@@ -145,7 +145,7 @@ class Witness:
 
 
 @dataclass(frozen=True)
-class SourceRecord:
+class Source:
   source_id: str
   event_type: EventType
   urls: dict[str, str]
@@ -154,14 +154,14 @@ class SourceRecord:
   role_facts: list[RoleFact]
   witnesses: list[Witness] = field(default_factory=list)
   event: DatePlace | None = None
-  source_source: SourceSource = SourceSource.API
+  origin: SourceOrigin = SourceOrigin.API
 
 
 @dataclass(frozen=True)
 class Graph:
-  sources: tuple[SourceRecord, ...]
+  sources: tuple[Source, ...]
 
-  source_map: frozendict[str, tuple[SourceRecord, ...]]
+  source_map: frozendict[str, tuple[Source, ...]]
 
   # Relationship maps
   father_map: frozendict[str, str]

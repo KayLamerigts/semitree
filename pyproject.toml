@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
-cli = "kaytree.cli:cli"
+main = "kaytree.cli:cli"
 porting = "porting.cli:cli"
 
 [dependency-groups]

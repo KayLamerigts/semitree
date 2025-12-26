@@ -14,13 +14,13 @@ from kaytree.graph.models import (
   RoleFact,
   Sex,
   SexFact,
-  SourceRecord,
-  SourceSource,
+  Source,
+  SourceOrigin,
   Witness,
 )
 from kaytree.oa import api as oa_api
 
-KNOWN_SOURCES: dict[EventType, list[str]] = {
+KNOWN_RECORD_TYPES: dict[EventType, list[str]] = {
   EventType.BIRTH: ["bs geboorte"],
   EventType.DEATH: ["bs overlijden"],
   EventType.MARRIAGE: ["bs huwelijk"],
@@ -32,7 +32,16 @@ KNOWN_EVENTS: dict[EventType, list[str]] = {
   EventType.MARRIAGE: ["huwelijk"],
 }
 
-KNOWN_RELATIONS: dict[Role, list[str]] = {
+# Relations used for API queries
+KNOWN_QUERY_RELATIONS: dict[Role, list[str]] = {
+  Role.CHILD: ["kind"],
+  Role.DECEASED: ["overledene"],
+  Role.HUSBAND: ["bruidegom"],
+  Role.WIFE: ["bruid"],
+}
+
+# Relations used for parsing/understanding source records (superset of query relations)
+KNOWN_PARSE_RELATIONS: dict[Role, list[str]] = {
   Role.CHILD: ["kind"],
   Role.FATHER: ["vader"],
   Role.MOTHER: ["moeder"],
@@ -46,10 +55,10 @@ KNOWN_RELATIONS: dict[Role, list[str]] = {
 }
 
 # Relation types that require gender-based resolution to HUSBAND or WIFE
-SPOUSE_RELATION_TYPES: list[str] = ["partner", "relatie"]
+KNOWN_SPOUSE_RELATIONS: list[str] = ["partner", "relatie"]
 
 # Relation types that should be treated as witnesses
-WITNESS_RELATION_TYPES: list[str] = ["getuige"]
+KNOWN_WITNESS_RELATIONS: list[str] = ["getuige"]
 
 KNOWN_SEXES: dict[Sex, list[str]] = {
   Sex.MALE: ["man"],
@@ -59,7 +68,7 @@ KNOWN_SEXES: dict[Sex, list[str]] = {
 
 def _lookup_event_type(value: str) -> EventType | None:
   normalized = value.lower()
-  for event_type, values in KNOWN_SOURCES.items():
+  for event_type, values in KNOWN_RECORD_TYPES.items():
     if normalized in values:
       return event_type
   for event_type, values in KNOWN_EVENTS.items():
@@ -70,7 +79,7 @@ def _lookup_event_type(value: str) -> EventType | None:
 
 def _lookup_role(value: str) -> Role | None:
   normalized = value.lower()
-  for role, values in KNOWN_RELATIONS.items():
+  for role, values in KNOWN_PARSE_RELATIONS.items():
     if normalized in values:
       return role
   return None
@@ -85,11 +94,11 @@ def _lookup_sex(value: str) -> Sex | None:
 
 
 def _is_witness_relation(relation_type: str) -> bool:
-  return relation_type.lower() in WITNESS_RELATION_TYPES
+  return relation_type.lower() in KNOWN_WITNESS_RELATIONS
 
 
 def _is_spouse_relation(relation_type: str) -> bool:
-  return relation_type.lower() in SPOUSE_RELATION_TYPES
+  return relation_type.lower() in KNOWN_SPOUSE_RELATIONS
 
 
 def _resolve_spouse_role(person_sex: Sex | None, other_sex: Sex | None = None) -> Role:
@@ -190,15 +199,15 @@ def _extract_witness(person: dict) -> Witness:
   return Witness(name=name, age_years=age_years, profession=profession, residence=residence)
 
 
-def to_source(archive: str, identifier: str, url: str, response: str) -> SourceRecord:
-  """Convert an OpenArchieven API response to a SourceRecord."""
+def to_source(archive: str, identifier: str, url: str, response: str) -> Source:
+  """Convert an OpenArchieven API response to a Source."""
   record = json.loads(response)
   source_id = f"{archive}:{identifier}"
 
   # Determine event type from Source.SourceType or Event.EventType
   event_type = None
-  if (source := record.get("Source")) and (source_type := source.get("SourceType")):
-    event_type = _lookup_event_type(source_type)
+  if (source := record.get("Source")) and (record_type_str := source.get("SourceType")):
+    event_type = _lookup_event_type(record_type_str)
   if not event_type and (event := record.get("Event")) and (event_type_str := event.get("EventType")):
     event_type = _lookup_event_type(event_type_str)
   if not event_type:
@@ -319,7 +328,7 @@ def to_source(archive: str, identifier: str, url: str, response: str) -> SourceR
     if source.get("RecordGUID"):
       metadata["record_guid"] = source["RecordGUID"]
     if source.get("SourceType"):
-      metadata["source_type"] = source["SourceType"]
+      metadata["record_type"] = source["SourceType"]
     if (source_date := source.get("SourceDate")) and (parsed := _parse_date(source_date)):
       metadata["source_date"] = f"{parsed.year}-{parsed.month or 1:02d}-{parsed.day or 1:02d}"
     if source.get("SourceLastChangeDate"):
@@ -364,7 +373,7 @@ def to_source(archive: str, identifier: str, url: str, response: str) -> SourceR
   if (event := record.get("Event")) and (event_remark := event.get("EventRemark")) and event_remark.get("Value"):
     metadata["event_remark"] = event_remark["Value"]
 
-  return SourceRecord(
+  return Source(
     source_id=source_id,
     event_type=event_type,
     urls=urls,
@@ -373,5 +382,5 @@ def to_source(archive: str, identifier: str, url: str, response: str) -> SourceR
     role_facts=role_facts,
     witnesses=witnesses,
     event=event_dateplace,
-    source_source=SourceSource.API,
+    origin=SourceOrigin.API,
   )

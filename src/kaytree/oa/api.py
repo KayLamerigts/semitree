@@ -20,7 +20,8 @@ def _wait_for_rate_limit() -> None:
 
 def search(
   name: str,
-  source_type: str | None = None,
+  record_type: str | None = None,
+  relation_type: str | None = None,
   year_start: int | None = None,
   year_end: int | None = None,
   number_show: int = 50,
@@ -44,8 +45,10 @@ def search(
     "number_show": number_show,
     "lang": "nl",
   }
-  if source_type:
-    params["sourcetype"] = source_type
+  if record_type:
+    params["sourcetype"] = record_type
+  if relation_type:
+    params["relationtype"] = relation_type
 
   url = f"{BASE_URL}/search.json?{urlencode(params)}"
 

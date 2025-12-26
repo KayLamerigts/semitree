@@ -1,12 +1,13 @@
 from kaytree.graph import querying as graph_querying
 from kaytree.graph import traversing as graph_traversing
-from kaytree.graph.models import SourceRecord
+from kaytree.graph.models import Source
 
 
-def test_couple_bfs(test_sources_main: list[SourceRecord]) -> None:
+def test_ancestor_couple_bfs(test_sources_main: list[Source]) -> None:
   graph = graph_querying.create_graph(test_sources_main)
 
-  couples = list(graph_traversing.couple_bfs(graph, "P1"))
+  couples: list[tuple[str | None, str | None]] = []
+  graph_traversing.ancestor_couple_bfs(graph, "P1", lambda f, m: couples.append((f, m)))
 
   # BFS order:
   # 1. P1's parents: (P2, P3)

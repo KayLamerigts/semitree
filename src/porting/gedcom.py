@@ -11,12 +11,12 @@ from kaytree.graph.models import (
   Name,
   NameFact,
   Role,
-  SourceRecord,
-  SourceSource,
+  Source,
+  SourceOrigin,
 )
 
 
-def load(path: Path, reference_id: str, num_generations: int) -> list[SourceRecord]:
+def load(path: Path, reference_id: str, num_generations: int) -> list[Source]:
   """Load a GEDCOM file and extract sources for ancestors up to num_generations."""
   parser = Parser()
   parser.parse_file(str(path))
@@ -49,7 +49,7 @@ def load(path: Path, reference_id: str, num_generations: int) -> list[SourceReco
           queue.append((parent.get_pointer(), generation + 1))
 
   # Create sources for each person
-  sources: list[SourceRecord] = []
+  sources: list[Source] = []
   for person_id in person_ids:
     individual = elements.get(person_id)
     if not isinstance(individual, IndividualElement):
@@ -64,9 +64,9 @@ def _create_person_sources(
   parser: Parser,
   individual: IndividualElement,
   elements: dict,
-) -> list[SourceRecord]:
-  """Create SourceRecords for a person's birth (with parents)."""
-  sources: list[SourceRecord] = []
+) -> list[Source]:
+  """Create Sources for a person's birth (with parents)."""
+  sources: list[Source] = []
   person_id = individual.get_pointer()
 
   # Get name
@@ -111,7 +111,7 @@ def _create_person_sources(
         )
 
   sources.append(
-    SourceRecord(
+    Source(
       source_id=f"gedcom:{person_id}:birth",
       event_type=EventType.BIRTH,
       urls={},
@@ -119,7 +119,7 @@ def _create_person_sources(
       role_map=role_map,
       role_facts=role_facts,
       event=birth_event,
-      source_source=SourceSource.MANUAL,
+      origin=SourceOrigin.MANUAL,
     )
   )
 

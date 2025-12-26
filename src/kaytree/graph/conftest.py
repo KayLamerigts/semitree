@@ -9,12 +9,12 @@ from kaytree.graph.models import (
   NameFact,
   ProfessionFact,
   Role,
-  SourceRecord,
+  Source,
 )
 
 
 @pytest.fixture
-def test_sources_main() -> list[SourceRecord]:
+def test_sources_main() -> list[Source]:
   """
   Family tree:
 
@@ -44,7 +44,7 @@ def test_sources_main() -> list[SourceRecord]:
   """
   return [
     # Birth of P1 (reference person)
-    SourceRecord(
+    Source(
       source_id="S0",
       event_type=EventType.BIRTH,
       urls={"openarchieven": "https://example.com/s0"},
@@ -62,7 +62,7 @@ def test_sources_main() -> list[SourceRecord]:
       ],
     ),
     # Marriage of P1
-    SourceRecord(
+    Source(
       source_id="S1",
       event_type=EventType.MARRIAGE,
       urls={"openarchieven": "https://example.com/s1"},
@@ -84,7 +84,7 @@ def test_sources_main() -> list[SourceRecord]:
       ],
     ),
     # Birth of P2 (P1's father)
-    SourceRecord(
+    Source(
       source_id="S2",
       event_type=EventType.BIRTH,
       urls={"openarchieven": "https://example.com/s2"},
@@ -103,7 +103,7 @@ def test_sources_main() -> list[SourceRecord]:
       ],
     ),
     # Death of P2
-    SourceRecord(
+    Source(
       source_id="S3",
       event_type=EventType.DEATH,
       urls={"openarchieven": "https://example.com/s3"},
@@ -121,7 +121,7 @@ def test_sources_main() -> list[SourceRecord]:
       ],
     ),
     # Death of P3 (P1's mother)
-    SourceRecord(
+    Source(
       source_id="S4",
       event_type=EventType.DEATH,
       urls={"openarchieven": "https://example.com/s4"},
@@ -135,7 +135,7 @@ def test_sources_main() -> list[SourceRecord]:
       ],
     ),
     # Birth of P4 (P2's father), different name spelling
-    SourceRecord(
+    Source(
       source_id="S5",
       event_type=EventType.BIRTH,
       urls={"openarchieven": "https://example.com/s5"},
@@ -151,7 +151,7 @@ def test_sources_main() -> list[SourceRecord]:
       ],
     ),
     # Birth of P3 (P1's mother) - father unknown
-    SourceRecord(
+    Source(
       source_id="S6",
       event_type=EventType.BIRTH,
       urls={"openarchieven": "https://example.com/s6"},
@@ -167,7 +167,7 @@ def test_sources_main() -> list[SourceRecord]:
       ],
     ),
     # Birth of P5 (P3's mother)
-    SourceRecord(
+    Source(
       source_id="S7",
       event_type=EventType.BIRTH,
       urls={"openarchieven": "https://example.com/s7"},

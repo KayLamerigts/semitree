@@ -11,8 +11,8 @@ from kaytree.graph.models import (
   Role,
   Sex,
   SexFact,
-  SourceRecord,
-  SourceSource,
+  Source,
+  SourceOrigin,
 )
 from kaytree.oa import api as oa_api
 from kaytree.oa import parsing as oa_parsing
@@ -37,13 +37,13 @@ FAMILY_TREE = {
 }
 
 
-def load(path: Path) -> list[SourceRecord]:
+def load(path: Path) -> list[Source]:
   """Load all legacy JSON files from a directory.
 
   For records with openarchieven URLs, fetches from the API to get complete data.
   For records without URLs (personal/manual), converts the legacy format directly.
   """
-  sources: list[SourceRecord] = []
+  sources: list[Source] = []
 
   for file_path in sorted(path.glob("*.json")):
     with open(file_path) as f:
@@ -71,7 +71,7 @@ def load(path: Path) -> list[SourceRecord]:
   return sources
 
 
-def _fetch_from_api(oa_url: str) -> SourceRecord | None:
+def _fetch_from_api(oa_url: str) -> Source | None:
   """Fetch a record from the OpenArchieven API."""
   try:
     archive, identifier = oa_api.parse_record_url(oa_url)
@@ -82,12 +82,12 @@ def _fetch_from_api(oa_url: str) -> SourceRecord | None:
     return None
 
 
-def _get_source_source(data: dict) -> SourceSource:
-  """Determine source_source based on whether record has openarchieven URL."""
+def _get_origin(data: dict) -> SourceOrigin:
+  """Determine origin based on whether record has openarchieven URL."""
   urls = data.get("urls") or {}
   if isinstance(urls, dict) and urls.get("openarchieven"):
-    return SourceSource.API
-  return SourceSource.MANUAL
+    return SourceOrigin.API
+  return SourceOrigin.MANUAL
 
 
 def _get_urls(data: dict) -> dict[str, str]:
@@ -98,7 +98,7 @@ def _get_urls(data: dict) -> dict[str, str]:
   return {k: v for k, v in urls.items() if isinstance(v, str)}
 
 
-def _convert_personal(data: dict) -> SourceRecord | None:
+def _convert_personal(data: dict) -> Source | None:
   """Convert personal type (contemporary person, no public records)."""
   subject = data["subjects"][0]
   facts = data["facts"]
@@ -129,7 +129,7 @@ def _convert_personal(data: dict) -> SourceRecord | None:
   if birth_date or birth_place:
     birth_event = DatePlace(date=birth_date, place=birth_place)
 
-  return SourceRecord(
+  return Source(
     source_id=f"legacy:{subject}:birth:{data['number']}",
     event_type=EventType.BIRTH,
     urls=_get_urls(data),
@@ -137,11 +137,11 @@ def _convert_personal(data: dict) -> SourceRecord | None:
     role_map=role_map,
     role_facts=role_facts,
     event=birth_event,
-    source_source=SourceSource.MANUAL,
+    origin=SourceOrigin.MANUAL,
   )
 
 
-def _convert_birth(data: dict) -> SourceRecord | None:
+def _convert_birth(data: dict) -> Source | None:
   """Convert birth record from archives."""
   subject = data["subjects"][0]
   facts = data["facts"]
@@ -176,7 +176,7 @@ def _convert_birth(data: dict) -> SourceRecord | None:
   if birth_date or birth_place:
     birth_event = DatePlace(date=birth_date, place=birth_place)
 
-  return SourceRecord(
+  return Source(
     source_id=f"legacy:{subject}:birth:{data['number']}",
     event_type=EventType.BIRTH,
     urls=_get_urls(data),
@@ -184,11 +184,11 @@ def _convert_birth(data: dict) -> SourceRecord | None:
     role_map=role_map,
     role_facts=role_facts,
     event=birth_event,
-    source_source=_get_source_source(data),
+    origin=_get_origin(data),
   )
 
 
-def _convert_death(data: dict) -> SourceRecord | None:
+def _convert_death(data: dict) -> Source | None:
   """Convert death record from archives."""
   subject = data["subjects"][0]
   facts = data["facts"]
@@ -221,7 +221,7 @@ def _convert_death(data: dict) -> SourceRecord | None:
   if death_date or death_place:
     death_event = DatePlace(date=death_date, place=death_place)
 
-  return SourceRecord(
+  return Source(
     source_id=f"legacy:{subject}:death:{data['number']}",
     event_type=EventType.DEATH,
     urls=_get_urls(data),
@@ -229,11 +229,11 @@ def _convert_death(data: dict) -> SourceRecord | None:
     role_map=role_map,
     role_facts=role_facts,
     event=death_event,
-    source_source=_get_source_source(data),
+    origin=_get_origin(data),
   )
 
 
-def _convert_marriage(data: dict) -> SourceRecord | None:
+def _convert_marriage(data: dict) -> Source | None:
   """Convert marriage record from archives."""
   subjects = data["subjects"]
   groom_id = subjects[0]
@@ -290,7 +290,7 @@ def _convert_marriage(data: dict) -> SourceRecord | None:
   if marriage_date or marriage_place:
     marriage_event = DatePlace(date=marriage_date, place=marriage_place)
 
-  return SourceRecord(
+  return Source(
     source_id=f"legacy:{groom_id}_{bride_id}:marriage:{data['number']}",
     event_type=EventType.MARRIAGE,
     urls=_get_urls(data),
@@ -298,7 +298,7 @@ def _convert_marriage(data: dict) -> SourceRecord | None:
     role_map=role_map,
     role_facts=role_facts,
     event=marriage_event,
-    source_source=_get_source_source(data),
+    origin=_get_origin(data),
   )
 
 

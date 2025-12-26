@@ -1,10 +1,10 @@
 from pathlib import Path
 
 from kaytree.graph import source_storage
-from kaytree.graph.models import SourceRecord
+from kaytree.graph.models import Source
 
 
-def test_write_and_load(test_sources_main: list[SourceRecord], tmp_path: Path) -> None:
+def test_write_and_load(test_sources_main: list[Source], tmp_path: Path) -> None:
   path = tmp_path / "sources"
 
   source_storage.write(path, test_sources_main)
@@ -15,7 +15,7 @@ def test_write_and_load(test_sources_main: list[SourceRecord], tmp_path: Path) -
   assert len(loaded) == len(test_sources_main)
 
 
-def test_write_source(test_sources_main: list[SourceRecord], tmp_path: Path) -> None:
+def test_write_source(test_sources_main: list[Source], tmp_path: Path) -> None:
   path = tmp_path / "sources"
 
   source_storage.write_source(path, test_sources_main[0])
