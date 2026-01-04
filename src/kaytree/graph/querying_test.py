@@ -61,9 +61,12 @@ def test_child_map(test_sources_main: list[Source]) -> None:
 def test_spouse_map(test_sources_main: list[Source]) -> None:
   graph = graph_querying.create_graph(test_sources_main)
 
+  # Explicit from marriage record
   assert graph.spouse_map.get("P1") == "P11"
   assert graph.spouse_map.get("P11") == "P1"
-  assert graph.spouse_map.get("P2") is None
+  # Inferred from shared parentage (P2 and P3 are parents of P1)
+  assert graph.spouse_map.get("P2") == "P3"
+  assert graph.spouse_map.get("P3") == "P2"
 
 
 def test_graph_immutable(test_sources_main: list[Source]) -> None:

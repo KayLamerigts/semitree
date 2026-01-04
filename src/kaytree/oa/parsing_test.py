@@ -1,5 +1,6 @@
 """Comprehensive tests for OpenArchieven API parsing using real API response fixtures."""
 
+import json
 from pathlib import Path
 
 from kaytree.graph.models import (
@@ -21,9 +22,9 @@ from kaytree.oa import parsing
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 
 
-def load_fixture(name: str) -> str:
+def load_fixture(name: str) -> dict:
   with open(FIXTURES_DIR / name) as f:
-    return f.read()
+    return json.load(f)
 
 
 class TestBirthRecord:
@@ -31,7 +32,7 @@ class TestBirthRecord:
 
   def setup_method(self):
     response = load_fixture("FFF_birth_0.json")
-    self.source = parsing.to_source("rhl", "6551ff53-2d47-13ba-4f09-41fe920dbac2", "http://api", response)
+    self.source = parsing.to_source("rhl", "6551ff53-2d47-13ba-4f09-41fe920dbac2", "http://api", response, Sex.MALE)
 
   def test_basic_fields(self):
     assert self.source.source_id == "rhl:6551ff53-2d47-13ba-4f09-41fe920dbac2"
@@ -83,7 +84,8 @@ class TestDeathWithPartner:
 
   def setup_method(self):
     response = load_fixture("FFF_death_0.json")
-    self.source = parsing.to_source("rhl", "a24fa9b9-23b9-0f25-03b8-1d59c50669f2", "http://api", response)
+    # Deceased is Adolf (male), so spouse should be WIFE
+    self.source = parsing.to_source("rhl", "a24fa9b9-23b9-0f25-03b8-1d59c50669f2", "http://api", response, Sex.MALE)
 
   def test_basic_fields(self):
     assert self.source.source_id == "rhl:a24fa9b9-23b9-0f25-03b8-1d59c50669f2"
@@ -122,7 +124,8 @@ class TestDeathWithRelationPP:
 
   def setup_method(self):
     response = load_fixture("FMM_death_0.json")
-    self.source = parsing.to_source("bhi", "3de35cee-a189-9ac5-7946-fe572dfec5e4", "http://api", response)
+    # Deceased is Petronella (female), so spouse should be HUSBAND
+    self.source = parsing.to_source("bhi", "3de35cee-a189-9ac5-7946-fe572dfec5e4", "http://api", response, Sex.FEMALE)
 
   def test_basic_fields(self):
     assert self.source.source_id == "bhi:3de35cee-a189-9ac5-7946-fe572dfec5e4"
@@ -134,8 +137,8 @@ class TestDeathWithRelationPP:
     assert Role.DECEASED in self.source.role_map
     assert Role.FATHER in self.source.role_map
     assert Role.MOTHER in self.source.role_map
-    # Johannes Smulders from RelationPP should be captured
-    assert Role.WIFE in self.source.role_map or Role.HUSBAND in self.source.role_map
+    # Johannes Smulders from RelationPP should be HUSBAND (deceased is female)
+    assert Role.HUSBAND in self.source.role_map
     assert len(self.source.role_map) == 4
 
   def test_deceased_facts(self):
@@ -144,9 +147,8 @@ class TestDeathWithRelationPP:
     )
 
   def test_spouse_from_relation_pp_has_facts(self):
-    """Johannes Smulders from RelationPP should have name captured."""
-    spouse_role = Role.WIFE if Role.WIFE in self.source.role_map else Role.HUSBAND
-    assert NameFact(role=spouse_role, value=Name(first="Johannes", last="Smulders")) in self.source.role_facts
+    """Johannes Smulders from RelationPP should have name captured as HUSBAND."""
+    assert NameFact(role=Role.HUSBAND, value=Name(first="Johannes", last="Smulders")) in self.source.role_facts
 
   def test_scan_metadata(self):
     scans = self.source.metadata.get("scans", [])
@@ -163,7 +165,8 @@ class TestBirthWithWitnessesAndExtendedFields:
 
   def setup_method(self):
     response = load_fixture("MFF_birth_0.json")
-    self.source = parsing.to_source("sha", "e412b62b-a251-02f3-4a43-d1e92dc02d67", "http://api", response)
+    # Child is Cornelis (male)
+    self.source = parsing.to_source("sha", "e412b62b-a251-02f3-4a43-d1e92dc02d67", "http://api", response, Sex.MALE)
 
   def test_basic_fields(self):
     assert self.source.source_id == "sha:e412b62b-a251-02f3-4a43-d1e92dc02d67"
@@ -240,7 +243,8 @@ class TestMarriageWithWitnesses:
 
   def setup_method(self):
     response = load_fixture("marriage_with_witnesses.json")
-    self.source = parsing.to_source("abl", "709fbcad-2d48-5bc5-184c-95b6ad7447e0", "http://api", response)
+    # Searching for husband's marriage (Joannes Franciscus Deneyer)
+    self.source = parsing.to_source("abl", "709fbcad-2d48-5bc5-184c-95b6ad7447e0", "http://api", response, Sex.MALE)
 
   def test_basic_fields(self):
     assert self.source.source_id == "abl:709fbcad-2d48-5bc5-184c-95b6ad7447e0"
@@ -342,3 +346,126 @@ class TestMarriageWithWitnesses:
     # SourceRemark is a list
     assert "source_remarks" in self.source.metadata
     assert len(self.source.metadata["source_remarks"]) == 3
+
+
+class TestParseNameString:
+  """Test parsing name strings with Dutch prefixes."""
+
+  def test_simple_name(self):
+    name = parsing.parse_name_string("Petrus Smulders")
+    assert name == Name(first="Petrus", last="Smulders")
+
+  def test_name_with_prefix(self):
+    name = parsing.parse_name_string("Maria van de Berg")
+    assert name == Name(first="Maria", last="Berg", prefix="van de")
+
+  def test_name_with_second_name(self):
+    name = parsing.parse_name_string("Jan Pieter Jansen")
+    assert name == Name(first="Jan", second="Pieter", last="Jansen")
+
+  def test_name_with_second_and_prefix(self):
+    name = parsing.parse_name_string("Jan Pieter van den Berg")
+    assert name == Name(first="Jan", second="Pieter", last="Berg", prefix="van den")
+
+  def test_single_word(self):
+    name = parsing.parse_name_string("Smulders")
+    assert name == Name(first="", last="Smulders")
+
+  def test_empty_string(self):
+    assert parsing.parse_name_string("") is None
+
+  def test_whitespace_only(self):
+    assert parsing.parse_name_string("   ") is None
+
+
+class TestExtractPreviousSpouse:
+  """Test extracting previous spouse from SourceRemark."""
+
+  def test_weduwe_van_simple(self):
+    remark = [{"@Key": "Opmerking", "Value": "Eerder weduwe van Petrus Smulders."}]
+    name = parsing._extract_previous_spouse(remark)
+    assert name == Name(first="Petrus", last="Smulders")
+
+  def test_weduwnaar_van(self):
+    remark = [{"@Key": "Opmerking", "Value": "weduwnaar van Maria de Jong"}]
+    name = parsing._extract_previous_spouse(remark)
+    assert name == Name(first="Maria", last="Jong", prefix="de")
+
+  def test_case_insensitive(self):
+    remark = [{"Value": "WEDUWE VAN Jan Jansen"}]
+    name = parsing._extract_previous_spouse(remark)
+    assert name == Name(first="Jan", last="Jansen")
+
+  def test_no_match(self):
+    remark = [{"Value": "Some other remark about something else"}]
+    assert parsing._extract_previous_spouse(remark) is None
+
+  def test_empty_list(self):
+    assert parsing._extract_previous_spouse([]) is None
+
+  def test_none_input(self):
+    assert parsing._extract_previous_spouse(None) is None
+
+  def test_single_dict(self):
+    remark = {"Value": "weduwe van Petrus Smulders"}
+    name = parsing._extract_previous_spouse(remark)
+    assert name == Name(first="Petrus", last="Smulders")
+
+
+class TestPreviousSpouseFromPersonRemark:
+  """Test extraction of previous spouse from PersonRemark on deceased person."""
+
+  def test_previous_spouse_from_person_remark(self):
+    """Test that previous_spouse is extracted from PersonRemark when not in SourceRemark."""
+
+    # Create a minimal record with PersonRemark on the deceased
+    record = {
+      "Person": [
+        {
+          "@pid": "Person:deceased",
+          "PersonName": {"PersonNameFirstName": "Cornelia", "PersonNameLastName": "Witlox"},
+          "Gender": "Vrouw",
+          "PersonRemark": {"@Key": "diversen", "Value": "weduwe van Petrus Smulders"},
+        },
+        {
+          "@pid": "Person:spouse",
+          "PersonName": {
+            "PersonNameFirstName": "Frans",
+            "PersonNamePrefixLastName": "van de",
+            "PersonNameLastName": "Laak",
+          },
+        },
+      ],
+      "Event": {"EventType": "Overlijden", "EventDate": {"Year": "1916", "Month": "2", "Day": "2"}},
+      "RelationEP": [
+        {"PersonKeyRef": "Person:deceased", "RelationType": "Overledene"},
+        {"PersonKeyRef": "Person:spouse", "RelationType": "Relatie"},
+      ],
+      "Source": {"SourceType": "BS Overlijden"},
+    }
+
+    source = parsing.to_source("rat", "test-id", "http://api", record, Sex.FEMALE)
+    assert source.previous_spouse == Name(first="Petrus", last="Smulders")
+
+  def test_source_remark_takes_precedence(self):
+    """Test that SourceRemark is checked first, PersonRemark only if SourceRemark empty."""
+    record = {
+      "Person": [
+        {
+          "@pid": "Person:deceased",
+          "PersonName": {"PersonNameFirstName": "Cornelia", "PersonNameLastName": "Witlox"},
+          "Gender": "Vrouw",
+          "PersonRemark": {"@Key": "diversen", "Value": "weduwe van Someone Else"},
+        },
+      ],
+      "Event": {"EventType": "Overlijden", "EventDate": {"Year": "1916"}},
+      "RelationEP": [{"PersonKeyRef": "Person:deceased", "RelationType": "Overledene"}],
+      "Source": {
+        "SourceType": "BS Overlijden",
+        "SourceRemark": {"Value": "Eerder weduwe van Petrus Smulders."},
+      },
+    }
+
+    source = parsing.to_source("bhi", "test-id", "http://api", record, Sex.FEMALE)
+    # Should use SourceRemark value, not PersonRemark
+    assert source.previous_spouse == Name(first="Petrus", last="Smulders")

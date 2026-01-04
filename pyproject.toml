@@ -3,11 +3,19 @@ name = "kaytree"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
+    "beautifulsoup4>=4.14.3",
     "cattrs>=25.3.0",
+    "diskcache>=5.6.3",
     "flask>=3.1.2",
+    "folium>=0.20.0",
     "frozendict>=2.4.7",
+    "geopy>=2.4.1",
+    "matplotlib>=3.8.0",
+    "plotly>=5.0.0",
     "python-gedcom>=1.0.0",
+    "rapidfuzz>=3.14.3",
     "requests>=2.32.5",
+    "rich>=14.2.0",
     "typer>=0.20.1",
 ]
 

@@ -1,4 +1,4 @@
-.PHONY: claude codex gemini test test-watch format
+.PHONY: claude codex gemini test test-watch format print-tree
 
 CLAUDE_CODE_VERSION ?= 2.0.71
 
@@ -8,6 +8,7 @@ claude:
 		-e COLORTERM=truecolor \
 		-e TERM=xterm-256color \
 		-v "$(shell pwd):/workspace/kaytree" \
+		-v "/Users/kay/Documents/aitree/claudetree/data/sources:/workspace/previous_algorithm_sources" \
 		-v "$(shell pwd)/AGENTS.md:/workspace/AGENTS.md:ro" \
 		-w /workspace/kaytree \
 		kaytree-claude \
@@ -54,3 +55,6 @@ test-watch:
 format:
 	uv run ruff format .
 	uv run ruff check --fix .
+
+print-tree:
+	uv run python -m kaytree.cli print-tree data/init_converted init:self

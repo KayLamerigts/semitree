@@ -10,6 +10,7 @@ class EventType(Enum):
   DEATH = "death"
   MARRIAGE = "marriage"
   PERSONAL = "personal"
+  OTHER = "other"
 
 
 class SourceOrigin(Enum):
@@ -155,6 +156,7 @@ class Source:
   witnesses: list[Witness] = field(default_factory=list)
   event: DatePlace | None = None
   origin: SourceOrigin = SourceOrigin.API
+  previous_spouse: Name | None = None  # From "weduwe/weduwnaar van X" in SourceRemark
 
 
 @dataclass(frozen=True)
@@ -168,3 +170,6 @@ class Graph:
   mother_map: frozendict[str, str]
   child_map: frozendict[str, str]
   spouse_map: frozendict[str, str]
+
+  # Counter for generating sequential person IDs
+  next_person_id: int = 1

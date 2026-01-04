@@ -4,8 +4,23 @@ from kaytree.graph import models as graph_models
 
 PARENT_ROLES: dict[graph_models.Role, tuple[graph_models.Role, graph_models.Role]] = {
   graph_models.Role.CHILD: (graph_models.Role.FATHER, graph_models.Role.MOTHER),
+  graph_models.Role.DECEASED: (graph_models.Role.FATHER, graph_models.Role.MOTHER),
   graph_models.Role.HUSBAND: (graph_models.Role.HUSBAND_FATHER, graph_models.Role.HUSBAND_MOTHER),
   graph_models.Role.WIFE: (graph_models.Role.WIFE_FATHER, graph_models.Role.WIFE_MOTHER),
+}
+
+# Roles that imply sex
+MALE_ROLES = {
+  graph_models.Role.HUSBAND,
+  graph_models.Role.FATHER,
+  graph_models.Role.HUSBAND_FATHER,
+  graph_models.Role.WIFE_FATHER,
+}
+FEMALE_ROLES = {
+  graph_models.Role.WIFE,
+  graph_models.Role.MOTHER,
+  graph_models.Role.HUSBAND_MOTHER,
+  graph_models.Role.WIFE_MOTHER,
 }
 
 EVENT_FACT_ROLES: dict[
@@ -30,6 +45,19 @@ def create_graph(sources: list[graph_models.Source]) -> graph_models.Graph:
   )
   for source in sources:
     add_source(graph, source)
+
+  # Find highest person:N ID to avoid collisions
+  max_id = 0
+  for source in sources:
+    for person_id in source.role_map.values():
+      if person_id.startswith("person:"):
+        try:
+          num = int(person_id.split(":")[1])
+          max_id = max(max_id, num)
+        except ValueError:
+          pass
+  object.__setattr__(graph, "next_person_id", max_id + 1)
+
   return graph
 
 
@@ -49,6 +77,8 @@ def add_source(graph: graph_models.Graph, source: graph_models.Source) -> None:
   new_mother_map = dict(graph.mother_map)
   new_child_map = dict(graph.child_map)
 
+  new_spouse_map = dict(graph.spouse_map)
+
   for child_role, (father_role, mother_role) in PARENT_ROLES.items():
     child_id = role_map.get(child_role)
     if child_id is None:
@@ -65,7 +95,14 @@ def add_source(graph: graph_models.Graph, source: graph_models.Source) -> None:
       new_mother_map[child_id] = mother_id
       new_child_map[mother_id] = child_id
 
-  new_spouse_map = dict(graph.spouse_map)
+    # Infer spouse when both parents are known
+    final_father = new_father_map.get(child_id)
+    final_mother = new_mother_map.get(child_id)
+    if final_father and final_mother:
+      new_spouse_map[final_father] = final_mother
+      new_spouse_map[final_mother] = final_father
+
+  # Also handle explicit husband/wife roles
   groom_id = role_map.get(graph_models.Role.HUSBAND)
   bride_id = role_map.get(graph_models.Role.WIFE)
   if groom_id and bride_id:
@@ -114,12 +151,39 @@ def person_birth_years(graph: graph_models.Graph, person_id: str) -> list[int]:
   return sorted(years)
 
 
+def person_birth_dates(graph: graph_models.Graph, person_id: str) -> list[graph_models.Date]:
+  """Return all known birth dates for a person."""
+  dates: list[graph_models.Date] = []
+  for fact in person_facts(graph, person_id):
+    if isinstance(fact, graph_models.BirthFact) and fact.value.date:
+      dates.append(fact.value.date)
+  return dates
+
+
 def person_death_years(graph: graph_models.Graph, person_id: str) -> list[int]:
   years: set[int] = set()
   for fact in person_facts(graph, person_id):
     if isinstance(fact, graph_models.DeathFact) and fact.value.date:
       years.add(fact.value.date.year)
   return sorted(years)
+
+
+def person_death_dates(graph: graph_models.Graph, person_id: str) -> list[graph_models.Date]:
+  """Return all known death dates for a person."""
+  dates: list[graph_models.Date] = []
+  for fact in person_facts(graph, person_id):
+    if isinstance(fact, graph_models.DeathFact) and fact.value.date:
+      dates.append(fact.value.date)
+  return dates
+
+
+def person_marriage_dates(graph: graph_models.Graph, person_id: str) -> list[graph_models.Date]:
+  """Return all known marriage dates for a person."""
+  dates: list[graph_models.Date] = []
+  for fact in person_facts(graph, person_id):
+    if isinstance(fact, graph_models.MarriageFact) and fact.value.date:
+      dates.append(fact.value.date)
+  return dates
 
 
 def person_datestamped_ages(graph: graph_models.Graph, person_id: str) -> list[tuple[int, graph_models.Date]]:
@@ -136,6 +200,17 @@ def person_datestamped_ages(graph: graph_models.Graph, person_id: str) -> list[t
   return ages
 
 
+def person_places(graph: graph_models.Graph, person_id: str) -> list[str]:
+  """Return all known places (birth, marriage, death) for a person."""
+  places: set[str] = set()
+  for fact in person_facts(graph, person_id):
+    if (
+      isinstance(fact, (graph_models.BirthFact, graph_models.DeathFact, graph_models.MarriageFact)) and fact.value.place
+    ):
+      places.add(fact.value.place)
+  return sorted(places)
+
+
 def validate_source(graph: graph_models.Graph, source: graph_models.Source) -> None:
   """Validate that a source doesn't conflict with existing relationships in the graph.
 
@@ -144,7 +219,7 @@ def validate_source(graph: graph_models.Graph, source: graph_models.Source) -> N
   """
   role_map = source.role_map
 
-  # Check parent-child relationship conflicts
+  # Check parent-child relationship conflicts and inferred spouse conflicts
   for child_role, (father_role, mother_role) in PARENT_ROLES.items():
     child_id = role_map.get(child_role)
     if child_id is None:
@@ -164,6 +239,21 @@ def validate_source(graph: graph_models.Graph, source: graph_models.Source) -> N
       if existing_mother_id and existing_mother_id != new_mother_id:
         raise ValueError(f"Mother conflict for {child_id}: existing {existing_mother_id}, new {new_mother_id}")
 
+    # Check inferred spouse conflicts (parents of same child are spouses)
+    final_father = new_father_id or graph.father_map.get(child_id)
+    final_mother = new_mother_id or graph.mother_map.get(child_id)
+    if final_father and final_mother:
+      existing_spouse_of_father = graph.spouse_map.get(final_father)
+      if existing_spouse_of_father and existing_spouse_of_father != final_mother:
+        raise ValueError(
+          f"Spouse conflict for {final_father}: existing {existing_spouse_of_father}, inferred {final_mother}"
+        )
+      existing_spouse_of_mother = graph.spouse_map.get(final_mother)
+      if existing_spouse_of_mother and existing_spouse_of_mother != final_father:
+        raise ValueError(
+          f"Spouse conflict for {final_mother}: existing {existing_spouse_of_mother}, inferred {final_father}"
+        )
+
   # Check spouse conflicts
   groom_id = role_map.get(graph_models.Role.HUSBAND)
   bride_id = role_map.get(graph_models.Role.WIFE)
@@ -175,3 +265,73 @@ def validate_source(graph: graph_models.Graph, source: graph_models.Source) -> N
     existing_spouse_of_bride = graph.spouse_map.get(bride_id)
     if existing_spouse_of_bride and existing_spouse_of_bride != groom_id:
       raise ValueError(f"Spouse conflict for {bride_id}: existing {existing_spouse_of_bride}, new {groom_id}")
+
+
+def person_search_names(
+  graph: graph_models.Graph,
+  person_id: str,
+  sex: graph_models.Sex,
+  child_id: str | None = None,
+) -> tuple[list[str], list[str], list[str]]:
+  """Get names for searching a person's records.
+
+  Returns:
+    Tuple of (full_names, last_names, child_extra_last_names)
+    - full_names: Full name strings for strict matching
+    - last_names: Last names for fallback matching
+    - child_extra_last_names: Child's last names not in target's names
+      (only populated for MALE searches - fathers inherit to children)
+  """
+  names = person_names(graph, person_id)
+  full_names = [str(name) for name in names]
+  target_last_names = {name.last for name in names}
+  last_names_set = set(target_last_names)
+
+  child_extra_last_names: list[str] = []
+
+  # Only include child's last name for father searches (MALE)
+  # Children inherit their father's last name, not mother's
+  if sex == graph_models.Sex.MALE and child_id:
+    child_names = person_names(graph, child_id)
+    for name in child_names:
+      last_names_set.add(name.last)
+      if name.last not in target_last_names:
+        child_extra_last_names.append(name.last)
+
+  return full_names, list(last_names_set), child_extra_last_names
+
+
+def person_sex_establishing_names(
+  graph: graph_models.Graph, person_id: str, expected_sex: graph_models.Sex
+) -> list[graph_models.Name]:
+  """Return names from sources that establish the expected sex for this person.
+
+  Sex is established via:
+  - Explicit SexFact matching expected_sex
+  - Implied from role: HUSBAND/FATHER/HUSBAND_FATHER/WIFE_FATHER = male
+                       WIFE/MOTHER/HUSBAND_MOTHER/WIFE_MOTHER = female
+
+  Only returns names from sources where the established sex matches expected_sex.
+  """
+  names: list[graph_models.Name] = []
+  target_roles = MALE_ROLES if expected_sex == graph_models.Sex.MALE else FEMALE_ROLES
+
+  for source in graph.source_map.get(person_id, []):
+    person_roles = {role for role, pid in source.role_map.items() if pid == person_id}
+
+    # Check for explicit SexFact matching expected_sex
+    has_explicit_sex = any(
+      isinstance(fact, graph_models.SexFact) and fact.role in person_roles and fact.value == expected_sex
+      for fact in source.role_facts
+    )
+
+    # Check for implied sex from role matching expected_sex
+    has_implied_sex = bool(person_roles & target_roles)
+
+    if has_explicit_sex or has_implied_sex:
+      # Get names from this source for the person's roles
+      for fact in source.role_facts:
+        if isinstance(fact, graph_models.NameFact) and fact.role in person_roles:
+          names.append(fact.value)
+
+  return names
