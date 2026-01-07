@@ -1,0 +1,40 @@
+{
+  "source_id": "init:MM:birth:0",
+  "event_type": "birth",
+  "urls": {},
+  "metadata": {
+    "note": "Contemporary person - no public records available"
+  },
+  "role_map": {
+    "child": "init:MM",
+    "father": "person:7",
+    "mother": "person:8"
+  },
+  "role_facts": [
+    {
+      "role": "child",
+      "value": {
+        "first": "Adriana",
+        "last": "Wit",
+        "second": "Catharina Maria",
+        "prefix": "De"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "female",
+      "fact_type": "sex"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1935,
+      "month": 4,
+      "day": 8
+    },
+    "place": "Oosterhout"
+  },
+  "origin": "manual"
+}

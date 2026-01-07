@@ -1,0 +1,98 @@
+{
+  "source_id": "api:person:8:birth:1",
+  "event_type": "birth",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=bhi&identifier=198b2a77-4c75-7887-c686-e3bdf69dff64&lang=nl",
+    "openarchieven": "https://www.openarchieven.nl/bhi:198b2a77-4c75-7887-c686-e3bdf69dff64"
+  },
+  "metadata": {
+    "institution": "Brabants Historisch Informatie Centrum",
+    "archive": "50",
+    "collection": "Deel: 6260, Periode: 1897",
+    "registry_number": "6260",
+    "document_number": "4",
+    "place": "Brabant",
+    "book": "Geboorteregister Oudheusden 1897",
+    "record_guid": "{198b2a77-4c75-7887-c686-e3bdf69dff64}",
+    "record_type": "BS Geboorte",
+    "source_date": "1897-05-05",
+    "source_last_change_date": "2023-10-31",
+    "source_place": "Oudheusden",
+    "source_index_from": "1897-05-05",
+    "source_index_to": "1897-05-05",
+    "source_digital_original": "https://www.bhic.nl/memorix/genealogy/search/deeds/198b2a77-4c75-7887-c686-e3bdf69dff64",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20240222_9320_00009320.xml van BHI",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/bhic/thumb/640x480/334104f6-a531-0557-abcc-b7cf656e1fab.jpg",
+        "uri_preview": "https://images.memorix.nl/bhic/thumb/250x250/334104f6-a531-0557-abcc-b7cf656e1fab.jpg",
+        "order": 1
+      }
+    ]
+  },
+  "role_map": {
+    "mother": "person:21",
+    "child": "person:8",
+    "father": "person:23"
+  },
+  "role_facts": [
+    {
+      "role": "mother",
+      "value": {
+        "first": "Catharina",
+        "last": "Vermeer",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": {
+        "first": "Maria",
+        "last": "Pulles",
+        "second": "Cornelia",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "female",
+      "fact_type": "sex"
+    },
+    {
+      "role": "child",
+      "value": {
+        "date": {
+          "year": 1897,
+          "month": 5,
+          "day": 4
+        },
+        "place": null
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Peter",
+        "last": "Pulles",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1897,
+      "month": 5,
+      "day": 4
+    },
+    "place": null
+  },
+  "origin": "api"
+}

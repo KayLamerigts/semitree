@@ -1,0 +1,93 @@
+{
+  "source_id": "api:person:4:birth:0",
+  "event_type": "birth",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=bhi&identifier=8de038da-763e-e572-3315-eef4888115b0&lang=nl",
+    "openarchieven": "https://www.openarchieven.nl/bhi:8de038da-763e-e572-3315-eef4888115b0"
+  },
+  "metadata": {
+    "institution": "Brabants Historisch Informatie Centrum",
+    "archive": "50",
+    "collection": "Bron: boek, Deel: 8574, Periode: 1891",
+    "registry_number": "8574",
+    "document_number": "104",
+    "place": "Brabant",
+    "book": "Geboorteregister Vught 1891",
+    "record_guid": "{8de038da-763e-e572-3315-eef4888115b0}",
+    "record_type": "BS Geboorte",
+    "source_date": "1891-07-22",
+    "source_last_change_date": "2015-02-16",
+    "source_place": "Vught",
+    "source_index_from": "1891-07-22",
+    "source_index_to": "1891-07-22",
+    "source_digital_original": "https://www.bhic.nl/memorix/genealogy/search/deeds/8de038da-763e-e572-3315-eef4888115b0",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20231205_20864_00020864.xml van BHI",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/bhic/thumb/640x480/55a49a69-6df1-3106-4820-a3c2edc6b9ef.jpg",
+        "uri_preview": "https://images.memorix.nl/bhic/thumb/250x250/55a49a69-6df1-3106-4820-a3c2edc6b9ef.jpg",
+        "order": 1
+      }
+    ]
+  },
+  "role_map": {
+    "mother": "person:16",
+    "child": "person:4",
+    "father": "person:14"
+  },
+  "role_facts": [
+    {
+      "role": "mother",
+      "value": {
+        "first": "Antonia",
+        "last": "Vorstenbosch",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": {
+        "first": "Petronella",
+        "last": "Son",
+        "second": null,
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": {
+        "date": {
+          "year": 1891,
+          "month": 7,
+          "day": 22
+        },
+        "place": null
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Cornelis",
+        "last": "Son",
+        "second": null,
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1891,
+      "month": 7,
+      "day": 22
+    },
+    "place": null
+  },
+  "origin": "api"
+}

@@ -1,0 +1,144 @@
+{
+  "source_id": "bhi:34246247-c385-8a21-a19b-9d242bb3f28c",
+  "event_type": "marriage",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=bhi&identifier=34246247-c385-8a21-a19b-9d242bb3f28c",
+    "openarchieven": "https://www.openarchieven.nl/bhi:34246247-c385-8a21-a19b-9d242bb3f28c"
+  },
+  "metadata": {
+    "institution": "Brabants Historisch Informatie Centrum",
+    "archive": "50",
+    "collection": "Bron: boek, Deel: 8589, Periode: 1884",
+    "registry_number": "8589",
+    "document_number": "16",
+    "place": "Brabant",
+    "book": "Huwelijksregister Vught 1884",
+    "record_guid": "{34246247-c385-8a21-a19b-9d242bb3f28c}",
+    "record_type": "BS Huwelijk",
+    "source_date": "1884-05-15",
+    "source_last_change_date": "2015-07-02",
+    "source_place": "Vught",
+    "source_index_from": "1884-05-15",
+    "source_index_to": "1884-05-15",
+    "source_digital_original": "https://www.bhic.nl/memorix/genealogy/search/deeds/34246247-c385-8a21-a19b-9d242bb3f28c",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20231204_9280_00009280.xml van BHI",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/bhic/thumb/640x480/a41fc15c-1124-cd82-d8d0-a0cd0037038e.jpg",
+        "uri_preview": "https://images.memorix.nl/bhic/thumb/250x250/a41fc15c-1124-cd82-d8d0-a0cd0037038e.jpg",
+        "order": 1
+      },
+      {
+        "uri": "https://images.memorix.nl/bhic/thumb/640x480/3f2e1876-9a0b-93a7-7a12-4cc4a9945dcf.jpg",
+        "uri_preview": "https://images.memorix.nl/bhic/thumb/250x250/3f2e1876-9a0b-93a7-7a12-4cc4a9945dcf.jpg",
+        "order": 2
+      }
+    ]
+  },
+  "role_map": {
+    "wife": "person:16",
+    "husband": "person:14",
+    "husband_father": "person:38",
+    "wife_father": "person:39",
+    "husband_mother": "person:40",
+    "wife_mother": "person:41"
+  },
+  "role_facts": [
+    {
+      "role": "wife",
+      "value": {
+        "first": "Antonia",
+        "last": "Vorstenbosch",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife",
+      "value": {
+        "date": {
+          "year": 1862,
+          "month": 3,
+          "day": 5
+        },
+        "place": "Nuland"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "husband",
+      "value": {
+        "first": "Cornelis",
+        "last": "Son",
+        "second": null,
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband",
+      "value": {
+        "date": {
+          "year": 1849,
+          "month": 3,
+          "day": 26
+        },
+        "place": "Nieuwkuijk en Onsenoort"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "husband_father",
+      "value": {
+        "first": "Paulus",
+        "last": "Son",
+        "second": null,
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife_father",
+      "value": {
+        "first": "Adriaan",
+        "last": "Vorstenbosch",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband_mother",
+      "value": {
+        "first": "Petronella",
+        "last": "Erkeland",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife_mother",
+      "value": {
+        "first": "Cornelia",
+        "last": "Vorstenbosch",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1884,
+      "month": 5,
+      "day": 15
+    },
+    "place": "Vught"
+  },
+  "origin": "api",
+  "previous_spouse": null
+}

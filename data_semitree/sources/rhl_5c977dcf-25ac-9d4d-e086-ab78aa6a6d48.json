@@ -1,0 +1,112 @@
+{
+  "source_id": "rhl:5c977dcf-25ac-9d4d-e086-ab78aa6a6d48",
+  "event_type": "death",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=rhl&identifier=5c977dcf-25ac-9d4d-e086-ab78aa6a6d48",
+    "openarchieven": "https://www.openarchieven.nl/rhl:5c977dcf-25ac-9d4d-e086-ab78aa6a6d48"
+  },
+  "metadata": {
+    "institution": "Regionaal Historisch Centrum Limburg",
+    "archive": "12.113",
+    "collection": "Burgerlijke Stand in Limburg",
+    "registry_number": "22",
+    "document_number": "19",
+    "record_guid": "{5c977dcf-25ac-9d4d-e086-ab78aa6a6d48}",
+    "record_type": "BS Overlijden",
+    "source_date": "1918-09-16",
+    "source_last_change_date": "2017-07-06",
+    "source_place": "Thorn",
+    "source_index_from": "1796-01-01",
+    "source_index_to": "1960-12-31",
+    "source_remark_key": "link_EAD",
+    "source_remark_value": "http://www.archieven.nl/mi/1540/?mivast=1540&amp;mizig=210&amp;miadt=38&amp;miaet=1&amp;micode=12.113&amp;miview=inv2",
+    "event_remark": "echtgenote"
+  },
+  "role_map": {
+    "deceased": "person:12",
+    "father": "person:31",
+    "mother": "person:32",
+    "husband": "person:11"
+  },
+  "role_facts": [
+    {
+      "role": "deceased",
+      "value": {
+        "first": "Ludovica",
+        "last": "Steijvers",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "deceased",
+      "value": "female",
+      "fact_type": "sex"
+    },
+    {
+      "role": "deceased",
+      "value": 69,
+      "fact_type": "age_years"
+    },
+    {
+      "role": "deceased",
+      "value": {
+        "date": null,
+        "place": "Ittervoort"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Christiaan",
+        "last": "Steijvers",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "father",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "mother",
+      "value": {
+        "first": "Anna",
+        "last": "Ruijten",
+        "second": "Maria Cecilia",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "mother",
+      "value": "female",
+      "fact_type": "sex"
+    },
+    {
+      "role": "husband",
+      "value": {
+        "first": "Theodorus",
+        "last": "Sniekers",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1918,
+      "month": 6,
+      "day": 27
+    },
+    "place": "Venray"
+  },
+  "origin": "api",
+  "previous_spouse": null
+}

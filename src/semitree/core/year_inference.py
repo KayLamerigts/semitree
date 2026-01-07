@@ -1,23 +1,17 @@
-"""Year range inference for searching historical records.
-
-Infers reasonable year bounds for API queries based on known facts
-about a person and their family relationships.
-"""
-
 from dataclasses import dataclass
 
-# Base assumptions for genealogical constraints
-MIN_PARENT_AGE = 15  # Earliest age a person can have children
-MAX_PARENT_AGE = 50  # Latest age a person can have children
-MIN_MARRIAGE_AGE = 15  # Earliest age to marry
-MAX_MARRIAGE_AGE = 60  # Latest age to marry
-MAX_LIFESPAN = 100  # Maximum age a person can live
-YEAR_MARGIN = 1  # Margin for date imprecision in records
+from semitree.core import models, graph as graph_module
+
+MIN_PARENT_AGE = 15
+MAX_PARENT_AGE = 50
+MIN_MARRIAGE_AGE = 15
+MAX_MARRIAGE_AGE = 60
+MAX_LIFESPAN = 100
+YEAR_MARGIN = 1
 
 
 @dataclass
 class PersonYears:
-    """Known years for a person."""
     birth_years: list[int]
     death_years: list[int]
     marriage_years: list[int]
@@ -25,7 +19,6 @@ class PersonYears:
 
 @dataclass
 class CoupleYears:
-    """Known years for all people in a couple context."""
     husband: PersonYears | None = None
     wife: PersonYears | None = None
     child: PersonYears | None = None
@@ -37,7 +30,6 @@ class CoupleYears:
 
 @dataclass
 class InferredYears:
-    """Inferred year ranges for a couple."""
     birth_husband: tuple[int | None, int | None] = (None, None)
     birth_wife: tuple[int | None, int | None] = (None, None)
     death_husband: tuple[int | None, int | None] = (None, None)
@@ -46,7 +38,6 @@ class InferredYears:
 
 
 def _bounds(years: list[int]) -> tuple[int, int] | None:
-    """Get min/max from years list, or None if empty."""
     if not years:
         return None
     return (min(years), max(years))
@@ -59,49 +50,39 @@ def _infer_birth_bounds(
     spouse: PersonYears | None,
     child: PersonYears | None,
 ) -> tuple[int | None, int | None]:
-    """Infer bounds on a person's birth year."""
     lower_bounds: list[int] = []
     upper_bounds: list[int] = []
 
-    # From target's own birth
     if target and (b := _bounds(target.birth_years)):
         lower_bounds.append(b[0] - YEAR_MARGIN)
         upper_bounds.append(b[1] + YEAR_MARGIN)
 
-    # From target's marriage
     if target and (b := _bounds(target.marriage_years)):
         lower_bounds.append(b[0] - MAX_MARRIAGE_AGE)
         upper_bounds.append(b[1] - MIN_MARRIAGE_AGE)
 
-    # From father's birth
     if father and (b := _bounds(father.birth_years)):
         lower_bounds.append(b[0] + MIN_PARENT_AGE)
         upper_bounds.append(b[1] + MAX_PARENT_AGE)
 
-    # From father's death
     if father and (b := _bounds(father.death_years)):
         upper_bounds.append(b[1] + YEAR_MARGIN)
 
-    # From mother's birth
     if mother and (b := _bounds(mother.birth_years)):
         lower_bounds.append(b[0] + MIN_PARENT_AGE)
         upper_bounds.append(b[1] + MAX_PARENT_AGE)
 
-    # From mother's death
     if mother and (b := _bounds(mother.death_years)):
         upper_bounds.append(b[1] + YEAR_MARGIN)
 
-    # From child's birth
     if child and (b := _bounds(child.birth_years)):
         lower_bounds.append(b[0] - MAX_PARENT_AGE)
         upper_bounds.append(b[1] - MIN_PARENT_AGE)
 
-    # From spouse's birth (marriage constrains birth)
     if spouse and (b := _bounds(spouse.birth_years)):
         lower_bounds.append(b[0] + MIN_MARRIAGE_AGE - MAX_MARRIAGE_AGE)
         upper_bounds.append(b[1] + MAX_MARRIAGE_AGE - MIN_MARRIAGE_AGE)
 
-    # From spouse's marriage
     if spouse and (b := _bounds(spouse.marriage_years)):
         lower_bounds.append(b[0] - MAX_MARRIAGE_AGE)
         upper_bounds.append(b[1] - MIN_MARRIAGE_AGE)
@@ -117,36 +98,29 @@ def _infer_death_bounds(
     mother: PersonYears | None,
     child: PersonYears | None,
 ) -> tuple[int | None, int | None]:
-    """Infer bounds on a person's death year."""
     lower_bounds: list[int] = []
     upper_bounds: list[int] = []
 
-    # From target's own death
     if target and (b := _bounds(target.death_years)):
         lower_bounds.append(b[0] - YEAR_MARGIN)
         upper_bounds.append(b[1] + YEAR_MARGIN)
 
-    # From target's birth
     if target and (b := _bounds(target.birth_years)):
         lower_bounds.append(b[0] + MIN_PARENT_AGE)
         upper_bounds.append(b[1] + MAX_LIFESPAN)
 
-    # From target's marriage
     if target and (b := _bounds(target.marriage_years)):
         lower_bounds.append(b[0])
         upper_bounds.append(b[1] + MAX_LIFESPAN - MIN_MARRIAGE_AGE)
 
-    # From child's birth
     if child and (b := _bounds(child.birth_years)):
         lower_bounds.append(b[0] - YEAR_MARGIN)
         upper_bounds.append(b[1] + MAX_LIFESPAN - MIN_PARENT_AGE)
 
-    # From father's birth
     if father and (b := _bounds(father.birth_years)):
         lower_bounds.append(b[0] + MIN_PARENT_AGE + MIN_PARENT_AGE)
         upper_bounds.append(b[1] + MAX_PARENT_AGE + MAX_LIFESPAN)
 
-    # From mother's birth
     if mother and (b := _bounds(mother.birth_years)):
         lower_bounds.append(b[0] + MIN_PARENT_AGE + MIN_PARENT_AGE)
         upper_bounds.append(b[1] + MAX_PARENT_AGE + MAX_LIFESPAN)
@@ -165,46 +139,36 @@ def _infer_marriage_bounds(
     wife_father: PersonYears | None,
     wife_mother: PersonYears | None,
 ) -> tuple[int | None, int | None]:
-    """Infer bounds on the couple's marriage year."""
     lower_bounds: list[int] = []
     upper_bounds: list[int] = []
 
-    # From husband's birth
     if husband and (b := _bounds(husband.birth_years)):
         lower_bounds.append(b[0] + MIN_MARRIAGE_AGE)
         upper_bounds.append(b[1] + MAX_MARRIAGE_AGE)
 
-    # From husband's death
     if husband and (b := _bounds(husband.death_years)):
         upper_bounds.append(b[1])
 
-    # From wife's birth
     if wife and (b := _bounds(wife.birth_years)):
         lower_bounds.append(b[0] + MIN_MARRIAGE_AGE)
         upper_bounds.append(b[1] + MAX_MARRIAGE_AGE)
 
-    # From wife's death
     if wife and (b := _bounds(wife.death_years)):
         upper_bounds.append(b[1])
 
-    # From child's birth
     if child and (b := _bounds(child.birth_years)):
         lower_bounds.append(b[0] - MAX_PARENT_AGE + MIN_MARRIAGE_AGE)
         upper_bounds.append(b[1] + YEAR_MARGIN)
 
-    # From husband's father's birth
     if husband_father and (b := _bounds(husband_father.birth_years)):
         lower_bounds.append(b[0] + MIN_PARENT_AGE + MIN_MARRIAGE_AGE)
 
-    # From husband's mother's birth
     if husband_mother and (b := _bounds(husband_mother.birth_years)):
         lower_bounds.append(b[0] + MIN_PARENT_AGE + MIN_MARRIAGE_AGE)
 
-    # From wife's father's birth
     if wife_father and (b := _bounds(wife_father.birth_years)):
         lower_bounds.append(b[0] + MIN_PARENT_AGE + MIN_MARRIAGE_AGE)
 
-    # From wife's mother's birth
     if wife_mother and (b := _bounds(wife_mother.birth_years)):
         lower_bounds.append(b[0] + MIN_PARENT_AGE + MIN_MARRIAGE_AGE)
 
@@ -214,7 +178,6 @@ def _infer_marriage_bounds(
 
 
 def infer_years(ctx: CoupleYears) -> InferredYears:
-    """Infer all year ranges for a couple from known facts."""
     return InferredYears(
         birth_husband=_infer_birth_bounds(
             ctx.husband, ctx.husband_father, ctx.husband_mother, ctx.wife, ctx.child
@@ -234,3 +197,41 @@ def infer_years(ctx: CoupleYears) -> InferredYears:
             ctx.wife_father, ctx.wife_mother,
         ),
     )
+
+
+def _build_person_years(g: models.Graph, person_id: str) -> PersonYears:
+    return PersonYears(
+        birth_years=graph_module.person_birth_years(g, person_id),
+        death_years=graph_module.person_death_years(g, person_id),
+        marriage_years=graph_module.person_marriage_years(g, person_id),
+    )
+
+
+def _build_couple_years(g: models.Graph, husband_id: str, wife_id: str) -> CoupleYears:
+    ctx = CoupleYears(
+        husband=_build_person_years(g, husband_id),
+        wife=_build_person_years(g, wife_id),
+    )
+
+    child_id = graph_module.get_person_child(g, husband_id)
+    if child_id:
+        ctx.child = _build_person_years(g, child_id)
+
+    husband_father, husband_mother = graph_module.get_person_parents(g, husband_id)
+    if husband_father:
+        ctx.husband_father = _build_person_years(g, husband_father)
+    if husband_mother:
+        ctx.husband_mother = _build_person_years(g, husband_mother)
+
+    wife_father, wife_mother = graph_module.get_person_parents(g, wife_id)
+    if wife_father:
+        ctx.wife_father = _build_person_years(g, wife_father)
+    if wife_mother:
+        ctx.wife_mother = _build_person_years(g, wife_mother)
+
+    return ctx
+
+
+def infer_couple_years(g: models.Graph, husband_id: str, wife_id: str) -> InferredYears:
+    ctx = _build_couple_years(g, husband_id, wife_id)
+    return infer_years(ctx)

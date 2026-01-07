@@ -9,13 +9,11 @@ class EventType(Enum):
   BIRTH = "birth"
   DEATH = "death"
   MARRIAGE = "marriage"
-  PERSONAL = "personal"
   OTHER = "other"
 
 
 class SourceOrigin(Enum):
   API = "api"
-  MANUAL = "manual"
 
 
 class Role(Enum):

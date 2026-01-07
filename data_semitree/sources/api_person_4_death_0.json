@@ -1,0 +1,92 @@
+{
+  "source_id": "api:person:4:death:0",
+  "event_type": "death",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=bhi&identifier=3de35cee-a189-9ac5-7946-fe572dfec5e4&lang=nl",
+    "openarchieven": "https://www.openarchieven.nl/bhi:3de35cee-a189-9ac5-7946-fe572dfec5e4"
+  },
+  "metadata": {
+    "institution": "Brabants Historisch Informatie Centrum",
+    "archive": "1369",
+    "collection": "Deel: 4106, Periode: 1971",
+    "registry_number": "4106",
+    "document_number": "4",
+    "place": "Brabant",
+    "book": "Overlijdensregister Vught 1971",
+    "record_guid": "{3de35cee-a189-9ac5-7946-fe572dfec5e4}",
+    "record_type": "BS Overlijden",
+    "source_date": "1971-01-05",
+    "source_last_change_date": "2022-01-03",
+    "source_place": "Vught",
+    "source_index_from": "1971-01-05",
+    "source_index_to": "1971-01-05",
+    "source_digital_original": "https://www.bhic.nl/memorix/genealogy/search/deeds/3de35cee-a189-9ac5-7946-fe572dfec5e4",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20231205_27829_00027829.xml van BHI",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/bhic/thumb/640x480/6e2f8729-ad86-b22c-25fc-dc2059339a8e.jpg",
+        "uri_preview": "https://images.memorix.nl/bhic/thumb/250x250/6e2f8729-ad86-b22c-25fc-dc2059339a8e.jpg",
+        "order": 1
+      }
+    ]
+  },
+  "role_map": {
+    "mother": "person:16",
+    "deceased": "person:4",
+    "father": "person:14",
+    "husband": "person:3"
+  },
+  "role_facts": [
+    {
+      "role": "mother",
+      "value": {
+        "first": "Antonia",
+        "last": "Vorstenbosch",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "deceased",
+      "value": {
+        "first": "Petronella",
+        "last": "Son",
+        "second": null,
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Cornelis",
+        "last": "Son",
+        "second": null,
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband",
+      "value": {
+        "first": "Johannes",
+        "last": "Smulders",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1971,
+      "month": 1,
+      "day": 3
+    },
+    "place": "Vught"
+  },
+  "origin": "api"
+}

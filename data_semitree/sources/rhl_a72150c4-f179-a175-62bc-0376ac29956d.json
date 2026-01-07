@@ -1,0 +1,99 @@
+{
+  "source_id": "rhl:a72150c4-f179-a175-62bc-0376ac29956d",
+  "event_type": "birth",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=rhl&identifier=a72150c4-f179-a175-62bc-0376ac29956d",
+    "openarchieven": "https://www.openarchieven.nl/rhl:a72150c4-f179-a175-62bc-0376ac29956d"
+  },
+  "metadata": {
+    "institution": "Regionaal Historisch Centrum Limburg",
+    "archive": "12.113",
+    "collection": "Burgerlijke Stand in Limburg",
+    "registry_number": "5",
+    "document_number": "60",
+    "record_guid": "{a72150c4-f179-a175-62bc-0376ac29956d}",
+    "record_type": "BS Geboorte",
+    "source_date": "1839-08-21",
+    "source_last_change_date": "2017-07-06",
+    "source_place": "Thorn",
+    "source_index_from": "1796-01-01",
+    "source_index_to": "1910-12-31",
+    "source_remark_key": "link_EAD",
+    "source_remark_value": "http://www.archieven.nl/mi/1540/?mivast=1540&amp;mizig=210&amp;miadt=38&amp;miaet=1&amp;micode=12.113&amp;miview=inv2"
+  },
+  "role_map": {
+    "child": "person:9",
+    "father": "person:25",
+    "mother": "person:26"
+  },
+  "role_facts": [
+    {
+      "role": "child",
+      "value": {
+        "first": "Antoon",
+        "last": "Lamerigts",
+        "second": "Hubertus",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "child",
+      "value": {
+        "date": {
+          "year": 1839,
+          "month": 8,
+          "day": 21
+        },
+        "place": null
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Lambert",
+        "last": "Lamerigts",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "father",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "mother",
+      "value": {
+        "first": "Elisabeth",
+        "last": "Schaeken",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "mother",
+      "value": "female",
+      "fact_type": "sex"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1839,
+      "month": 8,
+      "day": 21
+    },
+    "place": "Thorn"
+  },
+  "origin": "api",
+  "previous_spouse": null
+}

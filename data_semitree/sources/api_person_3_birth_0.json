@@ -1,0 +1,98 @@
+{
+  "source_id": "api:person:3:birth:0",
+  "event_type": "birth",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=bhi&identifier=43b42e4d-36a8-d52c-ab3d-8e5d233caa8f&lang=nl",
+    "openarchieven": "https://www.openarchieven.nl/bhi:43b42e4d-36a8-d52c-ab3d-8e5d233caa8f"
+  },
+  "metadata": {
+    "institution": "Brabants Historisch Informatie Centrum",
+    "archive": "50",
+    "collection": "Deel: 8107, Periode: 1889",
+    "registry_number": "8107",
+    "document_number": "6",
+    "place": "Brabant",
+    "book": "Geboorteregister Udenhout 1889",
+    "record_guid": "{43b42e4d-36a8-d52c-ab3d-8e5d233caa8f}",
+    "record_type": "BS Geboorte",
+    "source_date": "1889-01-23",
+    "source_last_change_date": "2023-12-07",
+    "source_place": "Udenhout",
+    "source_index_from": "1889-01-23",
+    "source_index_to": "1889-01-23",
+    "source_digital_original": "https://www.bhic.nl/memorix/genealogy/search/deeds/43b42e4d-36a8-d52c-ab3d-8e5d233caa8f",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20240222_1504_00001504.xml van BHI",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/bhic/thumb/640x480/af792be1-2c44-7a7b-b42e-99083f88acbc.jpg",
+        "uri_preview": "https://images.memorix.nl/bhic/thumb/250x250/af792be1-2c44-7a7b-b42e-99083f88acbc.jpg",
+        "order": 1
+      }
+    ]
+  },
+  "role_map": {
+    "father": "person:13",
+    "mother": "person:15",
+    "child": "person:3"
+  },
+  "role_facts": [
+    {
+      "role": "father",
+      "value": {
+        "first": "Petrus",
+        "last": "Smulders",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "mother",
+      "value": {
+        "first": "Cornelia",
+        "last": "Witlox",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": {
+        "first": "Johannes",
+        "last": "Smulders",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "child",
+      "value": {
+        "date": {
+          "year": 1889,
+          "month": 1,
+          "day": 22
+        },
+        "place": null
+      },
+      "fact_type": "birth"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1889,
+      "month": 1,
+      "day": 22
+    },
+    "place": null
+  },
+  "origin": "api"
+}

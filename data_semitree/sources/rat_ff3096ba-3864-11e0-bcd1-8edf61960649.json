@@ -1,0 +1,100 @@
+{
+  "source_id": "rat:ff3096ba-3864-11e0-bcd1-8edf61960649",
+  "event_type": "birth",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=rat&identifier=ff3096ba-3864-11e0-bcd1-8edf61960649",
+    "openarchieven": "https://www.openarchieven.nl/rat:ff3096ba-3864-11e0-bcd1-8edf61960649"
+  },
+  "metadata": {
+    "institution": "Regionaal Archief Tilburg",
+    "archive": "913",
+    "collection": "Bron: boek, Deel: 8, Periode: 1849",
+    "registry_number": "8",
+    "document_number": "19",
+    "place": "Tilburg",
+    "book": "Geboorteregister 1849",
+    "record_guid": "{ff3096ba-3864-11e0-bcd1-8edf61960649}",
+    "record_type": "BS Geboorte",
+    "source_date": "1849-07-24",
+    "source_last_change_date": "2011-07-27",
+    "source_place": "Moergestel",
+    "source_index_from": "1849-07-24",
+    "source_index_to": "1849-07-24",
+    "source_digital_original": "https://www.regionaalarchieftilburg.nl/zoek-een-persoon/deeds/ff3096ba-3864-11e0-bcd1-8edf61960649",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20231214_22591_00022591.xml van RAT",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/tlb/thumb/640x480/097613a2-a6e6-39c9-25dc-92bb6eb0e41b.jpg",
+        "uri_preview": "https://images.memorix.nl/tlb/thumb/250x250/097613a2-a6e6-39c9-25dc-92bb6eb0e41b.jpg",
+        "uri_viewer": "https://www.regionaalarchieftilburg.nl/zoek-een-persoon/deeds/ff3096ba-3864-11e0-bcd1-8edf61960649",
+        "order": 1
+      }
+    ]
+  },
+  "role_map": {
+    "mother": "person:34",
+    "child": "person:13",
+    "father": "person:36"
+  },
+  "role_facts": [
+    {
+      "role": "mother",
+      "value": {
+        "first": "Maria",
+        "last": "Iersel",
+        "second": null,
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": {
+        "first": "Peter",
+        "last": "Smulders",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "child",
+      "value": {
+        "date": {
+          "year": 1849,
+          "month": 7,
+          "day": 24
+        },
+        "place": "Moergestel"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Lambert",
+        "last": "Smulders",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1849,
+      "month": 7,
+      "day": 24
+    },
+    "place": "Moergestel"
+  },
+  "origin": "api",
+  "previous_spouse": null
+}

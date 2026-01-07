@@ -1,0 +1,147 @@
+{
+  "source_id": "api:person:8:birth:0",
+  "event_type": "birth",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=sha&identifier=3d9eaa29-cc52-41a2-d05d-6e7f36c2b07e&lang=nl",
+    "openarchieven": "https://www.openarchieven.nl/sha:3d9eaa29-cc52-41a2-d05d-6e7f36c2b07e"
+  },
+  "metadata": {
+    "institution": "Streekarchief Langstraat Heusden Altena",
+    "archive": "1025",
+    "collection": "Bron: Burgerlijke standregister, Deel: 4377, Periode: 1891-1910",
+    "registry_number": "4377",
+    "document_number": "4",
+    "place": "Heusden en Altena",
+    "book": "Geboorteregister",
+    "record_guid": "{3d9eaa29-cc52-41a2-d05d-6e7f36c2b07e}",
+    "record_type": "BS Geboorte",
+    "source_date": "1897-05-04",
+    "source_last_change_date": "2022-04-12",
+    "source_place": "Oudheusden en Elshout",
+    "source_index_from": "1897-05-04",
+    "source_index_to": "1897-05-04",
+    "source_digital_original": "https://salha.nl/bronnen/genealogy/personen/deeds/3d9eaa29-cc52-41a2-d05d-6e7f36c2b07e",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20231214_6476_00006476.xml van SHA",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/sha/thumb/640x480/85431c71-2974-27c1-5359-7ec26cb9d0ce.jpg",
+        "uri_preview": "https://images.memorix.nl/sha/thumb/250x250/85431c71-2974-27c1-5359-7ec26cb9d0ce.jpg",
+        "uri_viewer": "https://salha.nl/bronnen/genealogy/personen/deeds/3d9eaa29-cc52-41a2-d05d-6e7f36c2b07e",
+        "order": 1
+      }
+    ]
+  },
+  "role_map": {
+    "child": "person:8",
+    "father": "person:23",
+    "mother": "person:21"
+  },
+  "role_facts": [
+    {
+      "role": "child",
+      "value": {
+        "first": "Maria",
+        "last": "Pulles",
+        "second": "Cornelia",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "female",
+      "fact_type": "sex"
+    },
+    {
+      "role": "child",
+      "value": {
+        "date": {
+          "year": 1897,
+          "month": 5,
+          "day": 4
+        },
+        "place": "Elshout"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Peter",
+        "last": "Pulles",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "father",
+      "value": 40,
+      "fact_type": "age_years"
+    },
+    {
+      "role": "father",
+      "value": "landbouwer",
+      "fact_type": "profession"
+    },
+    {
+      "role": "father",
+      "value": "Elshout",
+      "fact_type": "residence"
+    },
+    {
+      "role": "mother",
+      "value": {
+        "first": "Catharina",
+        "last": "Vermeer",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "mother",
+      "value": "zonder beroep",
+      "fact_type": "profession"
+    },
+    {
+      "role": "mother",
+      "value": "Elshout",
+      "fact_type": "residence"
+    }
+  ],
+  "witnesses": [
+    {
+      "name": {
+        "first": "Leonard",
+        "last": "Festen",
+        "second": "Micha\u00ebl",
+        "prefix": null
+      },
+      "age_years": 53,
+      "profession": "hoofdonderwijzer",
+      "residence": "Elshout"
+    },
+    {
+      "name": {
+        "first": "Martinus",
+        "last": "Balen",
+        "second": null,
+        "prefix": "van"
+      },
+      "age_years": 46,
+      "profession": "landbouwer",
+      "residence": "Elshout"
+    }
+  ],
+  "event": {
+    "date": {
+      "year": 1897,
+      "month": 5,
+      "day": 4
+    },
+    "place": "Elshout"
+  },
+  "origin": "api"
+}

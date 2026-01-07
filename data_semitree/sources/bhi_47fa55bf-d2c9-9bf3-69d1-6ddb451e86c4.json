@@ -1,0 +1,94 @@
+{
+  "source_id": "bhi:47fa55bf-d2c9-9bf3-69d1-6ddb451e86c4",
+  "event_type": "birth",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=bhi&identifier=47fa55bf-d2c9-9bf3-69d1-6ddb451e86c4",
+    "openarchieven": "https://www.openarchieven.nl/bhi:47fa55bf-d2c9-9bf3-69d1-6ddb451e86c4"
+  },
+  "metadata": {
+    "institution": "Brabants Historisch Informatie Centrum",
+    "archive": "50",
+    "collection": "Bron: boek, Deel: 3256, Periode: 1854",
+    "registry_number": "3256",
+    "document_number": "20",
+    "place": "Brabant",
+    "book": "Geboorteregister Haaren 1854",
+    "record_guid": "{47fa55bf-d2c9-9bf3-69d1-6ddb451e86c4}",
+    "record_type": "BS Geboorte",
+    "source_date": "1854-07-03",
+    "source_last_change_date": "2015-02-16",
+    "source_place": "Haaren",
+    "source_index_from": "1854-07-03",
+    "source_index_to": "1854-07-03",
+    "source_digital_original": "https://www.bhic.nl/memorix/genealogy/search/deeds/47fa55bf-d2c9-9bf3-69d1-6ddb451e86c4",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20231204_3754_00003754.xml van BHI",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/bhic/thumb/640x480/e29995fc-1dd2-f3b6-2fa4-a24ccb54ede4.jpg",
+        "uri_preview": "https://images.memorix.nl/bhic/thumb/250x250/e29995fc-1dd2-f3b6-2fa4-a24ccb54ede4.jpg",
+        "order": 1
+      }
+    ]
+  },
+  "role_map": {
+    "mother": "person:35",
+    "father": "person:37",
+    "child": "person:15"
+  },
+  "role_facts": [
+    {
+      "role": "mother",
+      "value": {
+        "first": "Adriana",
+        "last": "Doormalen",
+        "second": null,
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Mathijs",
+        "last": "Witlox",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": {
+        "first": "Cornelia",
+        "last": "Witlox",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": {
+        "date": {
+          "year": 1854,
+          "month": 7,
+          "day": 2
+        },
+        "place": null
+      },
+      "fact_type": "birth"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1854,
+      "month": 7,
+      "day": 2
+    },
+    "place": null
+  },
+  "origin": "api",
+  "previous_spouse": null
+}

@@ -1,0 +1,40 @@
+{
+  "source_id": "init:M:birth:0",
+  "event_type": "birth",
+  "urls": {},
+  "metadata": {
+    "note": "Contemporary person - no public records available"
+  },
+  "role_map": {
+    "child": "init:M",
+    "father": "init:MF",
+    "mother": "init:MM"
+  },
+  "role_facts": [
+    {
+      "role": "child",
+      "value": {
+        "first": "Mieke",
+        "last": "Pijnenborg",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "female",
+      "fact_type": "sex"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1961,
+      "month": 11,
+      "day": 4
+    },
+    "place": "Drunen"
+  },
+  "origin": "manual"
+}

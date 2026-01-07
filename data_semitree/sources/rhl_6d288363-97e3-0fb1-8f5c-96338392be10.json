@@ -1,0 +1,189 @@
+{
+  "source_id": "rhl:6d288363-97e3-0fb1-8f5c-96338392be10",
+  "event_type": "marriage",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=rhl&identifier=6d288363-97e3-0fb1-8f5c-96338392be10",
+    "openarchieven": "https://www.openarchieven.nl/rhl:6d288363-97e3-0fb1-8f5c-96338392be10"
+  },
+  "metadata": {
+    "institution": "Regionaal Historisch Centrum Limburg",
+    "archive": "12.113",
+    "collection": "Burgerlijke Stand in Limburg",
+    "registry_number": "17",
+    "document_number": "10",
+    "record_guid": "{6d288363-97e3-0fb1-8f5c-96338392be10}",
+    "record_type": "BS Huwelijk",
+    "source_date": "1874-10-19",
+    "source_last_change_date": "2017-07-06",
+    "source_place": "Thorn",
+    "source_index_from": "1796-01-01",
+    "source_index_to": "1935-12-31",
+    "source_remark_key": "link_EAD",
+    "source_remark_value": "http://www.archieven.nl/mi/1540/?mivast=1540&amp;mizig=210&amp;miadt=38&amp;miaet=1&amp;micode=12.113&amp;miview=inv2"
+  },
+  "role_map": {
+    "husband": "person:11",
+    "wife": "person:12",
+    "husband_father": "person:29",
+    "husband_mother": "person:30",
+    "wife_father": "person:31",
+    "wife_mother": "person:32"
+  },
+  "role_facts": [
+    {
+      "role": "husband",
+      "value": {
+        "first": "Theodoor",
+        "last": "Sniekers",
+        "second": "Hubert",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "husband",
+      "value": 25,
+      "fact_type": "age_years"
+    },
+    {
+      "role": "husband",
+      "value": {
+        "date": {
+          "year": 1849,
+          "month": 9,
+          "day": 16
+        },
+        "place": "Thorn"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "husband",
+      "value": "pannenfabrikant",
+      "fact_type": "profession"
+    },
+    {
+      "role": "wife",
+      "value": {
+        "first": "Ludovica",
+        "last": "Steijvers",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife",
+      "value": "female",
+      "fact_type": "sex"
+    },
+    {
+      "role": "wife",
+      "value": 25,
+      "fact_type": "age_years"
+    },
+    {
+      "role": "wife",
+      "value": {
+        "date": {
+          "year": 1849,
+          "month": 3,
+          "day": 15
+        },
+        "place": "Ittervoort"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "wife",
+      "value": "dienstmaagd",
+      "fact_type": "profession"
+    },
+    {
+      "role": "husband_father",
+      "value": {
+        "first": "Jakob",
+        "last": "Sniekers",
+        "second": "Hendrik",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband_father",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "husband_father",
+      "value": "pannenfabrikant",
+      "fact_type": "profession"
+    },
+    {
+      "role": "husband_mother",
+      "value": {
+        "first": "Anna",
+        "last": "Stephanie",
+        "second": "Catharina Hubertina",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband_mother",
+      "value": "female",
+      "fact_type": "sex"
+    },
+    {
+      "role": "wife_father",
+      "value": {
+        "first": "Christiaan",
+        "last": "Steijvers",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife_father",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "wife_mother",
+      "value": {
+        "first": "Anna",
+        "last": "Ruijten",
+        "second": "Maria Cecilia",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife_mother",
+      "value": "female",
+      "fact_type": "sex"
+    },
+    {
+      "role": "wife_mother",
+      "value": "zonder beroep",
+      "fact_type": "profession"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1874,
+      "month": 10,
+      "day": 19
+    },
+    "place": "Thorn"
+  },
+  "origin": "api",
+  "previous_spouse": null
+}

@@ -1,0 +1,98 @@
+{
+  "source_id": "api:person:6:birth:0",
+  "event_type": "birth",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=bhi&identifier=1ade21b2-71e7-dace-520b-b5a54cc2dc14&lang=nl",
+    "openarchieven": "https://www.openarchieven.nl/bhi:1ade21b2-71e7-dace-520b-b5a54cc2dc14"
+  },
+  "metadata": {
+    "institution": "Brabants Historisch Informatie Centrum",
+    "archive": "50",
+    "collection": "Deel: 5358, Periode: 1901",
+    "registry_number": "5358",
+    "document_number": "16",
+    "place": "Brabant",
+    "book": "Geboorteregister Nieuwkuijk 1901",
+    "record_guid": "{1ade21b2-71e7-dace-520b-b5a54cc2dc14}",
+    "record_type": "BS Geboorte",
+    "source_date": "1901-03-21",
+    "source_last_change_date": "2023-06-20",
+    "source_place": "Nieuwkuijk",
+    "source_index_from": "1901-03-21",
+    "source_index_to": "1901-03-21",
+    "source_digital_original": "https://www.bhic.nl/memorix/genealogy/search/deeds/1ade21b2-71e7-dace-520b-b5a54cc2dc14",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20231207_79120_00079120.xml van BHI",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/bhic/thumb/640x480/d50f38a3-e402-13ef-f569-2fe730d60cf5.jpg",
+        "uri_preview": "https://images.memorix.nl/bhic/thumb/250x250/d50f38a3-e402-13ef-f569-2fe730d60cf5.jpg",
+        "order": 1
+      }
+    ]
+  },
+  "role_map": {
+    "mother": "person:19",
+    "child": "person:6",
+    "father": "person:20"
+  },
+  "role_facts": [
+    {
+      "role": "mother",
+      "value": {
+        "first": "Theodora",
+        "last": "Vugts",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": {
+        "first": "Maria",
+        "last": "Mostermans",
+        "second": "Jozephina",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "female",
+      "fact_type": "sex"
+    },
+    {
+      "role": "child",
+      "value": {
+        "date": {
+          "year": 1901,
+          "month": 3,
+          "day": 20
+        },
+        "place": null
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Hermanus",
+        "last": "Mostermans",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1901,
+      "month": 3,
+      "day": 20
+    },
+    "place": null
+  },
+  "origin": "api"
+}

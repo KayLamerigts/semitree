@@ -1,0 +1,98 @@
+{
+  "source_id": "api:person:5:birth:1",
+  "event_type": "birth",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=bhi&identifier=568dfc2a-5136-1537-be09-49d50ea3bb9d&lang=nl",
+    "openarchieven": "https://www.openarchieven.nl/bhi:568dfc2a-5136-1537-be09-49d50ea3bb9d"
+  },
+  "metadata": {
+    "institution": "Brabants Historisch Informatie Centrum",
+    "archive": "50",
+    "collection": "Deel: 1980, Periode: 1898",
+    "registry_number": "1980",
+    "document_number": "24",
+    "place": "Brabant",
+    "book": "Geboorteregister Drunen 1898",
+    "record_guid": "{568dfc2a-5136-1537-be09-49d50ea3bb9d}",
+    "record_type": "BS Geboorte",
+    "source_date": "1898-03-28",
+    "source_last_change_date": "2015-02-16",
+    "source_place": "Drunen",
+    "source_index_from": "1898-03-28",
+    "source_index_to": "1898-03-28",
+    "source_digital_original": "https://www.bhic.nl/memorix/genealogy/search/deeds/568dfc2a-5136-1537-be09-49d50ea3bb9d",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20231204_1454_00001454.xml van BHI",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/bhic/thumb/640x480/588e5c3f-f00d-484e-48c9-0db9c5744338.jpg",
+        "uri_preview": "https://images.memorix.nl/bhic/thumb/250x250/588e5c3f-f00d-484e-48c9-0db9c5744338.jpg",
+        "order": 1
+      }
+    ]
+  },
+  "role_map": {
+    "mother": "person:18",
+    "father": "person:17",
+    "child": "person:5"
+  },
+  "role_facts": [
+    {
+      "role": "mother",
+      "value": {
+        "first": "Adriana",
+        "last": "Herpt",
+        "second": "Anna Maria",
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Godefridus",
+        "last": "Pijnenborg",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": {
+        "first": "Cornelis",
+        "last": "Pijnenborg",
+        "second": "Leonardus Josephus",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "child",
+      "value": {
+        "date": {
+          "year": 1898,
+          "month": 3,
+          "day": 27
+        },
+        "place": null
+      },
+      "fact_type": "birth"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1898,
+      "month": 3,
+      "day": 27
+    },
+    "place": null
+  },
+  "origin": "api"
+}

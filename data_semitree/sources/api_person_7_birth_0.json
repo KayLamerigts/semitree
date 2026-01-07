@@ -1,0 +1,97 @@
+{
+  "source_id": "api:person:7:birth:0",
+  "event_type": "birth",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=rat&identifier=5d4dfb76-385f-11e0-bcd1-8edf61960649&lang=nl",
+    "openarchieven": "https://www.openarchieven.nl/rat:5d4dfb76-385f-11e0-bcd1-8edf61960649"
+  },
+  "metadata": {
+    "institution": "Regionaal Archief Tilburg",
+    "collection": "Bron: boek, Periode: 1894",
+    "document_number": "7",
+    "place": "Tilburg",
+    "book": "Geboorteregister 1894",
+    "record_guid": "{5d4dfb76-385f-11e0-bcd1-8edf61960649}",
+    "record_type": "BS Geboorte",
+    "source_date": "1894-01-06",
+    "source_last_change_date": "2011-07-27",
+    "source_place": "Oosterhout",
+    "source_index_from": "1894-01-06",
+    "source_index_to": "1894-01-06",
+    "source_digital_original": "https://www.regionaalarchieftilburg.nl/zoek-een-persoon/deeds/5d4dfb76-385f-11e0-bcd1-8edf61960649",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20231213_13044_00013044.xml van RAT",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/tlb/thumb/640x480/e15b4c80-dd2d-84c2-5489-46f999d4ef69.jpg",
+        "uri_preview": "https://images.memorix.nl/tlb/thumb/250x250/e15b4c80-dd2d-84c2-5489-46f999d4ef69.jpg",
+        "uri_viewer": "https://www.regionaalarchieftilburg.nl/zoek-een-persoon/deeds/5d4dfb76-385f-11e0-bcd1-8edf61960649",
+        "order": 1
+      }
+    ]
+  },
+  "role_map": {
+    "mother": "person:22",
+    "child": "person:7",
+    "father": "person:24"
+  },
+  "role_facts": [
+    {
+      "role": "mother",
+      "value": {
+        "first": "Johanna",
+        "last": "Bossers",
+        "second": "Cecilia",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": {
+        "first": "Wilhelmus",
+        "last": "Wit",
+        "second": "Adrianus Maria",
+        "prefix": "de"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "child",
+      "value": {
+        "date": {
+          "year": 1894,
+          "month": 1,
+          "day": 6
+        },
+        "place": "Oosterhout"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Cornelis",
+        "last": "Wit",
+        "second": null,
+        "prefix": "de"
+      },
+      "fact_type": "name"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1894,
+      "month": 1,
+      "day": 6
+    },
+    "place": "Oosterhout"
+  },
+  "origin": "api"
+}

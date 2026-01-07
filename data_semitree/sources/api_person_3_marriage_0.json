@@ -1,0 +1,135 @@
+{
+  "source_id": "api:person:3:marriage:0",
+  "event_type": "marriage",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=bhi&identifier=1fdbd4cb-39b2-dd97-5cd7-9e6961ac9ba1&lang=nl",
+    "openarchieven": "https://www.openarchieven.nl/bhi:1fdbd4cb-39b2-dd97-5cd7-9e6961ac9ba1"
+  },
+  "metadata": {
+    "institution": "Brabants Historisch Informatie Centrum",
+    "archive": "550",
+    "collection": "Bron: boek, Deel: 614, Periode: 1913",
+    "registry_number": "614",
+    "document_number": "2",
+    "place": "Brabant",
+    "book": "Huwelijksregister Cromvoirt 1913",
+    "record_guid": "{1fdbd4cb-39b2-dd97-5cd7-9e6961ac9ba1}",
+    "record_type": "BS Huwelijk",
+    "source_date": "1913-04-21",
+    "source_last_change_date": "2015-07-02",
+    "source_place": "Cromvoirt",
+    "source_index_from": "1913-04-21",
+    "source_index_to": "1913-04-21",
+    "source_digital_original": "https://www.bhic.nl/memorix/genealogy/search/deeds/1fdbd4cb-39b2-dd97-5cd7-9e6961ac9ba1",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20231205_18483_00018483.xml van BHI",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/bhic/thumb/640x480/a688bc92-7569-deb7-c3e5-bd569cfa70f8.jpg",
+        "uri_preview": "https://images.memorix.nl/bhic/thumb/250x250/a688bc92-7569-deb7-c3e5-bd569cfa70f8.jpg",
+        "order": 1
+      },
+      {
+        "uri": "https://images.memorix.nl/bhic/thumb/640x480/69a9383f-6331-42c6-260c-6a8fb662df13.jpg",
+        "uri_preview": "https://images.memorix.nl/bhic/thumb/250x250/69a9383f-6331-42c6-260c-6a8fb662df13.jpg",
+        "order": 2
+      }
+    ]
+  },
+  "role_map": {
+    "wife": "person:4",
+    "husband": "person:3",
+    "husband_father": "person:13",
+    "wife_father": "person:14",
+    "husband_mother": "person:15",
+    "wife_mother": "person:16"
+  },
+  "role_facts": [
+    {
+      "role": "wife",
+      "value": {
+        "first": "Petronella",
+        "last": "Son",
+        "second": null,
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife",
+      "value": {
+        "date": null,
+        "place": "Vught"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "husband",
+      "value": {
+        "first": "Johannes",
+        "last": "Smulders",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband",
+      "value": {
+        "date": null,
+        "place": "Udenhout"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "husband_father",
+      "value": {
+        "first": "Petrus",
+        "last": "Smulders",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife_father",
+      "value": {
+        "first": "Cornelis",
+        "last": "Son",
+        "second": null,
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband_mother",
+      "value": {
+        "first": "Cornelia",
+        "last": "Witlox",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife_mother",
+      "value": {
+        "first": "Antonia",
+        "last": "Vorstenbosch",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1913,
+      "month": 4,
+      "day": 21
+    },
+    "place": "Cromvoirt"
+  },
+  "origin": "api"
+}

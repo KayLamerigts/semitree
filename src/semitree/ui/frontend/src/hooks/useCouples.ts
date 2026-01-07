@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import type { CoupleListItem, CoupleDetail } from "../types";
+import type { CoupleListItem, CoupleDetailData } from "../types";
 import { getCouples, getCouple } from "../api/client";
 
 export function useCouples() {
@@ -28,7 +28,7 @@ export function useCouples() {
 }
 
 export function useCoupleDetail(coupleId: string | null) {
-  const [couple, setCouple] = useState<CoupleDetail | null>(null);
+  const [couple, setCouple] = useState<CoupleDetailData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

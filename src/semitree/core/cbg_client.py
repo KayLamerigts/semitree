@@ -24,7 +24,7 @@ def _get_cache() -> Cache:
     """Get or create the shared disk cache for CBG data."""
     global _cache
     if _cache is None:
-        cache_dir = Path(__file__).parent.parent.parent.parent / "datav2" / "cbg_cache"
+        cache_dir = Path(__file__).parent.parent.parent.parent / ".cache" / "cbg"
         cache_dir.mkdir(parents=True, exist_ok=True)
         _cache = Cache(str(cache_dir))
     return _cache

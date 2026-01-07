@@ -1,22 +1,18 @@
-"""Services for the UI backend - bridge between routes and core module."""
-
 import json
 import logging
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-from semitree.core import models, graph, storage, oa_client, oa_parsing
-from semitree.core import year_inference, cbg_client, candidate_search
+from semitree.core import models, graph, storage, oa_client, oa_parsing, candidate_search
+from semitree.core import year_inference, cbg_client
 from semitree.ui.backend.schemas import SourceStatus, SourceInfo, CoupleListItem, CoupleDetail, PersonContext, SearchContext, RoleFactData, InferredYears, YearRange, AdditionalSearchInfo, CandidateResponse, CandidateRoleFactResponse
 
-# Global graph instance (loaded at startup)
 _graph: models.Graph | None = None
 _sources_path: Path | None = None
 
 
 def init_graph(sources_path: Path) -> None:
-    """Initialize the graph from source files."""
     global _graph, _sources_path
     _sources_path = sources_path
     sources = storage.load(sources_path) if sources_path.exists() else []
@@ -24,7 +20,6 @@ def init_graph(sources_path: Path) -> None:
 
 
 def get_graph() -> models.Graph:
-    """Get the current graph, initializing if needed."""
     global _graph
     if _graph is None:
         raise RuntimeError("Graph not initialized. Call init_graph first.")
@@ -32,7 +27,6 @@ def get_graph() -> models.Graph:
 
 
 def _format_date(date: models.Date | None) -> str | None:
-    """Format a date for display."""
     if date is None:
         return None
     parts = [str(date.year)]
@@ -44,7 +38,6 @@ def _format_date(date: models.Date | None) -> str | None:
 
 
 def _format_fact_value(fact: models.RoleFact) -> str:
-    """Format a fact value for display."""
     if isinstance(fact, models.NameFact):
         name = fact.value
         parts = [name.first]
@@ -55,7 +48,7 @@ def _format_fact_value(fact: models.RoleFact) -> str:
         parts.append(name.last)
         return " ".join(parts)
     elif isinstance(fact, models.SexFact):
-        return fact.value.value  # "male" or "female"
+        return fact.value.value
     elif isinstance(fact, models.BirthFact):
         date_str = _format_date(fact.value.date) or ""
         place_str = fact.value.place or ""
@@ -79,7 +72,6 @@ def _format_fact_value(fact: models.RoleFact) -> str:
 
 
 def _get_role_facts(source: models.Source) -> list[RoleFactData]:
-    """Extract and format all role facts from a source."""
     facts = []
     for fact in source.role_facts:
         facts.append(RoleFactData(
@@ -91,10 +83,8 @@ def _get_role_facts(source: models.Source) -> list[RoleFactData]:
 
 
 def _get_source_metadata_json(source: models.Source) -> str | None:
-    """Extract metadata from a source as formatted JSON string."""
     if not source.metadata:
         return None
-    # Filter out None values and format nicely
     filtered = {k: v for k, v in source.metadata.items() if v is not None}
     if not filtered:
         return None
@@ -102,7 +92,6 @@ def _get_source_metadata_json(source: models.Source) -> str | None:
 
 
 def _source_to_info(source: models.Source) -> SourceInfo:
-    """Convert a Source to a SourceInfo for display."""
     url = source.urls.get("openarchieven") if source.urls else None
     event_type_str = source.event_type.value if source.event_type else None
     return SourceInfo(
@@ -117,7 +106,6 @@ def _source_to_info(source: models.Source) -> SourceInfo:
 
 
 def _sources_to_status(sources: list[models.Source]) -> SourceStatus:
-    """Convert a list of Sources to a SourceStatus."""
     if not sources:
         return SourceStatus(has_source=False)
 
@@ -126,7 +114,7 @@ def _sources_to_status(sources: list[models.Source]) -> SourceStatus:
     return SourceStatus(
         has_source=True,
         sources=infos,
-        # Legacy fields from first source
+        # Legacy fields from first source for backwards compatibility
         source_id=first.source_id,
         event_type=first.event_type,
         event_date=first.event_date,
@@ -143,7 +131,6 @@ def _get_person_event_sources(
     event_type: models.EventType,
     role: models.Role,
 ) -> list[models.Source]:
-    """Get all sources where person has the specified role in the event type."""
     sources = []
     for source in g.source_map.get(person_id, []):
         if source.event_type != event_type:
@@ -156,7 +143,6 @@ def _get_person_event_sources(
 def _get_couple_marriage_sources(
     g: models.Graph, husband_id: str, wife_id: str
 ) -> list[models.Source]:
-    """Get all marriage sources for a couple."""
     sources = []
     for source in g.source_map.get(husband_id, []):
         if source.event_type != models.EventType.MARRIAGE:
@@ -170,7 +156,6 @@ def _get_couple_marriage_sources(
 
 
 def _get_person_birth_source(g: models.Graph, person_id: str) -> SourceStatus:
-    """Get birth source status for a person."""
     sources = _get_person_event_sources(
         g, person_id, models.EventType.BIRTH, models.Role.CHILD
     )
@@ -178,7 +163,6 @@ def _get_person_birth_source(g: models.Graph, person_id: str) -> SourceStatus:
 
 
 def _get_person_death_source(g: models.Graph, person_id: str) -> SourceStatus:
-    """Get death source status for a person."""
     sources = _get_person_event_sources(
         g, person_id, models.EventType.DEATH, models.Role.DECEASED
     )
@@ -188,13 +172,11 @@ def _get_person_death_source(g: models.Graph, person_id: str) -> SourceStatus:
 def _get_couple_marriage_source(
     g: models.Graph, father_id: str, mother_id: str
 ) -> SourceStatus:
-    """Get marriage source status for a couple."""
     sources = _get_couple_marriage_sources(g, father_id, mother_id)
     return _sources_to_status(sources)
 
 
 def _get_person_display_name(g: models.Graph, person_id: str) -> str:
-    """Get display name for a person."""
     names = graph.person_names(g, person_id)
     if names:
         return str(names[0])
@@ -202,10 +184,6 @@ def _get_person_display_name(g: models.Graph, person_id: str) -> str:
 
 
 def _build_person_context(g: models.Graph, person_id: str) -> PersonContext:
-    """Build a PersonContext from all known facts about a person.
-
-    Uses core graph functions which correctly filter facts by role.
-    """
     names = [str(n) for n in graph.person_names(g, person_id)]
     return PersonContext(
         names=names,
@@ -219,48 +197,8 @@ def _build_person_context(g: models.Graph, person_id: str) -> PersonContext:
     )
 
 
-def _build_person_years(g: models.Graph, person_id: str) -> year_inference.PersonYears:
-    """Build PersonYears from the graph for year inference."""
-    return year_inference.PersonYears(
-        birth_years=graph.person_birth_years(g, person_id),
-        death_years=graph.person_death_years(g, person_id),
-        marriage_years=graph.person_marriage_years(g, person_id),
-    )
-
-
-def _build_couple_years(g: models.Graph, husband_id: str, wife_id: str) -> year_inference.CoupleYears:
-    """Build CoupleYears from the graph for year inference."""
-    ctx = year_inference.CoupleYears(
-        husband=_build_person_years(g, husband_id),
-        wife=_build_person_years(g, wife_id),
-    )
-
-    # Get child
-    child_id = graph.get_person_child(g, husband_id)
-    if child_id:
-        ctx.child = _build_person_years(g, child_id)
-
-    # Get husband's parents
-    husband_father, husband_mother = graph.get_person_parents(g, husband_id)
-    if husband_father:
-        ctx.husband_father = _build_person_years(g, husband_father)
-    if husband_mother:
-        ctx.husband_mother = _build_person_years(g, husband_mother)
-
-    # Get wife's parents
-    wife_father, wife_mother = graph.get_person_parents(g, wife_id)
-    if wife_father:
-        ctx.wife_father = _build_person_years(g, wife_father)
-    if wife_mother:
-        ctx.wife_mother = _build_person_years(g, wife_mother)
-
-    return ctx
-
-
 def _build_inferred_years(g: models.Graph, husband_id: str, wife_id: str) -> InferredYears:
-    """Build InferredYears from the graph."""
-    couple_years = _build_couple_years(g, husband_id, wife_id)
-    inferred = year_inference.infer_years(couple_years)
+    inferred = year_inference.infer_couple_years(g, husband_id, wife_id)
     return InferredYears(
         birth_husband=YearRange(start=inferred.birth_husband[0], end=inferred.birth_husband[1]),
         birth_wife=YearRange(start=inferred.birth_wife[0], end=inferred.birth_wife[1]),
@@ -271,7 +209,6 @@ def _build_inferred_years(g: models.Graph, husband_id: str, wife_id: str) -> Inf
 
 
 def _get_additional_search_info(g: models.Graph, husband_id: str, wife_id: str) -> AdditionalSearchInfo:
-    """Get additional search info (name variants) for a couple."""
     husband_names = graph.person_names(g, husband_id)
     wife_names = graph.person_names(g, wife_id)
 
@@ -294,25 +231,21 @@ def _build_search_context(
     husband_id: str,
     wife_id: str,
 ) -> SearchContext:
-    """Build a SearchContext for a couple."""
     ctx = SearchContext(
         husband=_build_person_context(g, husband_id),
         wife=_build_person_context(g, wife_id),
     )
 
-    # Get child (use husband's child, should be same as wife's)
     child_id = graph.get_person_child(g, husband_id)
     if child_id:
         ctx.child = _build_person_context(g, child_id)
 
-    # Get husband's parents
     husband_father, husband_mother = graph.get_person_parents(g, husband_id)
     if husband_father:
         ctx.husband_father = _build_person_context(g, husband_father)
     if husband_mother:
         ctx.husband_mother = _build_person_context(g, husband_mother)
 
-    # Get wife's parents
     wife_father, wife_mother = graph.get_person_parents(g, wife_id)
     if wife_father:
         ctx.wife_father = _build_person_context(g, wife_father)
@@ -323,41 +256,30 @@ def _build_search_context(
 
 
 def list_couples() -> list[CoupleListItem]:
-    """List all couples in the graph, ordered by generation and tree position.
-
-    Starts from init:self and does BFS to find all ancestor couples.
-    Generation 0 = parents (1 couple)
-    Generation 1 = grandparents (2 couples)
-    Generation 2 = great-grandparents (4 couples)
-    etc.
-
-    Within each generation, father's side comes before mother's side.
-    """
+    # BFS from init:self to find all ancestor couples
+    # Generation 0 = parents, 1 = grandparents, etc.
+    # Within each generation, father's side before mother's side
     g = get_graph()
 
     result: list[CoupleListItem] = []
 
-    # Start from init:self's parents
     father_id = g.father_map.get("init:self")
     mother_id = g.mother_map.get("init:self")
 
     if not father_id or not mother_id:
         return result
 
-    # BFS queue: (father_id, mother_id, generation, position)
     queue: list[tuple[str, str, int, int]] = [(father_id, mother_id, 0, 0)]
     seen: set[tuple[str, str]] = set()
 
     while queue:
         father_id, mother_id, generation, position = queue.pop(0)
 
-        # Skip if already processed
         couple_key = (father_id, mother_id)
         if couple_key in seen:
             continue
         seen.add(couple_key)
 
-        # Get source status for this couple
         birth_father = _get_person_birth_source(g, father_id)
         birth_mother = _get_person_birth_source(g, mother_id)
         marriage = _get_couple_marriage_source(g, father_id, mother_id)
@@ -372,7 +294,6 @@ def list_couples() -> list[CoupleListItem]:
             death_mother.has_source,
         ])
 
-        # Get birth years from any source (BirthFact), not just birth sources
         father_birth_years = graph.person_birth_years(g, father_id)
         mother_birth_years = graph.person_birth_years(g, mother_id)
 
@@ -392,29 +313,23 @@ def list_couples() -> list[CoupleListItem]:
             birth_year_mother=mother_birth_years[0] if mother_birth_years else None,
         ))
 
-        # Add parents of this couple to queue (next generation)
-        # Father's parents get position 2*position, mother's parents get 2*position+1
         next_gen = generation + 1
 
-        # Father's parents
         ff = g.father_map.get(father_id)
         fm = g.mother_map.get(father_id)
         if ff and fm:
             queue.append((ff, fm, next_gen, 2 * position))
 
-        # Mother's parents
         mf = g.father_map.get(mother_id)
         mm = g.mother_map.get(mother_id)
         if mf and mm:
             queue.append((mf, mm, next_gen, 2 * position + 1))
 
-    # Sort by generation, then position
     result.sort(key=lambda c: (c.generation, c.position))
     return result
 
 
 def get_couple(couple_id: str) -> CoupleDetail | None:
-    """Get detailed view of a couple."""
     parts = couple_id.split("_", 1)
     if len(parts) != 2:
         return None
@@ -422,7 +337,6 @@ def get_couple(couple_id: str) -> CoupleDetail | None:
     father_id, mother_id = parts
     g = get_graph()
 
-    # Verify these are actually a couple
     if g.spouse_map.get(father_id) != mother_id:
         return None
 
@@ -444,40 +358,31 @@ def get_couple(couple_id: str) -> CoupleDetail | None:
 
 
 def add_source_by_url(url: str, couple_id: str, slot: str) -> tuple[bool, str, str | None]:
-    """Add a source by OpenArchieven URL.
-
-    Returns (success, message, source_id).
-    """
     import time
     start = time.time()
     global _graph
 
     try:
-        # Parse URL to get archive and identifier
         archive, identifier = oa_client.parse_record_url(url)
     except ValueError as e:
         return False, str(e), None
 
-    # Check for duplicate URL
     g = get_graph()
     oa_url = oa_client.build_record_url(archive, identifier)
     if graph.url_exists(g, oa_url):
         return False, "This source URL is already in the tree", None
 
-    # Fetch from API
     logger.info(f"add_source: fetching record ({time.time() - start:.2f}s)")
     raw_result, response_data, cached = oa_client.show(archive, identifier)
     logger.info(f"add_source: fetched (cached={cached}) ({time.time() - start:.2f}s)")
     if response_data is None:
         return False, f"Failed to fetch record from OpenArchieven: {raw_result}", None
 
-    # Parse parts of couple_id
     parts = couple_id.split("_", 1)
     if len(parts) != 2:
         return False, "Invalid couple_id format", None
     father_id, mother_id = parts
 
-    # Determine expected_sex and target role based on slot
     slot_config: dict[str, tuple[models.Sex, models.Role, str]] = {
         "birth_father": (models.Sex.MALE, models.Role.CHILD, father_id),
         "birth_mother": (models.Sex.FEMALE, models.Role.CHILD, mother_id),
@@ -491,7 +396,6 @@ def add_source_by_url(url: str, couple_id: str, slot: str) -> tuple[bool, str, s
 
     expected_sex, target_role, person_id = slot_config[slot]
 
-    # Parse the response using oa_parsing.to_source
     api_url = f"https://api.openarchieven.nl/1.1/records/show.json?archive={archive}&identifier={identifier}"
     try:
         source = oa_parsing.to_source(
@@ -506,16 +410,13 @@ def add_source_by_url(url: str, couple_id: str, slot: str) -> tuple[bool, str, s
     except Exception as e:
         return False, f"Failed to parse source: {e}", None
 
-    # Remap local IDs to graph IDs using the core function
     logger.info(f"add_source: remapping IDs ({time.time() - start:.2f}s)")
     source = graph.remap_role_ids(source, person_id, target_role, g)
 
-    # Save to JSON
     logger.info(f"add_source: saving to disk ({time.time() - start:.2f}s)")
     if _sources_path is not None:
         storage.write_source(_sources_path, source)
 
-    # Update in-memory graph
     logger.info(f"add_source: updating graph ({time.time() - start:.2f}s)")
     try:
         graph.add_source(g, source)
@@ -527,10 +428,6 @@ def add_source_by_url(url: str, couple_id: str, slot: str) -> tuple[bool, str, s
 
 
 def search_candidates(couple_id: str, slot: str) -> list[CandidateResponse]:
-    """Search for candidate sources for a slot.
-
-    Thin wrapper around core.candidate_search.
-    """
     g = get_graph()
     candidates = candidate_search.search_candidates_for_slot(g, couple_id, slot)
     return [
@@ -551,5 +448,3 @@ def search_candidates(couple_id: str, slot: str) -> list[CandidateResponse]:
         )
         for c in candidates
     ]
-
-

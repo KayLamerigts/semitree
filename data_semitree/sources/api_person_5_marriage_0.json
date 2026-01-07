@@ -1,0 +1,152 @@
+{
+  "source_id": "api:person:5:marriage:0",
+  "event_type": "marriage",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=bhi&identifier=a2c22463-be86-c598-a5ea-9b5a182070f7&lang=nl",
+    "openarchieven": "https://www.openarchieven.nl/bhi:a2c22463-be86-c598-a5ea-9b5a182070f7"
+  },
+  "metadata": {
+    "institution": "Brabants Historisch Informatie Centrum",
+    "archive": "550",
+    "collection": "Deel: 2072, Periode: 1928",
+    "registry_number": "2072",
+    "document_number": "5",
+    "place": "Brabant",
+    "book": "Huwelijksregister Nieuwkuijk 1928",
+    "record_guid": "{a2c22463-be86-c598-a5ea-9b5a182070f7}",
+    "record_type": "BS Huwelijk",
+    "source_date": "1928-05-15",
+    "source_last_change_date": "2015-07-03",
+    "source_place": "Nieuwkuijk",
+    "source_index_from": "1928-05-15",
+    "source_index_to": "1928-05-15",
+    "source_digital_original": "https://www.bhic.nl/memorix/genealogy/search/deeds/a2c22463-be86-c598-a5ea-9b5a182070f7",
+    "source_remarks": [
+      {
+        "@Key": "deel",
+        "Value": "2072"
+      },
+      {
+        "@Key": "register_periode",
+        "Value": "1928"
+      },
+      {
+        "@Key": "Provenance",
+        "Value": "A2Acollection oai-pmh_20250607_2219_00002219.xml van BHI"
+      }
+    ],
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/bhic/thumb/640x480/678c4537-60c3-54c2-c6df-7cba21939479.jpg",
+        "uri_preview": "https://images.memorix.nl/bhic/thumb/250x250/678c4537-60c3-54c2-c6df-7cba21939479.jpg",
+        "order": 1
+      }
+    ]
+  },
+  "role_map": {
+    "husband": "person:5",
+    "wife": "person:6",
+    "husband_father": "person:17",
+    "husband_mother": "person:18",
+    "wife_mother": "person:19",
+    "wife_father": "person:20"
+  },
+  "role_facts": [
+    {
+      "role": "husband",
+      "value": {
+        "first": "Cornelis",
+        "last": "Pijnenborg",
+        "second": "Leonardus Josephus",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband",
+      "value": 30,
+      "fact_type": "age_years"
+    },
+    {
+      "role": "husband",
+      "value": {
+        "date": null,
+        "place": "Drunen"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "wife",
+      "value": {
+        "first": "Maria",
+        "last": "Mostermans",
+        "second": "Jozephona",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife",
+      "value": 27,
+      "fact_type": "age_years"
+    },
+    {
+      "role": "wife",
+      "value": {
+        "date": null,
+        "place": "Nieuwkuijk"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "husband_father",
+      "value": {
+        "first": "Godefridus",
+        "last": "Pijnenborg",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband_mother",
+      "value": {
+        "first": "Adriana",
+        "last": "Herpt",
+        "second": "Anna Maria",
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife_mother",
+      "value": {
+        "first": "Theodora",
+        "last": "Vugts",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife_father",
+      "value": {
+        "first": "Hermanus",
+        "last": "Mostermans",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1928,
+      "month": 5,
+      "day": 15
+    },
+    "place": "Nieuwkuijk"
+  },
+  "origin": "api"
+}

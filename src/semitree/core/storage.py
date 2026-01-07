@@ -20,12 +20,10 @@ configure_tagged_union(
 
 
 def _source_filename(source_id: str) -> str:
-  """Convert source_id to safe filename."""
   return source_id.replace(":", "_").replace("/", "_") + ".json"
 
 
 def write_source(path: Path, source: Source) -> None:
-  """Write a single source to the directory."""
   path.mkdir(parents=True, exist_ok=True)
   file_path = path / _source_filename(source.source_id)
   data = converter.unstructure(source)
@@ -33,14 +31,12 @@ def write_source(path: Path, source: Source) -> None:
 
 
 def write(path: Path, sources: tuple[Source, ...] | list[Source]) -> None:
-  """Write all sources to the directory (one file per source)."""
   path.mkdir(parents=True, exist_ok=True)
   for source in sources:
     write_source(path, source)
 
 
 def load(path: Path) -> list[Source]:
-  """Load all sources from the directory."""
   sources: list[Source] = []
   if not path.exists():
     return sources

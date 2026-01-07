@@ -143,22 +143,6 @@ class AddSourceResponse(BaseModel):
   source_id: str | None = None
 
 
-class JobStatus(BaseModel):
-  """Status of an async job."""
-
-  job_id: str
-  status: str  # pending, running, done, error
-  result: dict | None = None
-  error: str | None = None
-
-
-class SearchJobRequest(BaseModel):
-  """Request to start a search job."""
-
-  couple_id: str
-  slot: str  # birth_father, birth_mother, marriage, death_father, death_mother
-
-
 class CandidateRoleFactResponse(BaseModel):
   """A single fact about a role in a candidate source."""
 

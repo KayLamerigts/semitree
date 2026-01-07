@@ -1,0 +1,40 @@
+{
+  "source_id": "init:FM:birth:0",
+  "event_type": "birth",
+  "urls": {},
+  "metadata": {
+    "note": "Contemporary person - no public records available"
+  },
+  "role_map": {
+    "child": "init:FM",
+    "father": "person:3",
+    "mother": "person:4"
+  },
+  "role_facts": [
+    {
+      "role": "child",
+      "value": {
+        "first": "Cornelia",
+        "last": "Smulders",
+        "second": "Maria",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "female",
+      "fact_type": "sex"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1920,
+      "month": 2,
+      "day": 11
+    },
+    "place": "Vught"
+  },
+  "origin": "manual"
+}

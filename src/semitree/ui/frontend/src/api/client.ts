@@ -1,11 +1,8 @@
-// API client for backend communication
-
 import type {
   CoupleListItem,
-  CoupleDetail,
+  CoupleDetailData,
   AddSourceRequest,
   AddSourceResponse,
-  JobStatus,
   Candidate,
 } from "../types";
 
@@ -32,8 +29,8 @@ export async function getCouples(): Promise<CoupleListItem[]> {
   return fetchJson<CoupleListItem[]>(`${API_BASE}/couples`);
 }
 
-export async function getCouple(coupleId: string): Promise<CoupleDetail> {
-  return fetchJson<CoupleDetail>(`${API_BASE}/couples/${coupleId}`);
+export async function getCouple(coupleId: string): Promise<CoupleDetailData> {
+  return fetchJson<CoupleDetailData>(`${API_BASE}/couples/${coupleId}`);
 }
 
 export async function addSourceByUrl(
@@ -43,20 +40,6 @@ export async function addSourceByUrl(
     method: "POST",
     body: JSON.stringify(request),
   });
-}
-
-export async function startSearchJob(
-  coupleId: string,
-  slot: string
-): Promise<JobStatus> {
-  return fetchJson<JobStatus>(`${API_BASE}/jobs/search`, {
-    method: "POST",
-    body: JSON.stringify({ couple_id: coupleId, slot }),
-  });
-}
-
-export async function getJobStatus(jobId: string): Promise<JobStatus> {
-  return fetchJson<JobStatus>(`${API_BASE}/jobs/${jobId}`);
 }
 
 export async function getCandidates(

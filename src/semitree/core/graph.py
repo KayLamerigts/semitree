@@ -34,6 +34,20 @@ EVENT_FACT_ROLES: dict[
   (models.EventType.MARRIAGE, models.Role.WIFE): models.MarriageFact,
 }
 
+# Marriage parent role mappings: (target_role, source_role) -> (whose_parent, which_parent)
+# whose_parent: "person" = look up parent of person_id, "spouse" = look up parent of spouse_id
+# which_parent: "father" or "mother"
+MARRIAGE_PARENT_MAP: dict[tuple[models.Role, models.Role], tuple[str, str]] = {
+  (models.Role.HUSBAND, models.Role.HUSBAND_FATHER): ("person", "father"),
+  (models.Role.HUSBAND, models.Role.HUSBAND_MOTHER): ("person", "mother"),
+  (models.Role.HUSBAND, models.Role.WIFE_FATHER): ("spouse", "father"),
+  (models.Role.HUSBAND, models.Role.WIFE_MOTHER): ("spouse", "mother"),
+  (models.Role.WIFE, models.Role.WIFE_FATHER): ("person", "father"),
+  (models.Role.WIFE, models.Role.WIFE_MOTHER): ("person", "mother"),
+  (models.Role.WIFE, models.Role.HUSBAND_FATHER): ("spouse", "father"),
+  (models.Role.WIFE, models.Role.HUSBAND_MOTHER): ("spouse", "mother"),
+}
+
 
 def create_graph(sources: list[models.Source]) -> models.Graph:
   graph = models.Graph(
@@ -405,57 +419,55 @@ def _resolve_role_id(
 
   # Spouse (for death/marriage) - check names match before reusing spouse_id
   if source_role in (models.Role.HUSBAND, models.Role.WIFE) and source_role != target_role:
-    if not spouse_id:
+    return _resolve_spouse_id(source_role, spouse_id, graph, source)
+
+  # Marriage parent roles - use table-driven lookup
+  mapping = MARRIAGE_PARENT_MAP.get((target_role, source_role))
+  if mapping:
+    whose_parent, which_parent = mapping
+    lookup_id = person_id if whose_parent == "person" else spouse_id
+    if not lookup_id:
       return None
-
-    # Get source spouse name from role_facts
-    source_spouse_name = None
-    for fact in source.role_facts:
-      if isinstance(fact, models.NameFact) and fact.role == source_role:
-        source_spouse_name = fact.value
-        break
-
-    known_spouse_names = person_names(graph, spouse_id)
-
-    # Check if source spouse matches known spouse
-    if source_spouse_name and known_spouse_names:
-      for known_name in known_spouse_names:
-        if samish_name(source_spouse_name, known_name):
-          return spouse_id
-
-      # Names don't match - check if previous_spouse matches known spouse
-      if source.previous_spouse:
-        for known_name in known_spouse_names:
-          if samish_name(source.previous_spouse, known_name):
-            return ""  # Skip this role - previous spouse is the one we care about
-
-      # Neither matches - return None to generate new person
-      return None
-
-    return spouse_id
-
-  # Target person's parents in marriage records (HUSBAND_FATHER, etc.)
-  if target_role == models.Role.HUSBAND:
-    if source_role == models.Role.HUSBAND_FATHER:
-      return graph.father_map.get(person_id)
-    if source_role == models.Role.HUSBAND_MOTHER:
-      return graph.mother_map.get(person_id)
-    if source_role == models.Role.WIFE_FATHER:
-      return graph.father_map.get(spouse_id) if spouse_id else None
-    if source_role == models.Role.WIFE_MOTHER:
-      return graph.mother_map.get(spouse_id) if spouse_id else None
-
-  if target_role == models.Role.WIFE:
-    if source_role == models.Role.WIFE_FATHER:
-      return graph.father_map.get(person_id)
-    if source_role == models.Role.WIFE_MOTHER:
-      return graph.mother_map.get(person_id)
-    if source_role == models.Role.HUSBAND_FATHER:
-      return graph.father_map.get(spouse_id) if spouse_id else None
-    if source_role == models.Role.HUSBAND_MOTHER:
-      return graph.mother_map.get(spouse_id) if spouse_id else None
+    parent_map = graph.father_map if which_parent == "father" else graph.mother_map
+    return parent_map.get(lookup_id)
 
   return None
+
+
+def _resolve_spouse_id(
+  source_role: models.Role,
+  spouse_id: str | None,
+  graph: models.Graph,
+  source: models.Source,
+) -> str | None:
+  if not spouse_id:
+    return None
+
+  # Get source spouse name from role_facts
+  source_spouse_name = None
+  for fact in source.role_facts:
+    if isinstance(fact, models.NameFact) and fact.role == source_role:
+      source_spouse_name = fact.value
+      break
+
+  known_spouse_names = person_names(graph, spouse_id)
+
+  # Check if source spouse matches known spouse
+  if source_spouse_name and known_spouse_names:
+    for known_name in known_spouse_names:
+      if samish_name(source_spouse_name, known_name):
+        return spouse_id
+
+    # Names don't match - check if previous_spouse matches known spouse
+    if source.previous_spouse:
+      for known_name in known_spouse_names:
+        if samish_name(source.previous_spouse, known_name):
+          return ""  # Skip this role - previous spouse is the one we care about
+
+    # Neither matches - return None to generate new person
+    return None
+
+  return spouse_id
 
 
 def remap_role_ids(

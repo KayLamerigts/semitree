@@ -1,0 +1,147 @@
+{
+  "source_id": "api:person:5:birth:0",
+  "event_type": "birth",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=sha&identifier=e412b62b-a251-02f3-4a43-d1e92dc02d67&lang=nl",
+    "openarchieven": "https://www.openarchieven.nl/sha:e412b62b-a251-02f3-4a43-d1e92dc02d67"
+  },
+  "metadata": {
+    "institution": "Streekarchief Langstraat Heusden Altena",
+    "archive": "1025",
+    "collection": "Bron: Burgerlijke standregister, Deel: 3116, Periode: 1891-1900",
+    "registry_number": "3116",
+    "document_number": "24",
+    "place": "Heusden en Altena",
+    "book": "Geboorteregister",
+    "record_guid": "{e412b62b-a251-02f3-4a43-d1e92dc02d67}",
+    "record_type": "BS Geboorte",
+    "source_date": "1898-03-27",
+    "source_last_change_date": "2021-10-15",
+    "source_place": "Drunen",
+    "source_index_from": "1898-03-27",
+    "source_index_to": "1898-03-27",
+    "source_digital_original": "https://salha.nl/bronnen/genealogy/personen/deeds/e412b62b-a251-02f3-4a43-d1e92dc02d67",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20231214_5971_00005971.xml van SHA",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/sha/thumb/640x480/e714ac91-d39e-e864-dd20-59066294dbf6.jpg",
+        "uri_preview": "https://images.memorix.nl/sha/thumb/250x250/e714ac91-d39e-e864-dd20-59066294dbf6.jpg",
+        "uri_viewer": "https://salha.nl/bronnen/genealogy/personen/deeds/e412b62b-a251-02f3-4a43-d1e92dc02d67",
+        "order": 1
+      }
+    ]
+  },
+  "role_map": {
+    "mother": "person:18",
+    "child": "person:5",
+    "father": "person:17"
+  },
+  "role_facts": [
+    {
+      "role": "mother",
+      "value": {
+        "first": "Adriana",
+        "last": "Herpt",
+        "second": "Anna Maria",
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "mother",
+      "value": "zonder beroep",
+      "fact_type": "profession"
+    },
+    {
+      "role": "mother",
+      "value": "Drunen",
+      "fact_type": "residence"
+    },
+    {
+      "role": "child",
+      "value": {
+        "first": "Cornelis",
+        "last": "Pijnenborg",
+        "second": "Leonardus Josephus",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "child",
+      "value": {
+        "date": {
+          "year": 1898,
+          "month": 3,
+          "day": 27
+        },
+        "place": "Drunen"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Godefridus",
+        "last": "Pijnenborg",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "father",
+      "value": 35,
+      "fact_type": "age_years"
+    },
+    {
+      "role": "father",
+      "value": "landbouwer",
+      "fact_type": "profession"
+    },
+    {
+      "role": "father",
+      "value": "Drunen",
+      "fact_type": "residence"
+    }
+  ],
+  "witnesses": [
+    {
+      "name": {
+        "first": "Jan",
+        "last": "Loon",
+        "second": "Johannesze",
+        "prefix": "van"
+      },
+      "age_years": 56,
+      "profession": "landbouwer",
+      "residence": "Drunen"
+    },
+    {
+      "name": {
+        "first": "Johannes",
+        "last": "Veltman",
+        "second": null,
+        "prefix": null
+      },
+      "age_years": 59,
+      "profession": "secretaris",
+      "residence": "Drunen"
+    }
+  ],
+  "event": {
+    "date": {
+      "year": 1898,
+      "month": 3,
+      "day": 27
+    },
+    "place": "Drunen"
+  },
+  "origin": "api"
+}

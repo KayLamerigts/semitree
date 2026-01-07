@@ -1,5 +1,3 @@
-// API types matching backend schemas
-
 export interface RoleFactData {
   role: string;
   fact_type: string;
@@ -18,8 +16,7 @@ export interface SourceInfo {
 
 export interface SourceStatus {
   has_source: boolean;
-  sources: SourceInfo[];  // All sources for this slot
-  // Legacy fields (first source)
+  sources: SourceInfo[];
   source_id: string | null;
   event_type: string | null;
   event_date: string | null;
@@ -84,7 +81,7 @@ export interface AdditionalSearchInfo {
   wife_alternative_lastnames: string[];
 }
 
-export interface CoupleDetail {
+export interface CoupleDetailData {
   couple_id: string;
   father_id: string;
   mother_id: string;
@@ -110,13 +107,6 @@ export interface AddSourceResponse {
   success: boolean;
   message: string;
   source_id: string | null;
-}
-
-export interface JobStatus {
-  job_id: string;
-  status: "pending" | "running" | "done" | "error";
-  result: Record<string, unknown> | null;
-  error: string | null;
 }
 
 export interface CandidateRoleFact {

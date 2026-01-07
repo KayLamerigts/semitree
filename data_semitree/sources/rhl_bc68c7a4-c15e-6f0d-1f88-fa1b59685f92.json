@@ -1,0 +1,112 @@
+{
+  "source_id": "rhl:bc68c7a4-c15e-6f0d-1f88-fa1b59685f92",
+  "event_type": "death",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=rhl&identifier=bc68c7a4-c15e-6f0d-1f88-fa1b59685f92",
+    "openarchieven": "https://www.openarchieven.nl/rhl:bc68c7a4-c15e-6f0d-1f88-fa1b59685f92"
+  },
+  "metadata": {
+    "institution": "Regionaal Historisch Centrum Limburg",
+    "archive": "12.113",
+    "collection": "Burgerlijke Stand in Limburg",
+    "registry_number": "22",
+    "document_number": "28",
+    "record_guid": "{bc68c7a4-c15e-6f0d-1f88-fa1b59685f92}",
+    "record_type": "BS Overlijden",
+    "source_date": "1930-12-09",
+    "source_last_change_date": "2017-07-06",
+    "source_place": "Thorn",
+    "source_index_from": "1796-01-01",
+    "source_index_to": "1960-12-31",
+    "source_remark_key": "link_EAD",
+    "source_remark_value": "http://www.archieven.nl/mi/1540/?mivast=1540&amp;mizig=210&amp;miadt=38&amp;miaet=1&amp;micode=12.113&amp;miview=inv2",
+    "event_remark": "wdnr"
+  },
+  "role_map": {
+    "deceased": "person:9",
+    "father": "person:25",
+    "mother": "person:26",
+    "wife": "person:10"
+  },
+  "role_facts": [
+    {
+      "role": "deceased",
+      "value": {
+        "first": "Antoon",
+        "last": "Lamerigts",
+        "second": "Hubertus",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "deceased",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "deceased",
+      "value": 91,
+      "fact_type": "age_years"
+    },
+    {
+      "role": "deceased",
+      "value": {
+        "date": null,
+        "place": "Thorn"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Lambert",
+        "last": "Lamerigts",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "father",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "mother",
+      "value": {
+        "first": "Elisabeth",
+        "last": "Schaeken",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "mother",
+      "value": "female",
+      "fact_type": "sex"
+    },
+    {
+      "role": "wife",
+      "value": {
+        "first": "Gertrudis",
+        "last": "Sentjens",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1930,
+      "month": 12,
+      "day": 9
+    },
+    "place": "Thorn"
+  },
+  "origin": "api",
+  "previous_spouse": null
+}

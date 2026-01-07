@@ -33,7 +33,7 @@ Everything will go via the openarchieven.nl API.
 
 Code:
 - `src/semitree/`
-- `datav2/`
+- `data_semitree/`
 
 # Read all code
 

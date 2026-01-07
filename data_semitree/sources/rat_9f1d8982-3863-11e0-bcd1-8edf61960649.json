@@ -1,0 +1,149 @@
+{
+  "source_id": "rat:9f1d8982-3863-11e0-bcd1-8edf61960649",
+  "event_type": "marriage",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=rat&identifier=9f1d8982-3863-11e0-bcd1-8edf61960649",
+    "openarchieven": "https://www.openarchieven.nl/rat:9f1d8982-3863-11e0-bcd1-8edf61960649"
+  },
+  "metadata": {
+    "institution": "Regionaal Archief Tilburg",
+    "archive": "920",
+    "collection": "Bron: boek, Periode: 1882",
+    "document_number": "3",
+    "place": "Tilburg",
+    "book": "Huwelijksregister 1882",
+    "record_guid": "{9f1d8982-3863-11e0-bcd1-8edf61960649}",
+    "record_type": "BS Huwelijk",
+    "source_date": "1882-02-13",
+    "source_last_change_date": "2011-07-27",
+    "source_place": "Udenhout",
+    "source_index_from": "1882-02-13",
+    "source_index_to": "1882-02-13",
+    "source_digital_original": "https://www.regionaalarchieftilburg.nl/zoek-een-persoon/deeds/9f1d8982-3863-11e0-bcd1-8edf61960649",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20231213_14831_00014831.xml van RAT",
+    "scans": [
+      {
+        "uri": "https://images.memorix.nl/tlb/thumb/640x480/fbcb352a-b1f7-6fb0-b04c-b81acfdd1d39.jpg",
+        "uri_preview": "https://images.memorix.nl/tlb/thumb/250x250/fbcb352a-b1f7-6fb0-b04c-b81acfdd1d39.jpg",
+        "uri_viewer": "https://www.regionaalarchieftilburg.nl/zoek-een-persoon/deeds/9f1d8982-3863-11e0-bcd1-8edf61960649",
+        "order": 1
+      }
+    ]
+  },
+  "role_map": {
+    "husband": "person:13",
+    "wife": "person:15",
+    "husband_mother": "person:34",
+    "wife_mother": "person:35",
+    "husband_father": "person:36",
+    "wife_father": "person:37"
+  },
+  "role_facts": [
+    {
+      "role": "husband",
+      "value": {
+        "first": "Peter",
+        "last": "Smulders",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband",
+      "value": 32,
+      "fact_type": "age_years"
+    },
+    {
+      "role": "husband",
+      "value": {
+        "date": {
+          "year": 1849,
+          "month": 6,
+          "day": 24
+        },
+        "place": "Moergestel"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "wife",
+      "value": {
+        "first": "Cornelia",
+        "last": "Witlox",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife",
+      "value": 27,
+      "fact_type": "age_years"
+    },
+    {
+      "role": "wife",
+      "value": {
+        "date": {
+          "year": 1854,
+          "month": 7,
+          "day": 2
+        },
+        "place": "Haaren"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "husband_mother",
+      "value": {
+        "first": "Maria",
+        "last": "Iersel",
+        "second": null,
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife_mother",
+      "value": {
+        "first": "Adriana",
+        "last": "Doormalen",
+        "second": null,
+        "prefix": "van"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband_father",
+      "value": {
+        "first": "Lambert",
+        "last": "Smulders",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife_father",
+      "value": {
+        "first": "Mathijs",
+        "last": "Witlox",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1882,
+      "month": 2,
+      "day": 13
+    },
+    "place": "Udenhout"
+  },
+  "origin": "api",
+  "previous_spouse": null
+}

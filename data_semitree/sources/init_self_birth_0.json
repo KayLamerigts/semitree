@@ -1,0 +1,40 @@
+{
+  "source_id": "init:self:birth:0",
+  "event_type": "birth",
+  "urls": {},
+  "metadata": {
+    "note": "Contemporary person - no public records available"
+  },
+  "role_map": {
+    "child": "init:self",
+    "father": "init:F",
+    "mother": "init:M"
+  },
+  "role_facts": [
+    {
+      "role": "child",
+      "value": {
+        "first": "Kay",
+        "last": "Lamerigts",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "male",
+      "fact_type": "sex"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1992,
+      "month": null,
+      "day": null
+    },
+    "place": "Den Bosch"
+  },
+  "origin": "manual"
+}

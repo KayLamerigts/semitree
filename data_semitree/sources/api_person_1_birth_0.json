@@ -1,0 +1,98 @@
+{
+  "source_id": "api:person:1:birth:0",
+  "event_type": "birth",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=rhl&identifier=6551ff53-2d47-13ba-4f09-41fe920dbac2&lang=nl",
+    "openarchieven": "https://www.openarchieven.nl/rhl:6551ff53-2d47-13ba-4f09-41fe920dbac2"
+  },
+  "metadata": {
+    "institution": "Regionaal Historisch Centrum Limburg",
+    "archive": "12.113",
+    "collection": "Burgerlijke Stand in Limburg",
+    "registry_number": "7",
+    "document_number": "2",
+    "record_guid": "{6551ff53-2d47-13ba-4f09-41fe920dbac2}",
+    "record_type": "BS Geboorte",
+    "source_date": "1879-01-12",
+    "source_last_change_date": "2017-07-06",
+    "source_place": "Thorn",
+    "source_index_from": "1796-01-01",
+    "source_index_to": "1910-12-31",
+    "source_remark_key": "link_EAD",
+    "source_remark_value": "http://www.archieven.nl/mi/1540/?mivast=1540&amp;mizig=210&amp;miadt=38&amp;miaet=1&amp;micode=12.113&amp;miview=inv2"
+  },
+  "role_map": {
+    "child": "person:1",
+    "father": "person:9",
+    "mother": "person:10"
+  },
+  "role_facts": [
+    {
+      "role": "child",
+      "value": {
+        "first": "Adolf",
+        "last": "Lamerigts",
+        "second": "Hubert",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "child",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "child",
+      "value": {
+        "date": {
+          "year": 1879,
+          "month": 1,
+          "day": 11
+        },
+        "place": null
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "father",
+      "value": {
+        "first": "Antoon",
+        "last": "Lamerigts",
+        "second": "Hubert",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "father",
+      "value": "male",
+      "fact_type": "sex"
+    },
+    {
+      "role": "mother",
+      "value": {
+        "first": "Gertrudis",
+        "last": "Sentjens",
+        "second": "Hubertina",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "mother",
+      "value": "female",
+      "fact_type": "sex"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1879,
+      "month": 1,
+      "day": 11
+    },
+    "place": "Thorn"
+  },
+  "origin": "api"
+}

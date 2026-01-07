@@ -1,0 +1,133 @@
+{
+  "source_id": "api:person:7:marriage:0",
+  "event_type": "marriage",
+  "urls": {
+    "api": "https://api.openarchieven.nl/1.1/records/show.json?archive=bhi&identifier=9404c0d0-d406-142e-2a8e-2ea6c2a374a5&lang=nl",
+    "openarchieven": "https://www.openarchieven.nl/bhi:9404c0d0-d406-142e-2a8e-2ea6c2a374a5"
+  },
+  "metadata": {
+    "institution": "Brabants Historisch Informatie Centrum",
+    "archive": "550",
+    "collection": "Bron: boek, Deel: 2383, Periode: 1922",
+    "registry_number": "2383",
+    "document_number": "5",
+    "place": "Brabant",
+    "book": "Huwelijksregister Oudheusden 1922",
+    "record_guid": "{9404c0d0-d406-142e-2a8e-2ea6c2a374a5}",
+    "record_type": "BS Huwelijk",
+    "source_date": "1922-08-08",
+    "source_last_change_date": "2015-07-03",
+    "source_place": "Oudheusden",
+    "source_index_from": "1922-08-08",
+    "source_index_to": "1922-08-08",
+    "source_digital_original": "https://www.bhic.nl/memorix/genealogy/search/deeds/9404c0d0-d406-142e-2a8e-2ea6c2a374a5",
+    "source_remark_key": "Provenance",
+    "source_remark_value": "A2Acollection oai-pmh_20231205_20435_00020435.xml van BHI"
+  },
+  "role_map": {
+    "wife": "person:8",
+    "wife_mother": "person:21",
+    "husband_mother": "person:22",
+    "husband": "person:7",
+    "wife_father": "person:23",
+    "husband_father": "person:24"
+  },
+  "role_facts": [
+    {
+      "role": "wife",
+      "value": {
+        "first": "Maria",
+        "last": "Pulles",
+        "second": "Cornelia",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "wife",
+      "value": 25,
+      "fact_type": "age_years"
+    },
+    {
+      "role": "wife",
+      "value": {
+        "date": null,
+        "place": "Elshout"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "wife_mother",
+      "value": {
+        "first": "Catharina",
+        "last": "Vermeer",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband_mother",
+      "value": {
+        "first": "Johanna",
+        "last": "Bossers",
+        "second": "Cecilia",
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband",
+      "value": {
+        "first": "Wilhelmus",
+        "last": "Wit",
+        "second": "Adrianus Maria",
+        "prefix": "de"
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband",
+      "value": 28,
+      "fact_type": "age_years"
+    },
+    {
+      "role": "husband",
+      "value": {
+        "date": null,
+        "place": "Oosterhout"
+      },
+      "fact_type": "birth"
+    },
+    {
+      "role": "wife_father",
+      "value": {
+        "first": "Peter",
+        "last": "Pulles",
+        "second": null,
+        "prefix": null
+      },
+      "fact_type": "name"
+    },
+    {
+      "role": "husband_father",
+      "value": {
+        "first": "Cornelis",
+        "last": "Wit",
+        "second": null,
+        "prefix": "de"
+      },
+      "fact_type": "name"
+    }
+  ],
+  "witnesses": [],
+  "event": {
+    "date": {
+      "year": 1922,
+      "month": 8,
+      "day": 8
+    },
+    "place": "Oudheusden"
+  },
+  "origin": "api"
+}
