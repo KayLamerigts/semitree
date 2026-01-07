@@ -6,6 +6,7 @@ dependencies = [
     "beautifulsoup4>=4.14.3",
     "cattrs>=25.3.0",
     "diskcache>=5.6.3",
+    "fastapi>=0.115.0",
     "flask>=3.1.2",
     "folium>=0.20.0",
     "frozendict>=2.4.7",
@@ -17,6 +18,7 @@ dependencies = [
     "requests>=2.32.5",
     "rich>=14.2.0",
     "typer>=0.20.1",
+    "uvicorn>=0.30.0",
 ]
 
 [project.scripts]
