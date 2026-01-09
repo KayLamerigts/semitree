@@ -1,14 +1,21 @@
 import type { Candidate, CoupleDetailData } from "../types";
 import type { SlotKey } from "./SlotPanel";
 
-export function buildKnownYears(couple: CoupleDetailData) {
-  const extractYear = (dateStr: string | null): number | null => {
-    if (!dateStr) return null;
-    const parts = dateStr.split("-");
-    const year = parseInt(parts[parts.length - 1], 10);
-    return isNaN(year) ? null : year;
-  };
+function extractYear(dateStr: string | null): number | null {
+  if (!dateStr) return null;
+  const parts = dateStr.split("-");
+  const year = parseInt(parts[parts.length - 1], 10);
+  return isNaN(year) ? null : year;
+}
 
+function parseAge(roleFacts: { role: string; fact_type: string; value: string }[], role: string): number | null {
+  const ageFact = roleFacts.find(f => f.role === role && f.fact_type === "age");
+  if (!ageFact) return null;
+  const match = ageFact.value.match(/(\d+)/);
+  return match ? parseInt(match[1], 10) : null;
+}
+
+export function buildKnownYears(couple: CoupleDetailData) {
   return {
     childBirth: couple.search_context?.child?.birth_years?.[0] ?? null,
     marriage: couple.marriage.has_source ? extractYear(couple.marriage.event_date) : null,
@@ -25,11 +32,81 @@ interface RowItem {
   status: "match" | "partial" | "mismatch" | "unknown" | "new";
 }
 
+interface Implication {
+  text: string;
+  plausible: boolean;
+}
+
+function calculateImplications(
+  candidate: Candidate,
+  couple: CoupleDetailData,
+  slotKey: SlotKey
+): Implication[] {
+  const implications: Implication[] = [];
+  const eventYear = extractYear(candidate.event_date);
+  if (!eventYear) return implications;
+
+  const known = buildKnownYears(couple);
+
+  if (candidate.event_type === "birth") {
+    // Birth record - the event year IS the birth year
+    const birthYear = eventYear;
+
+    if (known.marriage) {
+      const age = known.marriage - birthYear;
+      implications.push({ text: `Married at ${age}`, plausible: age >= 16 && age <= 50 });
+    }
+    if (known.childBirth) {
+      const age = known.childBirth - birthYear;
+      implications.push({ text: `${age} at child's birth`, plausible: age >= 18 && age <= 55 });
+    }
+    // Death age if we have sourced death
+    const deathYear = slotKey === "birth_father" ? known.husbandDeath : known.wifeDeath;
+    if (deathYear) {
+      const age = deathYear - birthYear;
+      implications.push({ text: `Died at ${age}`, plausible: age >= 20 && age <= 100 });
+    }
+  } else if (candidate.event_type === "marriage") {
+    // Marriage record - get ages from role_facts
+    const husbandAge = parseAge(candidate.role_facts, "husband");
+    const wifeAge = parseAge(candidate.role_facts, "wife");
+
+    if (husbandAge) {
+      implications.push({ text: `He married at ${husbandAge}`, plausible: husbandAge >= 16 && husbandAge <= 50 });
+    }
+    if (wifeAge) {
+      implications.push({ text: `She married at ${wifeAge}`, plausible: wifeAge >= 16 && wifeAge <= 50 });
+    }
+    if (known.childBirth) {
+      const yearsAfter = known.childBirth - eventYear;
+      implications.push({ text: `Child born ${yearsAfter}y after`, plausible: yearsAfter >= 0 && yearsAfter <= 25 });
+    }
+  } else if (candidate.event_type === "death") {
+    // Death record - derive birth year from age
+    const deathAge = parseAge(candidate.role_facts, "deceased");
+    if (deathAge) {
+      const birthYear = eventYear - deathAge;
+      implications.push({ text: `Died at ${deathAge}`, plausible: deathAge >= 20 && deathAge <= 100 });
+
+      if (known.marriage) {
+        const age = known.marriage - birthYear;
+        implications.push({ text: `Married at ${age}`, plausible: age >= 16 && age <= 50 });
+      }
+      if (known.childBirth) {
+        const age = known.childBirth - birthYear;
+        implications.push({ text: `${age} at child's birth`, plausible: age >= 18 && age <= 55 });
+      }
+    }
+  }
+
+  return implications;
+}
+
 function analyzeCandidate(
   candidate: Candidate,
   couple: CoupleDetailData,
   slotKey: SlotKey
-): { rows: RowItem[]; mismatches: string[] } {
+): { rows: RowItem[]; mismatches: string[]; implications: Implication[] } {
   const rows: RowItem[] = [];
   const mismatches: string[] = [];
   const context = couple.search_context;
@@ -138,7 +215,9 @@ function analyzeCandidate(
     }
   }
 
-  return { rows, mismatches };
+  const implications = calculateImplications(candidate, couple, slotKey);
+
+  return { rows, mismatches, implications };
 }
 
 interface CandidateDetailProps {
@@ -158,7 +237,7 @@ export function CandidateDetail({ candidate, couple, slotKey, onAccept, disabled
     );
   }
 
-  const { rows, mismatches } = analyzeCandidate(candidate, couple, slotKey);
+  const { rows, mismatches, implications } = analyzeCandidate(candidate, couple, slotKey);
 
   return (
     <>
@@ -171,6 +250,17 @@ export function CandidateDetail({ candidate, couple, slotKey, onAccept, disabled
             </div>
           ))}
         </div>
+
+        {implications.length > 0 && (
+          <div className="implications">
+            <div className="impl-header">Implies</div>
+            {implications.map((imp, i) => (
+              <div key={i} className={`impl-row ${imp.plausible ? "" : "suspicious"}`}>
+                {imp.text}
+              </div>
+            ))}
+          </div>
+        )}
 
         {mismatches.length > 0 && (
           <div className="mismatches">
@@ -219,6 +309,26 @@ export function CandidateDetail({ candidate, couple, slotKey, onAccept, disabled
         .detail-row.status-mismatch .row-value { color: #e74c3c; }
         .detail-row.status-unknown .row-value { color: #f39c12; }
         .detail-row.status-new .row-value { color: #8e44ad; }
+        .implications {
+          margin-bottom: 12px;
+          padding: 8px;
+          background: #f8f9fa;
+          border-radius: 4px;
+          font-size: 0.85em;
+        }
+        .impl-header {
+          color: #666;
+          font-size: 0.8em;
+          text-transform: uppercase;
+          margin-bottom: 4px;
+        }
+        .impl-row {
+          color: #555;
+          padding: 2px 0;
+        }
+        .impl-row.suspicious {
+          color: #e67e22;
+        }
         .mismatches {
           margin-bottom: 12px;
           padding: 8px;
