@@ -96,15 +96,21 @@ interface ImplicationItem {
   isPlausible: boolean;
 }
 
+interface NewInfoItem {
+  label: string;
+  value: string;
+}
+
 function analyzeMatches(
   candidate: Candidate,
   couple: CoupleDetailData,
   slotKey: SlotKey
-): { matches: MatchItem[]; considerations: string[]; implications: ImplicationItem[]; mismatches: string[] } {
+): { matches: MatchItem[]; considerations: string[]; implications: ImplicationItem[]; mismatches: string[]; newInfo: NewInfoItem[] } {
   const matches: MatchItem[] = [];
   const considerations: string[] = [];
   const implications: ImplicationItem[] = [];
   const mismatches: string[] = [];
+  const newInfo: NewInfoItem[] = [];
 
   const context = couple.search_context;
   const eventYear = extractYearNumber(candidate.event_date);
@@ -135,7 +141,27 @@ function analyzeMatches(
         detail: `${wifeName} ${isExact ? "✓ matches" : "~ similar to"} ${context.wife.names[0]}`,
       });
     }
+
+    // Check for NEW parent info in marriage records
+    const husbandFather = candidate.role_facts.find(f => f.role === "husband_father" && f.fact_type === "name")?.value;
+    const husbandMother = candidate.role_facts.find(f => f.role === "husband_mother" && f.fact_type === "name")?.value;
+    const wifeFather = candidate.role_facts.find(f => f.role === "wife_father" && f.fact_type === "name")?.value;
+    const wifeMother = candidate.role_facts.find(f => f.role === "wife_mother" && f.fact_type === "name")?.value;
+
+    if (husbandFather && !context?.husband_father?.names?.[0]) {
+      newInfo.push({ label: "Husband's father", value: husbandFather });
+    }
+    if (husbandMother && !context?.husband_mother?.names?.[0]) {
+      newInfo.push({ label: "Husband's mother", value: husbandMother });
+    }
+    if (wifeFather && !context?.wife_father?.names?.[0]) {
+      newInfo.push({ label: "Wife's father", value: wifeFather });
+    }
+    if (wifeMother && !context?.wife_mother?.names?.[0]) {
+      newInfo.push({ label: "Wife's mother", value: wifeMother });
+    }
   } else {
+    // Birth or death record
     const targetRole = candidate.event_type === "birth" ? "child" : "deceased";
     const subjectName = candidate.role_facts.find(f => f.role === targetRole && f.fact_type === "name")?.value;
     const knownPerson = slotKey.includes("father") ? context?.husband : context?.wife;
@@ -157,11 +183,38 @@ function analyzeMatches(
     const knownFather = slotKey.includes("father") ? context?.husband_father : context?.wife_father;
     const knownMother = slotKey.includes("father") ? context?.husband_mother : context?.wife_mother;
 
-    if (fatherName && knownFather?.names?.[0]) {
-      considerations.push(`Father: ${fatherName} (known: ${knownFather.names[0]})`);
+    // Check if parent names are NEW (not known yet)
+    if (fatherName) {
+      if (!knownFather?.names?.[0]) {
+        const parentLabel = slotKey.includes("father") ? "Father (husband's father)" : "Father (wife's father)";
+        newInfo.push({ label: parentLabel, value: fatherName });
+      } else {
+        considerations.push(`Father: ${fatherName} (known: ${knownFather.names[0]})`);
+      }
     }
-    if (motherName && knownMother?.names?.[0]) {
-      considerations.push(`Mother: ${motherName} (known: ${knownMother.names[0]})`);
+    if (motherName) {
+      if (!knownMother?.names?.[0]) {
+        const parentLabel = slotKey.includes("father") ? "Mother (husband's mother)" : "Mother (wife's mother)";
+        newInfo.push({ label: parentLabel, value: motherName });
+      } else {
+        considerations.push(`Mother: ${motherName} (known: ${knownMother.names[0]})`);
+      }
+    }
+
+    // Check for NEW birth place
+    if (candidate.event_type === "birth" && candidate.event_place) {
+      const personBirthPlaces = knownPerson?.birth_places || [];
+      if (personBirthPlaces.length === 0) {
+        newInfo.push({ label: "Birth place", value: candidate.event_place });
+      }
+    }
+
+    // Check for NEW death place
+    if (candidate.event_type === "death" && candidate.event_place) {
+      const personDeathPlaces = knownPerson?.death_places || [];
+      if (personDeathPlaces.length === 0) {
+        newInfo.push({ label: "Death place", value: candidate.event_place });
+      }
     }
   }
 
@@ -252,7 +305,7 @@ function analyzeMatches(
     }
   }
 
-  return { matches, considerations, implications, mismatches };
+  return { matches, considerations, implications, mismatches, newInfo };
 }
 
 interface CandidateDetailProps {
@@ -272,7 +325,7 @@ export function CandidateDetail({ candidate, couple, slotKey, onAccept, disabled
     );
   }
 
-  const { matches, considerations, implications, mismatches } = analyzeMatches(candidate, couple, slotKey);
+  const { matches, considerations, implications, mismatches, newInfo } = analyzeMatches(candidate, couple, slotKey);
   const isMarriage = candidate.event_type === "marriage";
   const grouped = groupRoleFactsBySubject(candidate);
 
@@ -329,6 +382,21 @@ export function CandidateDetail({ candidate, couple, slotKey, onAccept, disabled
                 <li key={i} className={`match-item status-${m.status}`}>
                   <span className="match-label">{m.label}:</span>
                   <span className="match-detail">{m.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {newInfo.length > 0 && (
+          <div className="detail-section">
+            <div className="section-title newinfo-title">+ New Information</div>
+            <div className="newinfo-intro">Not yet known, would be learned:</div>
+            <ul className="newinfo-list">
+              {newInfo.map((item, i) => (
+                <li key={i}>
+                  <span className="newinfo-label">{item.label}:</span>
+                  <span className="newinfo-value">{item.value}</span>
                 </li>
               ))}
             </ul>
@@ -502,17 +570,38 @@ export function CandidateDetail({ candidate, couple, slotKey, onAccept, disabled
           border-bottom: 1px solid #eee;
         }
         .matches-title { color: #27ae60; }
+        .newinfo-title { color: #8e44ad; }
         .considerations-title { color: #f39c12; }
         .implications-title { color: #3498db; }
         .mismatches-title { color: #e74c3c; }
-        .match-list, .consideration-list, .implication-list, .mismatch-list {
+        .match-list, .consideration-list, .implication-list, .mismatch-list, .newinfo-list {
           margin: 0;
           padding-left: 0;
           list-style: none;
         }
-        .match-list li, .consideration-list li, .implication-list li, .mismatch-list li {
+        .match-list li, .consideration-list li, .implication-list li, .mismatch-list li, .newinfo-list li {
           padding: 4px 0;
           font-size: 0.9em;
+        }
+        .newinfo-intro {
+          font-size: 0.85em;
+          color: #666;
+          font-style: italic;
+          margin-bottom: 6px;
+        }
+        .newinfo-list li {
+          color: #8e44ad;
+          background: #f5eef8;
+          padding: 6px 10px;
+          border-radius: 4px;
+          margin-bottom: 4px;
+        }
+        .newinfo-label {
+          font-weight: 600;
+          margin-right: 6px;
+        }
+        .newinfo-value {
+          font-weight: 500;
         }
         .match-item.status-match { color: #27ae60; }
         .match-item.status-partial { color: #f39c12; }
