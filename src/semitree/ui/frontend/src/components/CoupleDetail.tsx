@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import type { CoupleDetailData, SourceStatus, Candidate } from "../types";
 import { SlotTabs, SLOTS, type SlotKey } from "./SlotPanel";
 import { ContextTable, getInferredYearRange, formatYearRange } from "./ContextTable";
-import { CandidateCard, buildKnownYears } from "./CandidateCard";
+import { CandidateCard } from "./CandidateCard";
 import { CandidateDetail } from "./CandidateDetail";
 import { SourceCard } from "./SourceCard";
 import { getCandidates } from "../api/client";
@@ -168,10 +168,7 @@ export function CoupleDetail({ couple, onBack, onAddUrl }: CoupleDetailProps) {
               >
                 <CandidateCard
                   candidate={c}
-                  onAccept={() => handleAddUrl(c.url)}
-                  disabled={submitting}
                   slotKey={selectedSlot}
-                  knownYears={buildKnownYears(couple)}
                 />
               </div>
             ))}
