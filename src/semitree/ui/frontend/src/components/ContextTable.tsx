@@ -25,21 +25,20 @@ interface ContextRowProps {
 }
 
 function ContextRow({ role, person, isTarget }: ContextRowProps) {
-  if (!person) return null;
-
   const roleClass = getContextRoleClass(role);
   const targetClass = isTarget ? "target-row" : "";
+  const emptyClass = !person ? "empty-row" : "";
 
   return (
-    <tr className={`${roleClass} ${targetClass}`.trim()}>
+    <tr className={`${roleClass} ${targetClass} ${emptyClass}`.trim()}>
       <td className="role-cell">{role}</td>
-      <td className="name-cell">{formatList(person.names)}</td>
-      <td>{formatList(person.birth_years)}</td>
-      <td>{formatList(person.birth_places)}</td>
-      <td>{formatList(person.death_years)}</td>
-      <td>{formatList(person.death_places)}</td>
-      <td>{formatList(person.marriage_years)}</td>
-      <td>{formatList(person.marriage_places)}</td>
+      <td className="name-cell">{person ? formatList(person.names) : "—"}</td>
+      <td>{person ? formatList(person.birth_years) : "—"}</td>
+      <td>{person ? formatList(person.birth_places) : "—"}</td>
+      <td>{person ? formatList(person.marriage_years) : "—"}</td>
+      <td>{person ? formatList(person.marriage_places) : "—"}</td>
+      <td>{person ? formatList(person.death_years) : "—"}</td>
+      <td>{person ? formatList(person.death_places) : "—"}</td>
     </tr>
   );
 }
@@ -102,8 +101,8 @@ export function ContextTable({ context, slotKey }: ContextTableProps) {
             <th rowSpan={2}>Role</th>
             <th rowSpan={2}>Names</th>
             <th colSpan={2}>Birth</th>
-            <th colSpan={2}>Death</th>
             <th colSpan={2}>Marriage</th>
+            <th colSpan={2}>Death</th>
           </tr>
           <tr className="header-sub">
             <th>Year</th>
@@ -116,7 +115,7 @@ export function ContextTable({ context, slotKey }: ContextTableProps) {
         </thead>
         <tbody>
           <ContextRow role="Child" person={context.child} />
-          {context.child && <tr className="context-spacer"><td colSpan={8}></td></tr>}
+          <tr className="context-spacer"><td colSpan={8}></td></tr>
           <ContextRow role="Husband" person={context.husband} isTarget={highlightRoles.includes("husband")} />
           <ContextRow role="Wife" person={context.wife} isTarget={highlightRoles.includes("wife")} />
           <tr className="context-spacer"><td colSpan={8}></td></tr>
@@ -165,6 +164,9 @@ export function ContextTable({ context, slotKey }: ContextTableProps) {
         }
         .context-table .name-cell {
           font-weight: 600;
+        }
+        .context-table .empty-row td {
+          color: #ccc;
         }
         .no-context {
           color: #888;
