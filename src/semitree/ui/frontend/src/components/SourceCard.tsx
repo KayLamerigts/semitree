@@ -75,10 +75,10 @@ export function SourceCard({ source, index }: SourceCardProps) {
         )}
 
         {source.metadata_json && (
-          <div className="source-metadata">
-            <div className="metadata-title">Metadata</div>
+          <details className="source-metadata">
+            <summary className="metadata-title">Metadata</summary>
             <pre className="metadata-json">{linkifyJson(source.metadata_json)}</pre>
-          </div>
+          </details>
         )}
       </div>
       <style>{`
@@ -139,6 +139,14 @@ export function SourceCard({ source, index }: SourceCardProps) {
           text-transform: uppercase;
           color: #666;
           margin-bottom: 4px;
+          cursor: pointer;
+          user-select: none;
+        }
+        .metadata-title:hover {
+          color: #333;
+        }
+        .source-metadata[open] .metadata-title {
+          margin-bottom: 8px;
         }
         .metadata-json {
           background: #f8f8f8;
