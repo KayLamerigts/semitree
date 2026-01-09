@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import type { CoupleDetailData, SourceStatus, Candidate } from "../types";
 import { SlotTabs, SLOTS, type SlotKey } from "./SlotPanel";
 import { ContextTable, getInferredYearRange, formatYearRange } from "./ContextTable";
-import { CandidateListItem } from "./CandidateListItem";
+import { CandidateCard, buildKnownYears } from "./CandidateCard";
 import { CandidateDetail } from "./CandidateDetail";
 import { SourceCard } from "./SourceCard";
 import { getCandidates } from "../api/client";
@@ -158,15 +158,22 @@ export function CoupleDetail({ couple, onBack, onAddUrl }: CoupleDetailProps) {
               <div className="empty-state">No matching records found</div>
             )}
             {!loadingCandidates && filteredCandidates.map((c, idx) => (
-              <CandidateListItem
+              <div
                 key={c.source_id}
-                candidate={c}
-                isSelected={idx === selectedCandidateIdx}
+                className={`candidate-wrapper ${idx === selectedCandidateIdx ? "selected" : ""}`}
                 onClick={() => {
                   setSelectedCandidateIdx(idx);
                   setRightTab("candidate");
                 }}
-              />
+              >
+                <CandidateCard
+                  candidate={c}
+                  onAccept={() => handleAddUrl(c.url)}
+                  disabled={submitting}
+                  slotKey={selectedSlot}
+                  knownYears={buildKnownYears(couple)}
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -279,7 +286,7 @@ export function CoupleDetail({ couple, onBack, onAddUrl }: CoupleDetailProps) {
           padding-top: 8px;
         }
         .left-pane {
-          width: 320px;
+          width: 420px;
           flex-shrink: 0;
           display: flex;
           flex-direction: column;
@@ -294,6 +301,17 @@ export function CoupleDetail({ couple, onBack, onAddUrl }: CoupleDetailProps) {
           color: #555;
           border-bottom: 1px solid #e0e0e0;
           background: #f0f0f0;
+        }
+        .candidate-wrapper {
+          cursor: pointer;
+          border-radius: 4px;
+          transition: box-shadow 0.15s;
+        }
+        .candidate-wrapper:hover {
+          box-shadow: 0 0 0 2px #bbb;
+        }
+        .candidate-wrapper.selected {
+          box-shadow: 0 0 0 3px #3498db;
         }
         .add-url-form {
           display: flex;
