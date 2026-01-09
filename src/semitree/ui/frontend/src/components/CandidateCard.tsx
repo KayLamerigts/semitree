@@ -120,9 +120,9 @@ export function CandidateCard({ candidate, slotKey }: CandidateCardProps) {
       <style>{`
         .candidate-card {
           background: white;
-          border: 1px solid #e0e0e0;
+          border: 2px solid #ccc;
           border-radius: 4px;
-          margin-bottom: 8px;
+          margin-bottom: 10px;
           font-size: 0.85em;
         }
         .candidate-table {
