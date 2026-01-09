@@ -62,43 +62,31 @@ export function SlotTabs({ slots, statuses, selectedSlot, onSelect }: SlotTabsPr
       <style>{`
         .slot-tabs {
           display: flex;
-          gap: 0;
-          border: 1px solid #ddd;
-          border-radius: 4px;
-          overflow: hidden;
-          background: #f5f5f5;
+          gap: 4px;
         }
         .slot-tab {
-          flex: 1;
-          padding: 10px 8px;
-          border: none;
-          border-right: 1px solid #ddd;
+          padding: 6px 12px;
+          border: 1px solid #ddd;
+          border-radius: 4px;
           background: #fafafa;
           cursor: pointer;
           display: flex;
-          flex-direction: column;
           align-items: center;
-          gap: 4px;
-          transition: background 0.15s;
-        }
-        .slot-tab:last-child {
-          border-right: none;
+          gap: 6px;
         }
         .slot-tab:hover {
           background: #f0f0f0;
         }
         .slot-tab.selected {
           background: #ebf5fb;
-          border-bottom: 2px solid #3498db;
+          border-color: #3498db;
         }
         .slot-tab.has-source .status-check {
           color: #27ae60;
-          font-weight: bold;
         }
         .slot-tab-label {
-          font-size: 0.8em;
-          font-weight: 500;
-          color: #555;
+          font-size: 0.9em;
+          color: #333;
         }
         .slot-tab.selected .slot-tab-label {
           color: #2980b9;
@@ -109,16 +97,11 @@ export function SlotTabs({ slots, statuses, selectedSlot, onSelect }: SlotTabsPr
           gap: 4px;
           font-size: 0.85em;
         }
-        .status-check {
-          font-size: 1.1em;
-        }
         .status-year {
           color: #666;
-          font-size: 0.85em;
         }
         .status-empty {
-          color: #bdc3c7;
-          font-size: 1.1em;
+          color: #ccc;
         }
       `}</style>
     </>
