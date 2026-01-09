@@ -72,20 +72,30 @@ function calculateImplications(
     const wifeAge = parseAge(candidate.role_facts, "wife");
 
     if (husbandAge) {
+      const derivedBirthYear = eventYear - husbandAge;
       implications.push({ text: `He married at ${husbandAge}`, plausible: husbandAge >= 16 && husbandAge <= 50 });
+      // Check for conflict with known birth year
+      if (known.husbandBirth && derivedBirthYear !== known.husbandBirth) {
+        const diff = Math.abs(derivedBirthYear - known.husbandBirth);
+        implications.push({ text: `His birth ${derivedBirthYear} vs known ${known.husbandBirth}`, plausible: diff <= 1 });
+      }
       // Derive husband's birth year and calculate age at child's birth
       if (known.childBirth) {
-        const husbandBirthYear = eventYear - husbandAge;
-        const ageAtChildBirth = known.childBirth - husbandBirthYear;
+        const ageAtChildBirth = known.childBirth - derivedBirthYear;
         implications.push({ text: `He was ${ageAtChildBirth} at child's birth`, plausible: ageAtChildBirth >= 18 && ageAtChildBirth <= 60 });
       }
     }
     if (wifeAge) {
+      const derivedBirthYear = eventYear - wifeAge;
       implications.push({ text: `She married at ${wifeAge}`, plausible: wifeAge >= 16 && wifeAge <= 50 });
+      // Check for conflict with known birth year
+      if (known.wifeBirth && derivedBirthYear !== known.wifeBirth) {
+        const diff = Math.abs(derivedBirthYear - known.wifeBirth);
+        implications.push({ text: `Her birth ${derivedBirthYear} vs known ${known.wifeBirth}`, plausible: diff <= 1 });
+      }
       // Derive wife's birth year and calculate age at child's birth
       if (known.childBirth) {
-        const wifeBirthYear = eventYear - wifeAge;
-        const ageAtChildBirth = known.childBirth - wifeBirthYear;
+        const ageAtChildBirth = known.childBirth - derivedBirthYear;
         implications.push({ text: `She was ${ageAtChildBirth} at child's birth`, plausible: ageAtChildBirth >= 18 && ageAtChildBirth <= 50 });
       }
     }
@@ -97,15 +107,22 @@ function calculateImplications(
     // Death record - derive birth year from age
     const deathAge = parseAge(candidate.role_facts, "deceased");
     if (deathAge) {
-      const birthYear = eventYear - deathAge;
+      const derivedBirthYear = eventYear - deathAge;
       implications.push({ text: `Died at ${deathAge}`, plausible: deathAge >= 20 && deathAge <= 100 });
 
+      // Check for conflict with known birth year
+      const knownBirth = slotKey === "death_father" ? known.husbandBirth : known.wifeBirth;
+      if (knownBirth && derivedBirthYear !== knownBirth) {
+        const diff = Math.abs(derivedBirthYear - knownBirth);
+        implications.push({ text: `Birth ${derivedBirthYear} vs known ${knownBirth}`, plausible: diff <= 1 });
+      }
+
       if (known.marriage) {
-        const age = known.marriage - birthYear;
+        const age = known.marriage - derivedBirthYear;
         implications.push({ text: `Married at ${age}`, plausible: age >= 16 && age <= 50 });
       }
       if (known.childBirth) {
-        const age = known.childBirth - birthYear;
+        const age = known.childBirth - derivedBirthYear;
         implications.push({ text: `${age} at child's birth`, plausible: age >= 18 && age <= 55 });
       }
     }
