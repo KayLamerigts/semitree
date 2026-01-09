@@ -154,25 +154,33 @@ function groupRoleFactsBySubject(candidate: Candidate): {
   return { groom, bride, subject };
 }
 
-function getRoleColorClass(role: string): string {
-  if (role === "husband" || role === "child" || role === "deceased") {
-    return "role-male";
+function getRoleColorClass(role: string, slotKey: SlotKey): string {
+  const isHusbandSlot = slotKey === "birth_father" || slotKey === "death_father" || slotKey === "marriage";
+  const isWifeSlot = slotKey === "birth_mother" || slotKey === "death_mother";
+
+  // Marriage record roles
+  if (role === "husband") return "role-male";
+  if (role === "wife") return "role-female";
+
+  // Birth/death record: child/deceased is the target person
+  if (role === "child" || role === "deceased") {
+    return isHusbandSlot ? "role-male" : "role-female";
   }
-  if (role === "husband_father" || role === "father") {
-    return "role-male-parent";
+
+  // Marriage record: explicit parent roles
+  if (role === "husband_father") return "role-husband-father";
+  if (role === "husband_mother") return "role-husband-mother";
+  if (role === "wife_father") return "role-wife-father";
+  if (role === "wife_mother") return "role-wife-mother";
+
+  // Birth/death records: "father"/"mother" refer to parents of the target
+  if (role === "father") {
+    return isHusbandSlot ? "role-husband-father" : "role-wife-father";
   }
-  if (role === "husband_mother") {
-    return "role-male-parent";
+  if (role === "mother") {
+    return isHusbandSlot ? "role-husband-mother" : "role-wife-mother";
   }
-  if (role === "wife") {
-    return "role-female";
-  }
-  if (role === "wife_father" || role === "mother") {
-    return "role-female-parent";
-  }
-  if (role === "wife_mother") {
-    return "role-female-parent";
-  }
+
   return "";
 }
 
@@ -195,7 +203,7 @@ export function CandidateCard({ candidate, onAccept, disabled, slotKey, knownYea
       <table className="candidate-facts-table">
         <tbody>
           {filtered.map((fact, i) => (
-            <tr key={i} className={fact.factType === "name" ? getRoleColorClass(fact.role) : ""}>
+            <tr key={i} className={fact.factType === "name" ? getRoleColorClass(fact.role, slotKey) : ""}>
               <td className="fact-role">{fact.role}</td>
               <td className="fact-type">{fact.factType}</td>
               <td className="fact-value">{fact.value}</td>
@@ -245,9 +253,9 @@ export function CandidateCard({ candidate, onAccept, disabled, slotKey, knownYea
       </div>
       <style>{`
         .candidate-card {
-          background: white;
-          border: 1px solid #ddd;
-          border-radius: 4px;
+          background: var(--color-bg-white);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius);
           margin-bottom: 8px;
           font-size: 0.85em;
         }
@@ -258,17 +266,17 @@ export function CandidateCard({ candidate, onAccept, disabled, slotKey, knownYea
         }
         .candidate-place-prominent {
           font-weight: 600;
-          color: #2c3e50;
+          color: var(--color-text-primary);
           font-size: 1.1em;
           margin-bottom: 2px;
         }
         .candidate-date {
           font-size: 0.9em;
-          color: #666;
+          color: var(--color-text-secondary);
         }
         .candidate-implications {
           font-size: 0.85em;
-          color: #2980b9;
+          color: var(--color-primary-hover);
           font-style: italic;
           margin-top: 4px;
         }
@@ -284,7 +292,7 @@ export function CandidateCard({ candidate, onAccept, disabled, slotKey, knownYea
         .section-label {
           font-size: 0.75em;
           font-weight: 600;
-          color: #888;
+          color: var(--color-text-muted);
           text-transform: uppercase;
           margin-bottom: 4px;
           padding-bottom: 2px;
@@ -299,12 +307,12 @@ export function CandidateCard({ candidate, onAccept, disabled, slotKey, knownYea
           vertical-align: top;
         }
         .candidate-facts-table .fact-role {
-          color: #888;
+          color: var(--color-text-muted);
           white-space: nowrap;
           width: 100px;
         }
         .candidate-facts-table .fact-type {
-          color: #666;
+          color: var(--color-text-secondary);
           white-space: nowrap;
           width: 60px;
         }
@@ -312,41 +320,53 @@ export function CandidateCard({ candidate, onAccept, disabled, slotKey, knownYea
           font-weight: 500;
         }
         .candidate-facts-table .role-male {
-          background: #e3f2fd;
+          background: var(--color-male-bg);
         }
         .candidate-facts-table .role-male .fact-value {
-          color: #1565c0;
+          color: var(--color-male-text);
           font-weight: 600;
-        }
-        .candidate-facts-table .role-male-parent {
-          background: #f3f8fc;
-        }
-        .candidate-facts-table .role-male-parent .fact-value {
-          color: #5c7a99;
         }
         .candidate-facts-table .role-female {
-          background: #fce4ec;
+          background: var(--color-female-bg);
         }
         .candidate-facts-table .role-female .fact-value {
-          color: #c62828;
+          color: var(--color-female-text);
           font-weight: 600;
         }
-        .candidate-facts-table .role-female-parent {
-          background: #fdf2f4;
+        .candidate-facts-table .role-husband-father {
+          background: var(--color-husband-father-bg);
         }
-        .candidate-facts-table .role-female-parent .fact-value {
-          color: #996b73;
+        .candidate-facts-table .role-husband-father .fact-value {
+          color: var(--color-husband-father-text);
+        }
+        .candidate-facts-table .role-husband-mother {
+          background: var(--color-husband-mother-bg);
+        }
+        .candidate-facts-table .role-husband-mother .fact-value {
+          color: var(--color-husband-mother-text);
+        }
+        .candidate-facts-table .role-wife-father {
+          background: var(--color-wife-father-bg);
+        }
+        .candidate-facts-table .role-wife-father .fact-value {
+          color: var(--color-wife-father-text);
+        }
+        .candidate-facts-table .role-wife-mother {
+          background: var(--color-wife-mother-bg);
+        }
+        .candidate-facts-table .role-wife-mother .fact-value {
+          color: var(--color-wife-mother-text);
         }
         .candidate-card-footer {
           padding: 8px 12px;
-          background: #fafafa;
-          border-top: 1px solid #e0e0e0;
+          background: var(--color-bg-light);
+          border-top: 1px solid var(--color-border-light);
           display: flex;
           justify-content: space-between;
           align-items: center;
         }
         .candidate-link {
-          color: #3498db;
+          color: var(--color-primary);
           font-size: 0.9em;
           text-decoration: none;
         }
@@ -355,18 +375,18 @@ export function CandidateCard({ candidate, onAccept, disabled, slotKey, knownYea
         }
         .btn-accept {
           padding: 4px 12px;
-          background: #27ae60;
+          background: var(--color-success);
           color: white;
           border: none;
-          border-radius: 4px;
+          border-radius: var(--radius);
           cursor: pointer;
           font-size: 0.85em;
         }
         .btn-accept:hover {
-          background: #219a52;
+          background: var(--color-success-hover);
         }
         .btn-accept:disabled {
-          background: #bdc3c7;
+          background: var(--color-text-light);
           cursor: not-allowed;
         }
       `}</style>

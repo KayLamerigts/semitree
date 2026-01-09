@@ -1,4 +1,4 @@
-from semitree.core import models, graph, oa_client, oa_parsing, year_inference, cbg_client
+from semitree.core import models, graph_ops, oa_client, oa_parsing, year_inference, cbg_client
 from semitree.core.candidate_validation import ValidationContext, validate_source, can_reject_from_search_result
 from semitree.core.candidate_ranking import Candidate, CandidateRoleFact, rank_candidate, build_candidate_from_source
 
@@ -106,7 +106,7 @@ def _search_with_narrowing(
 
 
 def search_candidates_for_slot(
-    g: models.Graph,
+    graph: models.Graph,
     couple_id: str,
     slot: str,
     max_results: int = 10,
@@ -125,32 +125,32 @@ def search_candidates_for_slot(
     spouse_id = mother_id if is_father else father_id
     expected_sex = models.Sex.MALE if is_father else models.Sex.FEMALE
 
-    names = graph.person_names(g, target_id)
+    names = graph_ops.person_names(graph, target_id)
     if not names:
         return []
 
-    inferred = year_inference.infer_couple_years(g, father_id, mother_id)
+    inferred = year_inference.infer_couple_years(graph, father_id, mother_id)
     year_start, year_end = _get_year_range_for_slot(inferred, slot)
 
-    known_places = graph.person_places(g, target_id)
+    known_places = graph_ops.person_places(graph, target_id)
 
-    known_spouse_names = graph.person_names(g, spouse_id) if slot == "marriage" else []
-    known_birth_years = graph.person_birth_years(g, target_id)
+    known_spouse_names = graph_ops.person_names(graph, spouse_id) if slot == "marriage" else []
+    known_birth_years = graph_ops.person_birth_years(graph, target_id)
 
-    father_of_target = g.father_map.get(target_id)
-    mother_of_target = g.mother_map.get(target_id)
-    known_father_names = graph.person_names(g, father_of_target) if father_of_target else []
-    known_mother_names = graph.person_names(g, mother_of_target) if mother_of_target else []
+    father_of_target = graph.father_map.get(target_id)
+    mother_of_target = graph.mother_map.get(target_id)
+    known_father_names = graph_ops.person_names(graph, father_of_target) if father_of_target else []
+    known_mother_names = graph_ops.person_names(graph, mother_of_target) if mother_of_target else []
 
     known_spouse_father_names: list[models.Name] = []
     known_spouse_mother_names: list[models.Name] = []
     if slot == "marriage":
-        spouse_father = g.father_map.get(spouse_id)
-        spouse_mother = g.mother_map.get(spouse_id)
+        spouse_father = graph.father_map.get(spouse_id)
+        spouse_mother = graph.mother_map.get(spouse_id)
         if spouse_father:
-            known_spouse_father_names = graph.person_names(g, spouse_father)
+            known_spouse_father_names = graph_ops.person_names(graph, spouse_father)
         if spouse_mother:
-            known_spouse_mother_names = graph.person_names(g, spouse_mother)
+            known_spouse_mother_names = graph_ops.person_names(graph, spouse_mother)
 
     validation_ctx = ValidationContext(
         expected_event_type=event_type,

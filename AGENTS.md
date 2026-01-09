@@ -9,8 +9,8 @@ Automatically build a complete ancestral family tree where every fact (birth, ma
 Uses the openarchieven.nl API to iteratively gather and verify information. The tree is built from a reference person and expanded by discovering and verifying ancestors through historical records.
 
 Code:
-- `src/kaytree/`
-- `src/porting/`
+- `git show 376f1a2:src/kaytree/`
+- `git show 376f1a2:src/porting/`
 - `data/`
 
 ## V2 [CURRENT] semitree

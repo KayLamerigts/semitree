@@ -222,23 +222,23 @@ export function CouplesTable({ couples, onSelectCouple }: CouplesTableProps) {
           background: #f9f9f9;
         }
         .status-yes {
-          color: #27ae60;
+          color: var(--color-success);
           font-weight: bold;
         }
         .status-no {
-          color: #bdc3c7;
+          color: var(--color-text-light);
         }
         .couples-table button {
           padding: 4px 12px;
           cursor: pointer;
-          background: #3498db;
+          background: var(--color-primary);
           color: white;
           border: none;
-          border-radius: 4px;
+          border-radius: var(--radius);
           font-size: 0.85em;
         }
         .couples-table button:hover {
-          background: #2980b9;
+          background: var(--color-primary-hover);
         }
         .no-couples {
           text-align: center;

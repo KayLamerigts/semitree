@@ -11,8 +11,10 @@ function formatList(items: (string | number)[]): string {
 function getContextRoleClass(role: string): string {
   if (role === "Husband") return "context-role-male";
   if (role === "Wife") return "context-role-female";
-  if (role === "Husband's Father" || role === "Husband's Mother") return "context-role-male-parent";
-  if (role === "Wife's Father" || role === "Wife's Mother") return "context-role-female-parent";
+  if (role === "Husband's Father") return "context-role-husband-father";
+  if (role === "Husband's Mother") return "context-role-husband-mother";
+  if (role === "Wife's Father") return "context-role-wife-father";
+  if (role === "Wife's Mother") return "context-role-wife-mother";
   return "";
 }
 
@@ -173,28 +175,40 @@ export function ContextTable({ context, slotKey }: ContextTableProps) {
           border-bottom: none;
         }
         .context-table .context-role-male {
-          background: #e3f2fd;
+          background: var(--color-male-bg);
         }
         .context-table .context-role-male .name-cell {
-          color: #1565c0;
+          color: var(--color-male-text);
         }
         .context-table .context-role-female {
-          background: #fce4ec;
+          background: var(--color-female-bg);
         }
         .context-table .context-role-female .name-cell {
-          color: #c62828;
+          color: var(--color-female-text);
         }
-        .context-table .context-role-male-parent {
-          background: #f3f8fc;
+        .context-table .context-role-husband-father {
+          background: var(--color-husband-father-bg);
         }
-        .context-table .context-role-male-parent .name-cell {
-          color: #5c7a99;
+        .context-table .context-role-husband-father .name-cell {
+          color: var(--color-husband-father-text);
         }
-        .context-table .context-role-female-parent {
-          background: #fdf2f4;
+        .context-table .context-role-husband-mother {
+          background: var(--color-husband-mother-bg);
         }
-        .context-table .context-role-female-parent .name-cell {
-          color: #996b73;
+        .context-table .context-role-husband-mother .name-cell {
+          color: var(--color-husband-mother-text);
+        }
+        .context-table .context-role-wife-father {
+          background: var(--color-wife-father-bg);
+        }
+        .context-table .context-role-wife-father .name-cell {
+          color: var(--color-wife-father-text);
+        }
+        .context-table .context-role-wife-mother {
+          background: var(--color-wife-mother-bg);
+        }
+        .context-table .context-role-wife-mother .name-cell {
+          color: var(--color-wife-mother-text);
         }
       `}</style>
     </>

@@ -1,29 +1,40 @@
 import json
 import logging
+import time
+from dataclasses import dataclass
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-from semitree.core import models, graph, storage, oa_client, oa_parsing, candidate_search
+from semitree.core import models, graph_ops, storage, oa_client, oa_parsing, candidate_search
 from semitree.core import year_inference, cbg_client
 from semitree.ui.backend.schemas import SourceStatus, SourceInfo, CoupleListItem, CoupleDetail, PersonContext, SearchContext, RoleFactData, InferredYears, YearRange, AdditionalSearchInfo, CandidateResponse, CandidateRoleFactResponse
 
-_graph: models.Graph | None = None
-_sources_path: Path | None = None
+
+@dataclass
+class GraphService:
+    """Service that holds the family graph and sources path."""
+    graph: models.Graph
+    sources_path: Path
 
 
-def init_graph(sources_path: Path) -> None:
-    global _graph, _sources_path
-    _sources_path = sources_path
+# Module-level service instance for FastAPI dependency injection
+_service: GraphService | None = None
+
+
+def init_service(sources_path: Path) -> None:
+    """Initialize the graph service. Called during app startup."""
+    global _service
     sources = storage.load(sources_path) if sources_path.exists() else []
-    _graph = graph.create_graph(sources)
+    graph = graph_ops.create_graph(sources)
+    _service = GraphService(graph=graph, sources_path=sources_path)
 
 
-def get_graph() -> models.Graph:
-    global _graph
-    if _graph is None:
-        raise RuntimeError("Graph not initialized. Call init_graph first.")
-    return _graph
+def get_service() -> GraphService:
+    """Get the graph service. Use as FastAPI dependency."""
+    if _service is None:
+        raise RuntimeError("GraphService not initialized. Call init_service first.")
+    return _service
 
 
 def _format_date(date: models.Date | None) -> str | None:
@@ -126,13 +137,13 @@ def _sources_to_status(sources: list[models.Source]) -> SourceStatus:
 
 
 def _get_person_event_sources(
-    g: models.Graph,
+    graph: models.Graph,
     person_id: str,
     event_type: models.EventType,
     role: models.Role,
 ) -> list[models.Source]:
     sources = []
-    for source in g.source_map.get(person_id, []):
+    for source in graph.source_map.get(person_id, []):
         if source.event_type != event_type:
             continue
         if source.role_map.get(role) == person_id:
@@ -141,10 +152,10 @@ def _get_person_event_sources(
 
 
 def _get_couple_marriage_sources(
-    g: models.Graph, husband_id: str, wife_id: str
+    graph: models.Graph, husband_id: str, wife_id: str
 ) -> list[models.Source]:
     sources = []
-    for source in g.source_map.get(husband_id, []):
+    for source in graph.source_map.get(husband_id, []):
         if source.event_type != models.EventType.MARRIAGE:
             continue
         if (
@@ -155,50 +166,50 @@ def _get_couple_marriage_sources(
     return sources
 
 
-def _get_person_birth_source(g: models.Graph, person_id: str) -> SourceStatus:
+def _get_person_birth_source(graph: models.Graph, person_id: str) -> SourceStatus:
     sources = _get_person_event_sources(
-        g, person_id, models.EventType.BIRTH, models.Role.CHILD
+        graph, person_id, models.EventType.BIRTH, models.Role.CHILD
     )
     return _sources_to_status(sources)
 
 
-def _get_person_death_source(g: models.Graph, person_id: str) -> SourceStatus:
+def _get_person_death_source(graph: models.Graph, person_id: str) -> SourceStatus:
     sources = _get_person_event_sources(
-        g, person_id, models.EventType.DEATH, models.Role.DECEASED
+        graph, person_id, models.EventType.DEATH, models.Role.DECEASED
     )
     return _sources_to_status(sources)
 
 
 def _get_couple_marriage_source(
-    g: models.Graph, father_id: str, mother_id: str
+    graph: models.Graph, father_id: str, mother_id: str
 ) -> SourceStatus:
-    sources = _get_couple_marriage_sources(g, father_id, mother_id)
+    sources = _get_couple_marriage_sources(graph, father_id, mother_id)
     return _sources_to_status(sources)
 
 
-def _get_person_display_name(g: models.Graph, person_id: str) -> str:
-    names = graph.person_names(g, person_id)
+def _get_person_display_name(graph: models.Graph, person_id: str) -> str:
+    names = graph_ops.person_names(graph, person_id)
     if names:
         return str(names[0])
     return person_id
 
 
-def _build_person_context(g: models.Graph, person_id: str) -> PersonContext:
-    names = [str(n) for n in graph.person_names(g, person_id)]
+def _build_person_context(graph: models.Graph, person_id: str) -> PersonContext:
+    names = [str(n) for n in graph_ops.person_names(graph, person_id)]
     return PersonContext(
         names=names,
-        birth_years=graph.person_birth_years(g, person_id),
-        birth_places=graph.person_birth_places(g, person_id),
-        death_years=graph.person_death_years(g, person_id),
-        death_places=graph.person_death_places(g, person_id),
-        marriage_years=graph.person_marriage_years(g, person_id),
-        marriage_places=graph.person_marriage_places(g, person_id),
-        places=graph.person_places(g, person_id),
+        birth_years=graph_ops.person_birth_years(graph, person_id),
+        birth_places=graph_ops.person_birth_places(graph, person_id),
+        death_years=graph_ops.person_death_years(graph, person_id),
+        death_places=graph_ops.person_death_places(graph, person_id),
+        marriage_years=graph_ops.person_marriage_years(graph, person_id),
+        marriage_places=graph_ops.person_marriage_places(graph, person_id),
+        places=graph_ops.person_places(graph, person_id),
     )
 
 
-def _build_inferred_years(g: models.Graph, husband_id: str, wife_id: str) -> InferredYears:
-    inferred = year_inference.infer_couple_years(g, husband_id, wife_id)
+def _build_inferred_years(graph: models.Graph, husband_id: str, wife_id: str) -> InferredYears:
+    inferred = year_inference.infer_couple_years(graph, husband_id, wife_id)
     return InferredYears(
         birth_husband=YearRange(start=inferred.birth_husband[0], end=inferred.birth_husband[1]),
         birth_wife=YearRange(start=inferred.birth_wife[0], end=inferred.birth_wife[1]),
@@ -208,9 +219,9 @@ def _build_inferred_years(g: models.Graph, husband_id: str, wife_id: str) -> Inf
     )
 
 
-def _get_additional_search_info(g: models.Graph, husband_id: str, wife_id: str) -> AdditionalSearchInfo:
-    husband_names = graph.person_names(g, husband_id)
-    wife_names = graph.person_names(g, wife_id)
+def _get_additional_search_info(graph: models.Graph, husband_id: str, wife_id: str) -> AdditionalSearchInfo:
+    husband_names = graph_ops.person_names(graph, husband_id)
+    wife_names = graph_ops.person_names(graph, wife_id)
 
     husband_lastnames: set[str] = set()
     for name in husband_names:
@@ -227,44 +238,42 @@ def _get_additional_search_info(g: models.Graph, husband_id: str, wife_id: str) 
 
 
 def _build_search_context(
-    g: models.Graph,
+    graph: models.Graph,
     husband_id: str,
     wife_id: str,
 ) -> SearchContext:
     ctx = SearchContext(
-        husband=_build_person_context(g, husband_id),
-        wife=_build_person_context(g, wife_id),
+        husband=_build_person_context(graph, husband_id),
+        wife=_build_person_context(graph, wife_id),
     )
 
-    child_id = graph.get_person_child(g, husband_id)
+    child_id = graph_ops.get_person_child(graph, husband_id)
     if child_id:
-        ctx.child = _build_person_context(g, child_id)
+        ctx.child = _build_person_context(graph, child_id)
 
-    husband_father, husband_mother = graph.get_person_parents(g, husband_id)
+    husband_father, husband_mother = graph_ops.get_person_parents(graph, husband_id)
     if husband_father:
-        ctx.husband_father = _build_person_context(g, husband_father)
+        ctx.husband_father = _build_person_context(graph, husband_father)
     if husband_mother:
-        ctx.husband_mother = _build_person_context(g, husband_mother)
+        ctx.husband_mother = _build_person_context(graph, husband_mother)
 
-    wife_father, wife_mother = graph.get_person_parents(g, wife_id)
+    wife_father, wife_mother = graph_ops.get_person_parents(graph, wife_id)
     if wife_father:
-        ctx.wife_father = _build_person_context(g, wife_father)
+        ctx.wife_father = _build_person_context(graph, wife_father)
     if wife_mother:
-        ctx.wife_mother = _build_person_context(g, wife_mother)
+        ctx.wife_mother = _build_person_context(graph, wife_mother)
 
     return ctx
 
 
-def list_couples() -> list[CoupleListItem]:
-    # BFS from init:self to find all ancestor couples
-    # Generation 0 = parents, 1 = grandparents, etc.
-    # Within each generation, father's side before mother's side
-    g = get_graph()
+def list_couples(svc: GraphService) -> list[CoupleListItem]:
+    """List all ancestor couples via BFS from init:self."""
+    graph = svc.graph
 
     result: list[CoupleListItem] = []
 
-    father_id = g.father_map.get("init:self")
-    mother_id = g.mother_map.get("init:self")
+    father_id = graph.father_map.get("init:self")
+    mother_id = graph.mother_map.get("init:self")
 
     if not father_id or not mother_id:
         return result
@@ -280,11 +289,11 @@ def list_couples() -> list[CoupleListItem]:
             continue
         seen.add(couple_key)
 
-        birth_father = _get_person_birth_source(g, father_id)
-        birth_mother = _get_person_birth_source(g, mother_id)
-        marriage = _get_couple_marriage_source(g, father_id, mother_id)
-        death_father = _get_person_death_source(g, father_id)
-        death_mother = _get_person_death_source(g, mother_id)
+        birth_father = _get_person_birth_source(graph, father_id)
+        birth_mother = _get_person_birth_source(graph, mother_id)
+        marriage = _get_couple_marriage_source(graph, father_id, mother_id)
+        death_father = _get_person_death_source(graph, father_id)
+        death_mother = _get_person_death_source(graph, mother_id)
 
         completion = sum([
             birth_father.has_source,
@@ -294,13 +303,13 @@ def list_couples() -> list[CoupleListItem]:
             death_mother.has_source,
         ])
 
-        father_birth_years = graph.person_birth_years(g, father_id)
-        mother_birth_years = graph.person_birth_years(g, mother_id)
+        father_birth_years = graph_ops.person_birth_years(graph, father_id)
+        mother_birth_years = graph_ops.person_birth_years(graph, mother_id)
 
         result.append(CoupleListItem(
             couple_id=f"{father_id}_{mother_id}",
-            father_name=_get_person_display_name(g, father_id),
-            mother_name=_get_person_display_name(g, mother_id),
+            father_name=_get_person_display_name(graph, father_id),
+            mother_name=_get_person_display_name(graph, mother_id),
             birth_father=birth_father,
             birth_mother=birth_mother,
             marriage=marriage,
@@ -315,13 +324,13 @@ def list_couples() -> list[CoupleListItem]:
 
         next_gen = generation + 1
 
-        ff = g.father_map.get(father_id)
-        fm = g.mother_map.get(father_id)
+        ff = graph.father_map.get(father_id)
+        fm = graph.mother_map.get(father_id)
         if ff and fm:
             queue.append((ff, fm, next_gen, 2 * position))
 
-        mf = g.father_map.get(mother_id)
-        mm = g.mother_map.get(mother_id)
+        mf = graph.father_map.get(mother_id)
+        mm = graph.mother_map.get(mother_id)
         if mf and mm:
             queue.append((mf, mm, next_gen, 2 * position + 1))
 
@@ -329,47 +338,47 @@ def list_couples() -> list[CoupleListItem]:
     return result
 
 
-def get_couple(couple_id: str) -> CoupleDetail | None:
+def get_couple(svc: GraphService, couple_id: str) -> CoupleDetail | None:
+    """Get detailed info for a specific couple."""
     parts = couple_id.split("_", 1)
     if len(parts) != 2:
         return None
 
     father_id, mother_id = parts
-    g = get_graph()
+    graph = svc.graph
 
-    if g.spouse_map.get(father_id) != mother_id:
+    if graph.spouse_map.get(father_id) != mother_id:
         return None
 
     return CoupleDetail(
         couple_id=couple_id,
         father_id=father_id,
         mother_id=mother_id,
-        father_name=_get_person_display_name(g, father_id),
-        mother_name=_get_person_display_name(g, mother_id),
-        birth_father=_get_person_birth_source(g, father_id),
-        birth_mother=_get_person_birth_source(g, mother_id),
-        marriage=_get_couple_marriage_source(g, father_id, mother_id),
-        death_father=_get_person_death_source(g, father_id),
-        death_mother=_get_person_death_source(g, mother_id),
-        search_context=_build_search_context(g, father_id, mother_id),
-        inferred_years=_build_inferred_years(g, father_id, mother_id),
-        additional_search_info=_get_additional_search_info(g, father_id, mother_id),
+        father_name=_get_person_display_name(graph, father_id),
+        mother_name=_get_person_display_name(graph, mother_id),
+        birth_father=_get_person_birth_source(graph, father_id),
+        birth_mother=_get_person_birth_source(graph, mother_id),
+        marriage=_get_couple_marriage_source(graph, father_id, mother_id),
+        death_father=_get_person_death_source(graph, father_id),
+        death_mother=_get_person_death_source(graph, mother_id),
+        search_context=_build_search_context(graph, father_id, mother_id),
+        inferred_years=_build_inferred_years(graph, father_id, mother_id),
+        additional_search_info=_get_additional_search_info(graph, father_id, mother_id),
     )
 
 
-def add_source_by_url(url: str, couple_id: str, slot: str) -> tuple[bool, str, str | None]:
-    import time
+def add_source_by_url(svc: GraphService, url: str, couple_id: str, slot: str) -> tuple[bool, str, str | None]:
+    """Add a source by fetching from OpenArchieven URL."""
     start = time.time()
-    global _graph
+    graph = svc.graph
 
     try:
         archive, identifier = oa_client.parse_record_url(url)
     except ValueError as e:
         return False, str(e), None
 
-    g = get_graph()
     oa_url = oa_client.build_record_url(archive, identifier)
-    if graph.url_exists(g, oa_url):
+    if graph_ops.url_exists(graph, oa_url):
         return False, "This source URL is already in the tree", None
 
     logger.info(f"add_source: fetching record ({time.time() - start:.2f}s)")
@@ -411,15 +420,14 @@ def add_source_by_url(url: str, couple_id: str, slot: str) -> tuple[bool, str, s
         return False, f"Failed to parse source: {e}", None
 
     logger.info(f"add_source: remapping IDs ({time.time() - start:.2f}s)")
-    source = graph.remap_role_ids(source, person_id, target_role, g)
+    source = graph_ops.remap_role_ids(source, person_id, target_role, graph)
 
     logger.info(f"add_source: saving to disk ({time.time() - start:.2f}s)")
-    if _sources_path is not None:
-        storage.write_source(_sources_path, source)
+    storage.write_source(svc.sources_path, source)
 
     logger.info(f"add_source: updating graph ({time.time() - start:.2f}s)")
     try:
-        graph.add_source(g, source)
+        graph_ops.add_source(graph, source)
     except ValueError as e:
         return False, f"Source conflicts with existing data: {e}", None
 
@@ -427,9 +435,9 @@ def add_source_by_url(url: str, couple_id: str, slot: str) -> tuple[bool, str, s
     return True, "Source added successfully", source.source_id
 
 
-def search_candidates(couple_id: str, slot: str) -> list[CandidateResponse]:
-    g = get_graph()
-    candidates = candidate_search.search_candidates_for_slot(g, couple_id, slot)
+def search_candidates(svc: GraphService, couple_id: str, slot: str) -> list[CandidateResponse]:
+    """Search for candidate sources for a slot."""
+    candidates = candidate_search.search_candidates_for_slot(svc.graph, couple_id, slot)
     return [
         CandidateResponse(
             source_id=c.source_id,

@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from semitree.core import models, graph as graph_module
+from semitree.core import models, graph_ops
 
 MIN_PARENT_AGE = 15
 MAX_PARENT_AGE = 50
@@ -199,39 +199,39 @@ def infer_years(ctx: CoupleYears) -> InferredYears:
     )
 
 
-def _build_person_years(g: models.Graph, person_id: str) -> PersonYears:
+def _build_person_years(graph: models.Graph, person_id: str) -> PersonYears:
     return PersonYears(
-        birth_years=graph_module.person_birth_years(g, person_id),
-        death_years=graph_module.person_death_years(g, person_id),
-        marriage_years=graph_module.person_marriage_years(g, person_id),
+        birth_years=graph_ops.person_birth_years(graph, person_id),
+        death_years=graph_ops.person_death_years(graph, person_id),
+        marriage_years=graph_ops.person_marriage_years(graph, person_id),
     )
 
 
-def _build_couple_years(g: models.Graph, husband_id: str, wife_id: str) -> CoupleYears:
+def _build_couple_years(graph: models.Graph, husband_id: str, wife_id: str) -> CoupleYears:
     ctx = CoupleYears(
-        husband=_build_person_years(g, husband_id),
-        wife=_build_person_years(g, wife_id),
+        husband=_build_person_years(graph, husband_id),
+        wife=_build_person_years(graph, wife_id),
     )
 
-    child_id = graph_module.get_person_child(g, husband_id)
+    child_id = graph_ops.get_person_child(graph, husband_id)
     if child_id:
-        ctx.child = _build_person_years(g, child_id)
+        ctx.child = _build_person_years(graph, child_id)
 
-    husband_father, husband_mother = graph_module.get_person_parents(g, husband_id)
+    husband_father, husband_mother = graph_ops.get_person_parents(graph, husband_id)
     if husband_father:
-        ctx.husband_father = _build_person_years(g, husband_father)
+        ctx.husband_father = _build_person_years(graph, husband_father)
     if husband_mother:
-        ctx.husband_mother = _build_person_years(g, husband_mother)
+        ctx.husband_mother = _build_person_years(graph, husband_mother)
 
-    wife_father, wife_mother = graph_module.get_person_parents(g, wife_id)
+    wife_father, wife_mother = graph_ops.get_person_parents(graph, wife_id)
     if wife_father:
-        ctx.wife_father = _build_person_years(g, wife_father)
+        ctx.wife_father = _build_person_years(graph, wife_father)
     if wife_mother:
-        ctx.wife_mother = _build_person_years(g, wife_mother)
+        ctx.wife_mother = _build_person_years(graph, wife_mother)
 
     return ctx
 
 
-def infer_couple_years(g: models.Graph, husband_id: str, wife_id: str) -> InferredYears:
-    ctx = _build_couple_years(g, husband_id, wife_id)
+def infer_couple_years(graph: models.Graph, husband_id: str, wife_id: str) -> InferredYears:
+    ctx = _build_couple_years(graph, husband_id, wife_id)
     return infer_years(ctx)

@@ -29,6 +29,7 @@ export function DetailPanel({ couple, slotKey, status, onAddUrl }: DetailPanelPr
   );
 
   useEffect(() => {
+    setCandidates([]);  // Clear old candidates immediately
     setLoadingCandidates(true);
     setCandidatesError(null);
     getCandidates(couple.couple_id, slotKey)
@@ -129,17 +130,23 @@ export function DetailPanel({ couple, slotKey, status, onAddUrl }: DetailPanelPr
           )}
 
           <div className="candidates-section">
-            <div className="candidates-title">Possible Matches</div>
+            <div className="candidates-header">
+              <span className="candidates-title">Possible Matches</span>
+              {loadingCandidates && <span className="candidates-spinner">⟳</span>}
+              {!loadingCandidates && !candidatesError && (
+                <span className="candidates-count">({filteredCandidates.length})</span>
+              )}
+            </div>
             {loadingCandidates && (
-              <div className="candidates-loading">Loading candidates...</div>
+              <div className="candidates-loading">Searching OpenArchieven...</div>
             )}
             {candidatesError && (
-              <div className="candidates-error">{candidatesError}</div>
+              <div className="candidates-error">Error: {candidatesError}</div>
             )}
             {!loadingCandidates && !candidatesError && filteredCandidates.length === 0 && (
-              <div className="candidates-empty">No candidates found</div>
+              <div className="candidates-empty">No matching records found</div>
             )}
-            {filteredCandidates.map((c) => (
+            {!loadingCandidates && filteredCandidates.map((c) => (
               <CandidateCard
                 key={c.source_id}
                 candidate={c}
@@ -213,54 +220,54 @@ export function DetailPanel({ couple, slotKey, status, onAddUrl }: DetailPanelPr
         .add-source-header {
           margin-bottom: 12px;
         }
-        .btn-primary {
-          padding: 8px 16px;
-          background: #3498db;
-          color: white;
-          border: none;
-          border-radius: 4px;
-          cursor: pointer;
-          font-size: 0.9em;
-        }
-        .btn-primary:hover {
-          background: #2980b9;
-        }
-        .btn-primary:disabled {
-          background: #bdc3c7;
-          cursor: not-allowed;
-        }
-        .btn-secondary {
-          padding: 8px 16px;
-          background: white;
-          color: #333;
-          border: 1px solid #ddd;
-          border-radius: 4px;
-          cursor: pointer;
-          font-size: 0.9em;
-        }
-        .btn-secondary:hover {
-          background: #f5f5f5;
-        }
+        /* btn-primary and btn-secondary now in styles.css */
         .candidates-section {
-          margin-top: 12px;
+          margin-top: 16px;
+          padding-top: 16px;
+          border-top: 1px solid #e0e0e0;
+        }
+        .candidates-header {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 12px;
         }
         .candidates-title {
-          font-size: 0.8em;
-          color: #666;
-          margin-bottom: 8px;
+          font-weight: 600;
+          color: #333;
+        }
+        .candidates-count {
+          color: #888;
+          font-size: 0.9em;
+        }
+        .candidates-spinner {
+          display: inline-block;
+          animation: spin 1s linear infinite;
+          color: #3498db;
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
         }
         .candidates-loading {
-          color: #888;
-          padding: 12px 0;
+          color: #3498db;
+          padding: 16px;
+          background: #f8f9fa;
+          border-radius: 4px;
+          text-align: center;
         }
         .candidates-error {
           color: #c0392b;
-          padding: 12px 0;
+          padding: 16px;
+          background: #fdf2f2;
+          border-radius: 4px;
         }
         .candidates-empty {
-          color: #888;
-          font-style: italic;
-          padding: 12px 0;
+          color: #666;
+          padding: 16px;
+          background: #f8f9fa;
+          border-radius: 4px;
+          text-align: center;
         }
         .url-form {
           margin-top: 12px;

@@ -14,6 +14,7 @@ class EventType(Enum):
 
 class SourceOrigin(Enum):
   API = "api"
+  MANUAL = "manual"
 
 
 class Role(Enum):

@@ -13,7 +13,7 @@ export function App() {
   const handleAddUrl = async (coupleId: string, slot: string, url: string) => {
     const response = await addSourceByUrl({ url, couple_id: coupleId, slot });
     if (response.success) {
-      refreshCouple();
+      refreshCouple(true);  // silent refresh to keep current view
       refreshCouples();
     } else {
       alert(`Failed to add source: ${response.message}`);

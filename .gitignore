@@ -151,6 +151,8 @@ cython_debug/
 
 # data
 data/
+data_deprecated_DO_NOT_DELETE/
+data_semitree/
 
 # Node
 node_modules/

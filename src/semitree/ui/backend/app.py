@@ -14,7 +14,7 @@ DEFAULT_SOURCES_PATH = Path(__file__).parents[4] / "data_semitree" / "sources"
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     sources_path = Path(os.environ.get("SEMITREE_SOURCES_PATH", str(DEFAULT_SOURCES_PATH)))
-    services.init_graph(sources_path)
+    services.init_service(sources_path)
     yield
 
 
