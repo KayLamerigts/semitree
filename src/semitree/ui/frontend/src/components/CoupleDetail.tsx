@@ -114,21 +114,34 @@ export function CoupleDetail({ couple, onBack, onAddUrl }: CoupleDetailProps) {
         </div>
       </div>
 
-      {/* Slot tabs */}
-      <div className="slot-tabs-section">
+      {/* Tabs row */}
+      <div className="tabs-row">
         <SlotTabs
           slots={SLOTS}
           statuses={statuses}
           selectedSlot={selectedSlot}
           onSelect={setSelectedSlot}
         />
+        <div className="right-tabs">
+          <button
+            className={`right-tab ${rightTab === "candidate" ? "active" : ""}`}
+            onClick={() => setRightTab("candidate")}
+          >
+            Candidate
+          </button>
+          <button
+            className={`right-tab ${rightTab === "accepted" ? "active" : ""}`}
+            onClick={() => setRightTab("accepted")}
+          >
+            Accepted {status.sources?.length ? `(${status.sources.length})` : ""}
+          </button>
+        </div>
       </div>
 
       {/* Split pane */}
       <div className="split-pane">
         {/* Left: Candidates list */}
         <div className="left-pane">
-          <div className="pane-header">Candidates</div>
 
           {/* Add URL at top */}
           <form className="add-url-form" onSubmit={handleManualSubmit}>
@@ -175,23 +188,8 @@ export function CoupleDetail({ couple, onBack, onAddUrl }: CoupleDetailProps) {
           </div>
         </div>
 
-        {/* Right: Detail pane with tabs */}
+        {/* Right: Detail pane */}
         <div className="right-pane">
-          <div className="right-tabs">
-            <button
-              className={`right-tab ${rightTab === "candidate" ? "active" : ""}`}
-              onClick={() => setRightTab("candidate")}
-            >
-              Candidate
-            </button>
-            <button
-              className={`right-tab ${rightTab === "accepted" ? "active" : ""}`}
-              onClick={() => setRightTab("accepted")}
-            >
-              Accepted {status.sources?.length ? `(${status.sources.length})` : ""}
-            </button>
-          </div>
-
           <div className="right-content">
             {rightTab === "candidate" && (
               <CandidateDetail
@@ -272,8 +270,12 @@ export function CoupleDetail({ couple, onBack, onAddUrl }: CoupleDetailProps) {
         }
         .extra-label { color: #888; }
         .extra-value { color: #333; font-weight: 500; }
-        .slot-tabs-section {
-          padding: 12px 0;
+        .tabs-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 10px 0;
+          gap: 16px;
         }
         .split-pane {
           flex: 1;
@@ -353,26 +355,31 @@ export function CoupleDetail({ couple, onBack, onAddUrl }: CoupleDetailProps) {
           display: flex;
           flex-direction: column;
           min-width: 0;
+          border: 1px solid #e0e0e0;
+          border-radius: 4px;
+          background: white;
         }
         .right-tabs {
           display: flex;
-          border-bottom: 1px solid #e0e0e0;
+          gap: 2px;
         }
         .right-tab {
-          padding: 10px 20px;
-          border: none;
+          padding: 4px 10px;
+          border: 1px solid #e0e0e0;
+          border-bottom: none;
+          border-radius: 4px 4px 0 0;
           background: #f5f5f5;
           cursor: pointer;
-          font-size: 0.9em;
-          border-bottom: 2px solid transparent;
+          font-size: 0.8em;
+          color: #666;
         }
         .right-tab.active {
           background: white;
-          border-bottom-color: #3498db;
-          color: #3498db;
+          border-color: #e0e0e0;
+          color: #333;
         }
-        .right-tab:hover {
-          background: #e8e8e8;
+        .right-tab:hover:not(.active) {
+          background: #eee;
         }
         .right-content {
           flex: 1;
