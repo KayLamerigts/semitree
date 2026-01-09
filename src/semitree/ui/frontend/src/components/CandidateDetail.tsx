@@ -35,6 +35,56 @@ export function buildKnownYears(couple: CoupleDetailData): KnownYears {
   };
 }
 
+// Role facts grouping and display helpers
+function groupRoleFactsBySubject(candidate: Candidate): {
+  groom: { role: string; factType: string; value: string }[];
+  bride: { role: string; factType: string; value: string }[];
+  subject: { role: string; factType: string; value: string }[];
+} {
+  const groom: { role: string; factType: string; value: string }[] = [];
+  const bride: { role: string; factType: string; value: string }[] = [];
+  const subject: { role: string; factType: string; value: string }[] = [];
+
+  for (const fact of candidate.role_facts) {
+    const item = { role: fact.role, factType: fact.fact_type, value: fact.value };
+    if (fact.role.startsWith("husband") || fact.role === "husband") {
+      groom.push(item);
+    } else if (fact.role.startsWith("wife") || fact.role === "wife") {
+      bride.push(item);
+    } else {
+      subject.push(item);
+    }
+  }
+
+  return { groom, bride, subject };
+}
+
+function getRoleColorClass(role: string, slotKey: SlotKey): string {
+  const isHusbandSlot = slotKey === "birth_father" || slotKey === "death_father" || slotKey === "marriage";
+
+  if (role === "husband") return "role-male";
+  if (role === "wife") return "role-female";
+
+  if (role === "child" || role === "deceased") {
+    return isHusbandSlot ? "role-male" : "role-female";
+  }
+
+  if (role === "husband_father") return "role-husband-father";
+  if (role === "husband_mother") return "role-husband-mother";
+  if (role === "wife_father") return "role-wife-father";
+  if (role === "wife_mother") return "role-wife-mother";
+
+  if (role === "father") {
+    return isHusbandSlot ? "role-husband-father" : "role-wife-father";
+  }
+  if (role === "mother") {
+    return isHusbandSlot ? "role-husband-mother" : "role-wife-mother";
+  }
+
+  return "";
+}
+
+// Analysis types and functions
 interface MatchItem {
   label: string;
   status: "match" | "partial" | "mismatch" | "unknown";
@@ -86,7 +136,6 @@ function analyzeMatches(
       });
     }
   } else {
-    // Birth or death
     const targetRole = candidate.event_type === "birth" ? "child" : "deceased";
     const subjectName = candidate.role_facts.find(f => f.role === targetRole && f.fact_type === "name")?.value;
     const knownPerson = slotKey.includes("father") ? context?.husband : context?.wife;
@@ -102,7 +151,6 @@ function analyzeMatches(
       });
     }
 
-    // Check parent names
     const fatherName = candidate.role_facts.find(f => f.role === "father" && f.fact_type === "name")?.value;
     const motherName = candidate.role_facts.find(f => f.role === "mother" && f.fact_type === "name")?.value;
 
@@ -225,15 +273,54 @@ export function CandidateDetail({ candidate, couple, slotKey, onAccept, disabled
   }
 
   const { matches, considerations, implications, mismatches } = analyzeMatches(candidate, couple, slotKey);
+  const isMarriage = candidate.event_type === "marriage";
+  const grouped = groupRoleFactsBySubject(candidate);
+
+  const renderFactsTable = (facts: { role: string; factType: string; value: string }[]) => {
+    const filtered = facts.filter(f => f.factType !== "sex");
+    return (
+      <table className="detail-facts-table">
+        <tbody>
+          {filtered.map((fact, i) => (
+            <tr key={i} className={fact.factType === "name" ? getRoleColorClass(fact.role, slotKey) : ""}>
+              <td className="fact-role">{fact.role}</td>
+              <td className="fact-type">{fact.factType}</td>
+              <td className="fact-value">{fact.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    );
+  };
 
   return (
     <>
       <div className="candidate-detail">
+        {/* Header */}
         <div className="detail-header">
           <div className="detail-place">{candidate.event_place || "Unknown place"}</div>
           <div className="detail-date">{candidate.event_date || "Unknown date"}</div>
         </div>
 
+        {/* Role facts with colors */}
+        <div className="detail-facts-section">
+          {isMarriage ? (
+            <>
+              <div className="facts-group">
+                <div className="facts-group-label">GROOM</div>
+                {renderFactsTable(grouped.groom)}
+              </div>
+              <div className="facts-group">
+                <div className="facts-group-label">BRIDE</div>
+                {renderFactsTable(grouped.bride)}
+              </div>
+            </>
+          ) : (
+            renderFactsTable(grouped.subject)
+          )}
+        </div>
+
+        {/* Analysis sections */}
         {matches.length > 0 && (
           <div className="detail-section">
             <div className="section-title matches-title">✓ Matches</div>
@@ -323,6 +410,86 @@ export function CandidateDetail({ candidate, couple, slotKey, onAccept, disabled
           font-size: 0.9em;
           color: #666;
           margin-top: 4px;
+        }
+        .detail-facts-section {
+          margin-bottom: 16px;
+          padding-bottom: 16px;
+          border-bottom: 1px solid #e0e0e0;
+        }
+        .facts-group {
+          margin-bottom: 12px;
+        }
+        .facts-group:last-child {
+          margin-bottom: 0;
+        }
+        .facts-group-label {
+          font-size: 0.75em;
+          font-weight: 600;
+          color: #888;
+          text-transform: uppercase;
+          margin-bottom: 6px;
+          padding-bottom: 2px;
+          border-bottom: 1px solid #eee;
+        }
+        .detail-facts-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 0.9em;
+        }
+        .detail-facts-table td {
+          padding: 4px 8px 4px 0;
+          vertical-align: top;
+        }
+        .detail-facts-table .fact-role {
+          color: #888;
+          white-space: nowrap;
+          width: 100px;
+        }
+        .detail-facts-table .fact-type {
+          color: #666;
+          white-space: nowrap;
+          width: 60px;
+        }
+        .detail-facts-table .fact-value {
+          font-weight: 500;
+        }
+        .detail-facts-table .role-male {
+          background: var(--color-male-bg, #e3f2fd);
+        }
+        .detail-facts-table .role-male .fact-value {
+          color: var(--color-male-text, #1976d2);
+          font-weight: 600;
+        }
+        .detail-facts-table .role-female {
+          background: var(--color-female-bg, #fce4ec);
+        }
+        .detail-facts-table .role-female .fact-value {
+          color: var(--color-female-text, #d81b60);
+          font-weight: 600;
+        }
+        .detail-facts-table .role-husband-father {
+          background: var(--color-husband-father-bg, #ede7f6);
+        }
+        .detail-facts-table .role-husband-father .fact-value {
+          color: var(--color-husband-father-text, #7e57c2);
+        }
+        .detail-facts-table .role-husband-mother {
+          background: var(--color-husband-mother-bg, #e0f2f1);
+        }
+        .detail-facts-table .role-husband-mother .fact-value {
+          color: var(--color-husband-mother-text, #26a69a);
+        }
+        .detail-facts-table .role-wife-father {
+          background: var(--color-wife-father-bg, #fff3e0);
+        }
+        .detail-facts-table .role-wife-father .fact-value {
+          color: var(--color-wife-father-text, #ef6c00);
+        }
+        .detail-facts-table .role-wife-mother {
+          background: var(--color-wife-mother-bg, #ffcdd2);
+        }
+        .detail-facts-table .role-wife-mother .fact-value {
+          color: var(--color-wife-mother-text, #b71c1c);
         }
         .detail-section {
           margin-bottom: 16px;
