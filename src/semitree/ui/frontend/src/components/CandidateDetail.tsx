@@ -152,8 +152,8 @@ interface CandidateDetailProps {
 export function CandidateDetail({ candidate, couple, slotKey, onAccept, disabled }: CandidateDetailProps) {
   if (!candidate) {
     return (
-      <div className="candidate-detail-empty">
-        <div className="empty-text">Select a candidate</div>
+      <div style={{ padding: "40px", textAlign: "center", color: "#999" }}>
+        Select a candidate
       </div>
     );
   }
@@ -190,13 +190,6 @@ export function CandidateDetail({ candidate, couple, slotKey, onAccept, disabled
         </div>
       </div>
       <style>{`
-        .candidate-detail-empty {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          height: 200px;
-          color: #999;
-        }
         .candidate-detail {
           padding: 12px;
         }
