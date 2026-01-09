@@ -9,7 +9,7 @@ function extractYear(dateStr: string | null): number | null {
 }
 
 function parseAge(roleFacts: { role: string; fact_type: string; value: string }[], role: string): number | null {
-  const ageFact = roleFacts.find(f => f.role === role && f.fact_type === "age");
+  const ageFact = roleFacts.find(f => f.role === role && (f.fact_type === "age" || f.fact_type === "age_years"));
   if (!ageFact) return null;
   const match = ageFact.value.match(/(\d+)/);
   return match ? parseInt(match[1], 10) : null;
