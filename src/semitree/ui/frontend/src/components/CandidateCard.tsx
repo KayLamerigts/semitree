@@ -156,7 +156,6 @@ function groupRoleFactsBySubject(candidate: Candidate): {
 
 function getRoleColorClass(role: string, slotKey: SlotKey): string {
   const isHusbandSlot = slotKey === "birth_father" || slotKey === "death_father" || slotKey === "marriage";
-  const isWifeSlot = slotKey === "birth_mother" || slotKey === "death_mother";
 
   // Marriage record roles
   if (role === "husband") return "role-male";
